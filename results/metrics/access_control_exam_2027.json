@@ -1,0 +1,93 @@
+{
+  "gagnant_fixe": "A_contrat",
+  "privileges_en_trop": 47,
+  "dont_donnees_personnelles": 10,
+  "droits_accordes": 149,
+  "exemples_privileges_en_trop": [
+    {
+      "role": "finance",
+      "produit": "catalogue.produits"
+    },
+    {
+      "role": "finance",
+      "produit": "service_client.tickets"
+    },
+    {
+      "role": "ventes",
+      "produit": "finance.reporting"
+    },
+    {
+      "role": "service_client",
+      "produit": "ventes.transactions"
+    },
+    {
+      "role": "dpd",
+      "produit": "catalogue.produits"
+    },
+    {
+      "role": "dpd",
+      "produit": "finance.reporting"
+    },
+    {
+      "role": "dpd",
+      "produit": "service_client.clients_finance"
+    },
+    {
+      "role": "dpd",
+      "produit": "ventes.transactions"
+    }
+  ],
+  "methodes": {
+    "A_contrat": {
+      "acces_legitimes": 121264,
+      "legitimes_bloques": 250,
+      "taux_legitimes_bloques": 0.00206,
+      "acces_scenarios": 474,
+      "scenarios_bloques": 269,
+      "taux_scenarios_bloques": 0.5675,
+      "scenarios_deja_refuses_par_l_annuaire": 211,
+      "scenarios_bloques_en_plus_de_l_annuaire": 83,
+      "taux_bloques_par_scenario": {
+        "derive_lente": 0.959,
+        "export_massif": 0.0,
+        "horaires_inhabituels": 0.0,
+        "produit_hors_habitudes": 0.85,
+        "refus_repetes": 0.944
+      }
+    },
+    "B_usage": {
+      "acces_legitimes": 121264,
+      "legitimes_bloques": 36,
+      "taux_legitimes_bloques": 0.0003,
+      "acces_scenarios": 474,
+      "scenarios_bloques": 211,
+      "taux_scenarios_bloques": 0.4451,
+      "scenarios_deja_refuses_par_l_annuaire": 211,
+      "scenarios_bloques_en_plus_de_l_annuaire": 0,
+      "taux_bloques_par_scenario": {
+        "derive_lente": 0.531,
+        "export_massif": 0.0,
+        "horaires_inhabituels": 0.0,
+        "produit_hors_habitudes": 0.654,
+        "refus_repetes": 1.0
+      }
+    },
+    "C_contrat_usage": {
+      "acces_legitimes": 121264,
+      "legitimes_bloques": 245,
+      "taux_legitimes_bloques": 0.00202,
+      "acces_scenarios": 474,
+      "scenarios_bloques": 244,
+      "taux_scenarios_bloques": 0.5148,
+      "scenarios_deja_refuses_par_l_annuaire": 211,
+      "scenarios_bloques_en_plus_de_l_annuaire": 58,
+      "taux_bloques_par_scenario": {
+        "derive_lente": 0.704,
+        "export_massif": 0.0,
+        "horaires_inhabituels": 0.0,
+        "produit_hors_habitudes": 0.85,
+        "refus_repetes": 0.944
+      }
+    }
+  }
+}

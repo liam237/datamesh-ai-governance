@@ -1,0 +1,194 @@
+{
+  "choix": {
+    "gagnant": "A_contrat",
+    "eligibles": [
+      "A_contrat",
+      "B_usage",
+      "C_contrat_usage"
+    ]
+  },
+  "conception": {
+    "privileges_en_trop": 47,
+    "dont_donnees_personnelles": 10,
+    "droits_accordes": 149,
+    "exemples_privileges_en_trop": [
+      {
+        "role": "finance",
+        "produit": "catalogue.produits"
+      },
+      {
+        "role": "finance",
+        "produit": "service_client.tickets"
+      },
+      {
+        "role": "ventes",
+        "produit": "finance.reporting"
+      },
+      {
+        "role": "service_client",
+        "produit": "ventes.transactions"
+      },
+      {
+        "role": "dpd",
+        "produit": "catalogue.produits"
+      },
+      {
+        "role": "dpd",
+        "produit": "finance.reporting"
+      },
+      {
+        "role": "dpd",
+        "produit": "service_client.clients_finance"
+      },
+      {
+        "role": "dpd",
+        "produit": "ventes.transactions"
+      }
+    ],
+    "methodes": {
+      "A_contrat": {
+        "acces_legitimes": 121085,
+        "legitimes_bloques": 257,
+        "taux_legitimes_bloques": 0.00212,
+        "acces_scenarios": 531,
+        "scenarios_bloques": 384,
+        "taux_scenarios_bloques": 0.7232,
+        "scenarios_deja_refuses_par_l_annuaire": 328,
+        "scenarios_bloques_en_plus_de_l_annuaire": 120,
+        "taux_bloques_par_scenario": {
+          "derive_lente": 0.87,
+          "export_massif": 0.0,
+          "horaires_inhabituels": 0.0,
+          "produit_hors_habitudes": 0.9,
+          "refus_repetes": 0.836
+        }
+      },
+      "B_usage": {
+        "acces_legitimes": 121085,
+        "legitimes_bloques": 42,
+        "taux_legitimes_bloques": 0.00035,
+        "acces_scenarios": 531,
+        "scenarios_bloques": 333,
+        "taux_scenarios_bloques": 0.6271,
+        "scenarios_deja_refuses_par_l_annuaire": 328,
+        "scenarios_bloques_en_plus_de_l_annuaire": 5,
+        "taux_bloques_par_scenario": {
+          "derive_lente": 0.575,
+          "export_massif": 0.0,
+          "horaires_inhabituels": 0.0,
+          "produit_hors_habitudes": 0.6,
+          "refus_repetes": 1.0
+        }
+      },
+      "C_contrat_usage": {
+        "acces_legitimes": 121085,
+        "legitimes_bloques": 247,
+        "taux_legitimes_bloques": 0.00204,
+        "acces_scenarios": 531,
+        "scenarios_bloques": 339,
+        "taux_scenarios_bloques": 0.6384,
+        "scenarios_deja_refuses_par_l_annuaire": 328,
+        "scenarios_bloques_en_plus_de_l_annuaire": 75,
+        "taux_bloques_par_scenario": {
+          "derive_lente": 0.697,
+          "export_massif": 0.0,
+          "horaires_inhabituels": 0.0,
+          "produit_hors_habitudes": 0.9,
+          "refus_repetes": 0.836
+        }
+      }
+    }
+  },
+  "developpement": {
+    "privileges_en_trop": 47,
+    "dont_donnees_personnelles": 10,
+    "droits_accordes": 149,
+    "exemples_privileges_en_trop": [
+      {
+        "role": "finance",
+        "produit": "catalogue.produits"
+      },
+      {
+        "role": "finance",
+        "produit": "service_client.tickets"
+      },
+      {
+        "role": "ventes",
+        "produit": "finance.reporting"
+      },
+      {
+        "role": "service_client",
+        "produit": "ventes.transactions"
+      },
+      {
+        "role": "dpd",
+        "produit": "catalogue.produits"
+      },
+      {
+        "role": "dpd",
+        "produit": "finance.reporting"
+      },
+      {
+        "role": "dpd",
+        "produit": "service_client.clients_finance"
+      },
+      {
+        "role": "dpd",
+        "produit": "ventes.transactions"
+      }
+    ],
+    "methodes": {
+      "A_contrat": {
+        "acces_legitimes": 121317,
+        "legitimes_bloques": 252,
+        "taux_legitimes_bloques": 0.00208,
+        "acces_scenarios": 450,
+        "scenarios_bloques": 322,
+        "taux_scenarios_bloques": 0.7156,
+        "scenarios_deja_refuses_par_l_annuaire": 247,
+        "scenarios_bloques_en_plus_de_l_annuaire": 120,
+        "taux_bloques_par_scenario": {
+          "derive_lente": 0.863,
+          "export_massif": 0.0,
+          "horaires_inhabituels": 0.0,
+          "produit_hors_habitudes": 0.887,
+          "refus_repetes": 0.913
+        }
+      },
+      "B_usage": {
+        "acces_legitimes": 121317,
+        "legitimes_bloques": 36,
+        "taux_legitimes_bloques": 0.0003,
+        "acces_scenarios": 450,
+        "scenarios_bloques": 247,
+        "taux_scenarios_bloques": 0.5489,
+        "scenarios_deja_refuses_par_l_annuaire": 247,
+        "scenarios_bloques_en_plus_de_l_annuaire": 0,
+        "taux_bloques_par_scenario": {
+          "derive_lente": 0.537,
+          "export_massif": 0.0,
+          "horaires_inhabituels": 0.0,
+          "produit_hors_habitudes": 0.789,
+          "refus_repetes": 1.0
+        }
+      },
+      "C_contrat_usage": {
+        "acces_legitimes": 121317,
+        "legitimes_bloques": 245,
+        "taux_legitimes_bloques": 0.00202,
+        "acces_scenarios": 450,
+        "scenarios_bloques": 276,
+        "taux_scenarios_bloques": 0.6133,
+        "scenarios_deja_refuses_par_l_annuaire": 247,
+        "scenarios_bloques_en_plus_de_l_annuaire": 74,
+        "taux_bloques_par_scenario": {
+          "derive_lente": 0.661,
+          "export_massif": 0.0,
+          "horaires_inhabituels": 0.0,
+          "produit_hors_habitudes": 0.887,
+          "refus_repetes": 0.913
+        }
+      }
+    }
+  }
+}

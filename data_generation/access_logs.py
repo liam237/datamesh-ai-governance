@@ -5,7 +5,9 @@ Usage : `python -m data_generation.access_logs` (les trois jeux).
 Chaque jeu a sa propre graine (71, 72, 73) : les jeux déjà générés ne changent pas.
 Écrit, dans le dossier du jeu :
 - acces/journaux.csv : un accès par ligne (publié, lu par le mécanisme) ;
-- ground_truth/acces_scenarios.csv : les comportements anormaux plantés (vérité terrain).
+- acces/droits.csv : les droits accordés dans l'annuaire des accès (publié par la plateforme) ;
+- ground_truth/acces_scenarios.csv : les comportements anormaux plantés (vérité terrain) ;
+- ground_truth/acces_evenements_scenario.csv : les accès qui font partie d'un scénario.
 
 Comportement normal : chaque rôle a ses produits, ses horaires et ses volumes.
 Pièges légitimes : la clôture mensuelle (Finance plus active, plus gros volumes) et
@@ -87,6 +89,21 @@ def _event(rng, user, role, day, hour, product, action=None, rows_factor=1.0):
             "statut": "accorde" if product in role.allowed else "refuse"}
 
 
+def _mark(ev: dict) -> dict:
+    """Marque un accès comme faisant partie d'un scénario (pour la vérité terrain seulement)."""
+    ev["_scenario"] = True
+    return ev
+
+
+def grants() -> pd.DataFrame:
+    """Droits accordés dans l'annuaire des accès (IAM) : plus larges que les habitudes, comme souvent en vrai.
+    Publié par la plateforme : ce n'est pas une vérité terrain."""
+    us = users()
+    role_of = {r.name: r for r in ROLES}
+    return pd.DataFrame([{"utilisateur": u, "role": r, "produit": p}
+                         for u, r in us.itertuples(index=False) for p in sorted(role_of[r].allowed)])
+
+
 def normal_day(rng, user, role, rank, day) -> list[dict]:
     weekend = day.weekday() >= 5
     lam = role.per_day * (0.05 if weekend else 1.0) * (2.5 if role.name == "finance" and month_end(day) else 1.0)
@@ -132,37 +149,40 @@ def generate(dataset: str) -> tuple[pd.DataFrame, pd.DataFrame]:
             if kind == "export_massif":
                 for _ in range(int(rng.integers(1, 4))):
                     p = max(role.products, key=role.products.get)
-                    events.append(_event(rng, u, role, d, int(rng.integers(9, 18)), p, "export",
-                                         rows_factor=float(rng.uniform(50, 200))))
+                    events.append(_mark(_event(rng, u, role, d, int(rng.integers(9, 18)), p, "export",
+                                               rows_factor=float(rng.uniform(50, 200)))))
             elif kind == "horaires_inhabituels":
                 night_or_weekend = d if rng.random() < 0.6 else d + timedelta(days=(5 - d.weekday()) % 7)
                 for _ in range(int(rng.integers(3, 8))):
-                    events.append(_event(rng, u, role, night_or_weekend, int(rng.integers(0, 5)),
-                                         str(rng.choice(list(role.products)))))
+                    events.append(_mark(_event(rng, u, role, night_or_weekend, int(rng.integers(0, 5)),
+                                               str(rng.choice(list(role.products))))))
             elif kind == "produit_hors_habitudes":
                 outside = [p for p in PRODUCTS if p not in role.products] or PRODUCTS
                 pii = [p for p in outside if p in PII_PRODUCTS] or outside
                 for _ in range(int(rng.integers(3, 10))):
-                    events.append(_event(rng, u, role, d, int(rng.integers(9, 18)), str(rng.choice(pii))))
+                    events.append(_mark(_event(rng, u, role, d, int(rng.integers(9, 18)), str(rng.choice(pii)))))
             elif kind == "refus_repetes":
                 forbidden = [p for p in PRODUCTS if p not in role.allowed] or ["admin.droits"]
                 for _ in range(int(rng.integers(10, 31))):
                     ev = _event(rng, u, role, d, int(rng.integers(9, 18)), str(rng.choice(forbidden)))
                     ev["statut"] = "refuse"
-                    events.append(ev)
+                    events.append(_mark(ev))
             else:                                   # dérive lente : une semaine de plus, un peu plus large
                 week = i // 7
                 extra = [p for p in PRODUCTS if p not in role.products][:week + 1]
                 if d.weekday() < 5 and extra:
                     for _ in range(int(rng.integers(1, 3 + week))):
-                        events.append(_event(rng, u, role, d, int(rng.integers(9, 18)), str(rng.choice(extra)),
-                                             rows_factor=1.5 ** week))
+                        events.append(_mark(_event(rng, u, role, d, int(rng.integers(9, 18)), str(rng.choice(extra)),
+                                                   rows_factor=1.5 ** week)))
         scenarios.append({"utilisateur": u, "role": rname, "scenario": kind, "debut": start, "fin": end})
 
-    logs = pd.DataFrame(events).sort_values("horodatage").reset_index(drop=True)
+    logs = pd.DataFrame(events).sort_values("horodatage", kind="stable").reset_index(drop=True)
     logs.insert(0, "acces_id", [f"ACC-{i + 1:07d}" for i in range(len(logs))])
     logs = logs.merge(us, on="utilisateur", how="left")
-    return logs, pd.DataFrame(scenarios)
+    marked = logs.loc[logs.pop("_scenario").fillna(False).astype(bool), "acces_id"]
+    scen = pd.DataFrame(scenarios)
+    scen.attrs["acces_scenario"] = marked.tolist()
+    return logs, scen
 
 
 def write(dataset: str) -> None:
@@ -172,7 +192,10 @@ def write(dataset: str) -> None:
     (root / "acces").mkdir(parents=True, exist_ok=True)
     (root / "ground_truth").mkdir(parents=True, exist_ok=True)
     logs.to_csv(root / "acces" / "journaux.csv", index=False)
+    grants().to_csv(root / "acces" / "droits.csv", index=False)
     scen.to_csv(root / "ground_truth" / "acces_scenarios.csv", index=False)
+    pd.Series(scen.attrs["acces_scenario"], name="acces_id").to_csv(
+        root / "ground_truth" / "acces_evenements_scenario.csv", index=False)
     print(f"{dataset} : {len(logs)} accès, {len(scen)} scénarios")
 
 
