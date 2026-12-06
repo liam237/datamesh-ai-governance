@@ -27,6 +27,10 @@ from evaluation.drift_injection import SEEDS, inject, native_events, plan
 from mechanisms.monitoring import drift as D
 
 FA_PER_YEAR = 12
+# Deux niveaux d'alerte (décision de l'étape 6a) : plafond de fausses alarmes par an.
+LEVELS = {"niveau_1_signal": 52, "niveau_2_alerte": 12}
+LEVEL_LABELS = {"niveau_1_signal": "Niveau 1 · signal « à surveiller » (≤ 52 fausses alarmes / an)",
+                "niveau_2_alerte": "Niveau 2 · alerte confirmée (≤ 12 fausses alarmes / an)"}
 DETECT_DAYS = 7
 OUT = ROOT / "results" / "metrics"
 
@@ -104,11 +108,11 @@ def run_all_settings(tx: pd.DataFrame, events: list, settings_by_method: dict) -
     return out
 
 
-def tune(results: dict) -> dict:
+def tune(results: dict, cap: int = FA_PER_YEAR) -> dict:
     """Pour chaque variante : le réglage le plus sensible qui respecte le plafond de fausses alarmes."""
     best = {}
     for v, runs in results.items():
-        ok = [r for r in runs if r["fausses_alarmes"] <= FA_PER_YEAR]
+        ok = [r for r in runs if r["fausses_alarmes"] <= cap]
         if ok:
             best[v] = {**max(ok, key=lambda r: (r["taux_7j"], -r["fausses_alarmes"])), "respecte_plafond": True}
         else:
@@ -116,15 +120,15 @@ def tune(results: dict) -> dict:
     return best
 
 
-def choose(best: dict) -> dict:
+def choose(best: dict, cap: int = FA_PER_YEAR) -> dict:
     eligible = [v for v in VARIANTS if best[v]["respecte_plafond"]]
     if not eligible:
-        return {"gagnant": None, "raison": f"aucune variante ne reste sous {FA_PER_YEAR} fausses alarmes par an"}
+        return {"gagnant": None, "raison": f"aucune variante ne reste sous {cap} fausses alarmes par an"}
     top = max(best[v]["taux_7j"] for v in eligible)
     winner = next(v for v in eligible if best[v]["taux_7j"] == top)
     return {"gagnant": winner, "eligibles": eligible,
             "raison": f"le plus de dérives détectées en {DETECT_DAYS} jours parmi les variantes à au plus "
-                      f"{FA_PER_YEAR} fausses alarmes par an"}
+                      f"{cap} fausses alarmes par an"}
 
 
 def table(best: dict, winner: str | None) -> list[str]:
@@ -142,37 +146,63 @@ def table(best: dict, winner: str | None) -> list[str]:
     return lines
 
 
-def main() -> int:
-    tx_c, ev_c = prepare("conception")
-    best = tune(run_all_settings(tx_c, ev_c, GRID))
-    choice = choose(best)
-    frozen = {v: [D.Settings(**{**best[v]["reglage"], "calendar": False})] for v in VARIANTS if "+" not in v}
-    tx_t, ev_t = prepare("test")
-    dev_all = run_all_settings(tx_t, ev_t, frozen)
-    dev = {v: {**runs[0], "respecte_plafond": runs[0]["fausses_alarmes"] <= FA_PER_YEAR} for v, runs in dev_all.items()}
-    # Le calendrier doit garder le même réglage que la variante sans calendrier, sauf si le réglage
-    # avec calendrier choisi en conception diffère : on évalue alors aussi celui-là.
+def frozen_settings(best: dict) -> dict:
+    """Les réglages retenus en conception, regroupés par méthode, pour les rejouer sur un autre jeu."""
+    out = {}
+    for v, r in best.items():
+        st = D.Settings(**{**r["reglage"], "calendar": False})
+        if st not in out.setdefault(st.method, []):
+            out[st.method].append(st)
+    return out
+
+
+def replay(tx, events, best: dict, cap: int) -> dict:
+    """Rejoue sur un autre jeu, pour chaque variante, exactement le réglage retenu en conception."""
+    runs = run_all_settings(tx, events, frozen_settings(best))
+    out = {}
     for v in VARIANTS:
-        if "+" in v and best[v]["reglage"] != {**best[v.split("+")[0]]["reglage"], "calendar": True}:
-            s = D.Settings(**{**best[v]["reglage"], "calendar": False})
-            r = run_all_settings(tx_t, ev_t, {s.method: [s]})[v][0]
-            dev[v] = {**r, "respecte_plafond": r["fausses_alarmes"] <= FA_PER_YEAR}
-    res = {"conception": best, "choix": choice, "developpement": dev}
+        want = best[v]["reglage"]
+        r = next(x for x in runs[v] if x["reglage"] == want)
+        out[v] = {**r, "respecte_plafond": r["fausses_alarmes"] <= cap}
+    return out
+
+
+def design() -> dict:
+    tx_c, ev_c = prepare("conception")
+    results = run_all_settings(tx_c, ev_c, GRID)
+    tx_t, ev_t = prepare("test")
+    res = {"n_derives": {"conception": len(ev_c), "test": len(ev_t)}, "niveaux": {}}
+    for level, cap in LEVELS.items():
+        best = tune(results, cap)
+        res["niveaux"][level] = {"plafond": cap, "conception": best, "choix": choose(best, cap),
+                                 "developpement": replay(tx_t, ev_t, best, cap)}
+    return res
+
+
+def main() -> int:
+    res = design()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "drift_design.json").write_text(json.dumps(res, ensure_ascii=False, indent=2, default=str) + "\n",
                                            encoding="utf-8")
-    md = ["# Mécanisme 2 : détection des dérives", "",
+    md = ["# Mécanisme 2 : détection des dérives, deux niveaux d'alerte", "",
           "Généré par `python -m evaluation.evaluate_drift`. Ne pas modifier à la main.", "",
-          f"## Jeu de conception ({len(ev_c)} dérives : 50 injectées + la dérive native de prix)", ""]
-    md += table(best, choice["gagnant"])
-    md += ["", f"Choix : **{label(choice['gagnant']) if choice['gagnant'] else 'aucun'}** ({choice['raison']}).", "",
-           f"## Jeu 2026 (vérification, {len(ev_t)} dérives, réglages figés)", ""]
-    md += table(dev, choice["gagnant"])
-    md += ["", "## Détection en 7 jours par type de dérive (jeu 2026)", "",
-           "| Variante | " + " | ".join(sorted(dev[VARIANTS[0]]["taux_7j_par_type"])) + " |",
-           "|---|" + "---|" * len(dev[VARIANTS[0]]["taux_7j_par_type"])]
-    for v in VARIANTS:
-        md.append(f"| {label(v)} | " + " | ".join(f"{x:.0%}" for x in dev[v]["taux_7j_par_type"].values()) + " |")
+          f"Dérives à trouver : {res['n_derives']['conception']} en conception, {res['n_derives']['test']} en 2026 "
+          "(50 injectées + la dérive native de prix). Détection comptée si l'alerte porte sur le bon segment et le "
+          "bon indicateur, dans les 7 jours.", ""]
+    for level, r in res["niveaux"].items():
+        w = r["choix"]["gagnant"]
+        md += [f"## {LEVEL_LABELS[level]}", "", "### Jeu de conception (réglage)", ""]
+        md += table(r["conception"], w)
+        md += ["", f"Choix : **{label(w) if w else 'aucun'}** ({r['choix']['raison']}).", "",
+               "### Jeu 2026 (vérification, réglages figés)", ""]
+        md += table(r["developpement"], w)
+        dev = r["developpement"]
+        kinds = sorted(dev[VARIANTS[0]]["taux_7j_par_type"])
+        md += ["", "Détection en 7 jours par type de dérive (jeu 2026) :", "",
+               "| Variante | " + " | ".join(kinds) + " |", "|---|" + "---|" * len(kinds)]
+        for v in VARIANTS:
+            md.append(f"| {label(v)} | " + " | ".join(f"{dev[v]['taux_7j_par_type'][k]:.0%}" for k in kinds) + " |")
+        md.append("")
     (OUT / "drift_design.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
     return 0

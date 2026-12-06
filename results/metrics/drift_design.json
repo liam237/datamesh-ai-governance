@@ -1,0 +1,765 @@
+{
+  "n_derives": {
+    "conception": 51,
+    "test": 51
+  },
+  "niveaux": {
+    "niveau_1_signal": {
+      "plafond": 52,
+      "conception": {
+        "A_regles": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": false,
+            "volume_ratio": 0.8,
+            "empty_rise": 0.1,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 8,
+          "taux_7j": 0.1569,
+          "detectees_total": 10,
+          "delai_median_jours": 6.5,
+          "episodes": 61,
+          "fausses_alarmes": 39,
+          "fausses_alarmes_par_mois": 3.25,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.375,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.5
+          },
+          "secondes": 15.2,
+          "respecte_plafond": true
+        },
+        "A_regles+calendrier": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": true,
+            "volume_ratio": 0.8,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 8,
+          "taux_7j": 0.1569,
+          "detectees_total": 9,
+          "delai_median_jours": 6.0,
+          "episodes": 41,
+          "fausses_alarmes": 24,
+          "fausses_alarmes_par_mois": 2.0,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.5,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.4
+          },
+          "secondes": 15.2,
+          "respecte_plafond": true
+        },
+        "B_tests": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.5,
+            "alpha": 0.01,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 9,
+          "taux_7j": 0.1765,
+          "detectees_total": 9,
+          "delai_median_jours": 4.0,
+          "episodes": 76,
+          "fausses_alarmes": 50,
+          "fausses_alarmes_par_mois": 4.17,
+          "taux_7j_par_type": {
+            "canal": 0.286,
+            "prix": 0.1,
+            "vides": 0.25,
+            "volume_baisse": 0.222,
+            "volume_hausse": 0.0
+          },
+          "secondes": 15.2,
+          "respecte_plafond": true
+        },
+        "B_tests+calendrier": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.5,
+            "alpha": 0.01,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 9,
+          "taux_7j": 0.1765,
+          "detectees_total": 9,
+          "delai_median_jours": 4.0,
+          "episodes": 51,
+          "fausses_alarmes": 29,
+          "fausses_alarmes_par_mois": 2.42,
+          "taux_7j_par_type": {
+            "canal": 0.286,
+            "prix": 0.1,
+            "vides": 0.25,
+            "volume_baisse": 0.222,
+            "volume_hausse": 0.0
+          },
+          "secondes": 15.2,
+          "respecte_plafond": true
+        },
+        "C_cusum": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 12.0
+          },
+          "derives": 51,
+          "detectees_7j": 9,
+          "taux_7j": 0.1765,
+          "detectees_total": 17,
+          "delai_median_jours": 6.0,
+          "episodes": 78,
+          "fausses_alarmes": 45,
+          "fausses_alarmes_par_mois": 3.75,
+          "taux_7j_par_type": {
+            "canal": 0.357,
+            "prix": 0.0,
+            "vides": 0.375,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.1
+          },
+          "secondes": 1.4,
+          "respecte_plafond": true
+        },
+        "C_cusum+calendrier": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 12.0
+          },
+          "derives": 51,
+          "detectees_7j": 8,
+          "taux_7j": 0.1569,
+          "detectees_total": 13,
+          "delai_median_jours": 5.0,
+          "episodes": 38,
+          "fausses_alarmes": 18,
+          "fausses_alarmes_par_mois": 1.5,
+          "taux_7j_par_type": {
+            "canal": 0.286,
+            "prix": 0.0,
+            "vides": 0.375,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.1
+          },
+          "secondes": 1.4,
+          "respecte_plafond": true
+        }
+      },
+      "choix": {
+        "gagnant": "B_tests",
+        "eligibles": [
+          "A_regles",
+          "A_regles+calendrier",
+          "B_tests",
+          "B_tests+calendrier",
+          "C_cusum",
+          "C_cusum+calendrier"
+        ],
+        "raison": "le plus de dérives détectées en 7 jours parmi les variantes à au plus 52 fausses alarmes par an"
+      },
+      "developpement": {
+        "A_regles": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": false,
+            "volume_ratio": 0.8,
+            "empty_rise": 0.1,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 20,
+          "taux_7j": 0.3922,
+          "detectees_total": 31,
+          "delai_median_jours": 7.0,
+          "episodes": 86,
+          "fausses_alarmes": 30,
+          "fausses_alarmes_par_mois": 2.5,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.8,
+            "volume_baisse": 0.222,
+            "volume_hausse": 0.526
+          },
+          "secondes": 15.1,
+          "respecte_plafond": true
+        },
+        "A_regles+calendrier": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": true,
+            "volume_ratio": 0.8,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 16,
+          "taux_7j": 0.3137,
+          "detectees_total": 20,
+          "delai_median_jours": 4.0,
+          "episodes": 56,
+          "fausses_alarmes": 24,
+          "fausses_alarmes_par_mois": 2.0,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.8,
+            "volume_baisse": 0.111,
+            "volume_hausse": 0.368
+          },
+          "secondes": 15.1,
+          "respecte_plafond": true
+        },
+        "B_tests": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.5,
+            "alpha": 0.01,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 4,
+          "taux_7j": 0.0784,
+          "detectees_total": 5,
+          "delai_median_jours": 3.0,
+          "episodes": 64,
+          "fausses_alarmes": 47,
+          "fausses_alarmes_par_mois": 3.92,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.2,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.105
+          },
+          "secondes": 15.1,
+          "respecte_plafond": true
+        },
+        "B_tests+calendrier": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.5,
+            "alpha": 0.01,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 4,
+          "taux_7j": 0.0784,
+          "detectees_total": 5,
+          "delai_median_jours": 3.0,
+          "episodes": 43,
+          "fausses_alarmes": 28,
+          "fausses_alarmes_par_mois": 2.33,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.2,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.105
+          },
+          "secondes": 15.1,
+          "respecte_plafond": true
+        },
+        "C_cusum": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 12.0
+          },
+          "derives": 51,
+          "detectees_7j": 13,
+          "taux_7j": 0.2549,
+          "detectees_total": 22,
+          "delai_median_jours": 6.0,
+          "episodes": 71,
+          "fausses_alarmes": 31,
+          "fausses_alarmes_par_mois": 2.58,
+          "taux_7j_par_type": {
+            "canal": 0.333,
+            "prix": 0.0,
+            "vides": 0.3,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.421
+          },
+          "secondes": 1.3,
+          "respecte_plafond": true
+        },
+        "C_cusum+calendrier": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 12.0
+          },
+          "derives": 51,
+          "detectees_7j": 11,
+          "taux_7j": 0.2157,
+          "detectees_total": 17,
+          "delai_median_jours": 5.0,
+          "episodes": 34,
+          "fausses_alarmes": 9,
+          "fausses_alarmes_par_mois": 0.75,
+          "taux_7j_par_type": {
+            "canal": 0.333,
+            "prix": 0.0,
+            "vides": 0.3,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.316
+          },
+          "secondes": 1.3,
+          "respecte_plafond": true
+        }
+      }
+    },
+    "niveau_2_alerte": {
+      "plafond": 12,
+      "conception": {
+        "A_regles": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": false,
+            "volume_ratio": 0.5,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 3,
+          "taux_7j": 0.0588,
+          "detectees_total": 3,
+          "delai_median_jours": 0.0,
+          "episodes": 14,
+          "fausses_alarmes": 9,
+          "fausses_alarmes_par_mois": 0.75,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.25,
+            "volume_baisse": 0.111,
+            "volume_hausse": 0.0
+          },
+          "secondes": 15.2,
+          "respecte_plafond": true
+        },
+        "A_regles+calendrier": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": true,
+            "volume_ratio": 1.2,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 6,
+          "taux_7j": 0.1176,
+          "detectees_total": 7,
+          "delai_median_jours": 6.0,
+          "episodes": 26,
+          "fausses_alarmes": 12,
+          "fausses_alarmes_par_mois": 1.0,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.5,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.2
+          },
+          "secondes": 15.2,
+          "respecte_plafond": true
+        },
+        "B_tests": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 2.0,
+            "alpha": 0.0001,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 2,
+          "taux_7j": 0.0392,
+          "detectees_total": 2,
+          "delai_median_jours": 4.5,
+          "episodes": 20,
+          "fausses_alarmes": 15,
+          "fausses_alarmes_par_mois": 1.25,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.125,
+            "volume_baisse": 0.111,
+            "volume_hausse": 0.0
+          },
+          "secondes": 15.2,
+          "respecte_plafond": false
+        },
+        "B_tests+calendrier": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 2.0,
+            "alpha": 0.0001,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 1,
+          "taux_7j": 0.0196,
+          "detectees_total": 1,
+          "delai_median_jours": 5.0,
+          "episodes": 6,
+          "fausses_alarmes": 4,
+          "fausses_alarmes_par_mois": 0.33,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.111,
+            "volume_hausse": 0.0
+          },
+          "secondes": 15.2,
+          "respecte_plafond": true
+        },
+        "C_cusum": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 20.0
+          },
+          "derives": 51,
+          "detectees_7j": 6,
+          "taux_7j": 0.1176,
+          "detectees_total": 9,
+          "delai_median_jours": 6.0,
+          "episodes": 24,
+          "fausses_alarmes": 12,
+          "fausses_alarmes_par_mois": 1.0,
+          "taux_7j_par_type": {
+            "canal": 0.214,
+            "prix": 0.0,
+            "vides": 0.25,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.1
+          },
+          "secondes": 1.4,
+          "respecte_plafond": true
+        },
+        "C_cusum+calendrier": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 20.0
+          },
+          "derives": 51,
+          "detectees_7j": 6,
+          "taux_7j": 0.1176,
+          "detectees_total": 8,
+          "delai_median_jours": 6.0,
+          "episodes": 13,
+          "fausses_alarmes": 3,
+          "fausses_alarmes_par_mois": 0.25,
+          "taux_7j_par_type": {
+            "canal": 0.214,
+            "prix": 0.0,
+            "vides": 0.25,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.1
+          },
+          "secondes": 1.4,
+          "respecte_plafond": true
+        }
+      },
+      "choix": {
+        "gagnant": "A_regles+calendrier",
+        "eligibles": [
+          "A_regles",
+          "A_regles+calendrier",
+          "B_tests+calendrier",
+          "C_cusum",
+          "C_cusum+calendrier"
+        ],
+        "raison": "le plus de dérives détectées en 7 jours parmi les variantes à au plus 12 fausses alarmes par an"
+      },
+      "developpement": {
+        "A_regles": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": false,
+            "volume_ratio": 0.5,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 4,
+          "taux_7j": 0.0784,
+          "detectees_total": 5,
+          "delai_median_jours": 1.0,
+          "episodes": 21,
+          "fausses_alarmes": 10,
+          "fausses_alarmes_par_mois": 0.83,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.2,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.105
+          },
+          "secondes": 15.1,
+          "respecte_plafond": true
+        },
+        "A_regles+calendrier": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": true,
+            "volume_ratio": 1.2,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 11,
+          "taux_7j": 0.2157,
+          "detectees_total": 14,
+          "delai_median_jours": 4.0,
+          "episodes": 35,
+          "fausses_alarmes": 13,
+          "fausses_alarmes_par_mois": 1.08,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.8,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.158
+          },
+          "secondes": 15.1,
+          "respecte_plafond": false
+        },
+        "B_tests": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 2.0,
+            "alpha": 0.0001,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 2,
+          "taux_7j": 0.0392,
+          "detectees_total": 3,
+          "delai_median_jours": 5.0,
+          "episodes": 22,
+          "fausses_alarmes": 14,
+          "fausses_alarmes_par_mois": 1.17,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.105
+          },
+          "secondes": 15.1,
+          "respecte_plafond": false
+        },
+        "B_tests+calendrier": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 2.0,
+            "alpha": 0.0001,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 51,
+          "detectees_7j": 2,
+          "taux_7j": 0.0392,
+          "detectees_total": 3,
+          "delai_median_jours": 5.0,
+          "episodes": 10,
+          "fausses_alarmes": 3,
+          "fausses_alarmes_par_mois": 0.25,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.105
+          },
+          "secondes": 15.1,
+          "respecte_plafond": true
+        },
+        "C_cusum": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 20.0
+          },
+          "derives": 51,
+          "detectees_7j": 4,
+          "taux_7j": 0.0784,
+          "detectees_total": 8,
+          "delai_median_jours": 7.0,
+          "episodes": 16,
+          "fausses_alarmes": 5,
+          "fausses_alarmes_par_mois": 0.42,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.2,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.105
+          },
+          "secondes": 1.4,
+          "respecte_plafond": true
+        },
+        "C_cusum+calendrier": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 20.0
+          },
+          "derives": 51,
+          "detectees_7j": 2,
+          "taux_7j": 0.0392,
+          "detectees_total": 3,
+          "delai_median_jours": 5.0,
+          "episodes": 3,
+          "fausses_alarmes": 0,
+          "fausses_alarmes_par_mois": 0.0,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.2,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.0
+          },
+          "secondes": 1.4,
+          "respecte_plafond": true
+        }
+      }
+    }
+  }
+}
