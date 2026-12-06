@@ -1,0 +1,719 @@
+{
+  "lignes": 1011572,
+  "segments": [
+    "EIRE",
+    "France",
+    "Germany",
+    "Netherlands",
+    "United Kingdom"
+  ],
+  "annees": 2.02,
+  "derives": [
+    {
+      "kind": "volume_hausse",
+      "segment": "United Kingdom",
+      "start": "2011-08-07",
+      "end": "2011-08-25",
+      "magnitude": 0.451,
+      "detail": ""
+    },
+    {
+      "kind": "volume_baisse",
+      "segment": "Netherlands",
+      "start": "2011-03-03",
+      "end": "2011-03-28",
+      "magnitude": 0.567,
+      "detail": ""
+    },
+    {
+      "kind": "volume_baisse",
+      "segment": "EIRE",
+      "start": "2010-08-23",
+      "end": "2010-09-20",
+      "magnitude": 0.714,
+      "detail": ""
+    },
+    {
+      "kind": "volume_hausse",
+      "segment": "United Kingdom",
+      "start": "2011-01-23",
+      "end": "2011-02-05",
+      "magnitude": 0.934,
+      "detail": ""
+    },
+    {
+      "kind": "prix",
+      "segment": "Germany",
+      "start": "2010-11-12",
+      "end": "2010-11-20",
+      "magnitude": 0.224,
+      "detail": ""
+    },
+    {
+      "kind": "prix",
+      "segment": "Netherlands",
+      "start": "2010-11-25",
+      "end": "2010-12-21",
+      "magnitude": 0.152,
+      "detail": ""
+    },
+    {
+      "kind": "volume_baisse",
+      "segment": "Netherlands",
+      "start": "2010-07-31",
+      "end": "2010-08-09",
+      "magnitude": 0.536,
+      "detail": ""
+    },
+    {
+      "kind": "volume_hausse",
+      "segment": "EIRE",
+      "start": "2011-01-03",
+      "end": "2011-01-29",
+      "magnitude": 0.927,
+      "detail": ""
+    },
+    {
+      "kind": "prix",
+      "segment": "Germany",
+      "start": "2011-04-08",
+      "end": "2011-04-25",
+      "magnitude": -0.209,
+      "detail": ""
+    },
+    {
+      "kind": "volume_baisse",
+      "segment": "France",
+      "start": "2011-05-18",
+      "end": "2011-05-26",
+      "magnitude": 0.753,
+      "detail": ""
+    },
+    {
+      "kind": "vides",
+      "segment": "Germany",
+      "start": "2010-07-01",
+      "end": "2010-07-24",
+      "magnitude": 0.339,
+      "detail": ""
+    },
+    {
+      "kind": "vides",
+      "segment": "United Kingdom",
+      "start": "2011-10-16",
+      "end": "2011-10-26",
+      "magnitude": 0.299,
+      "detail": ""
+    },
+    {
+      "kind": "prix",
+      "segment": "Germany",
+      "start": "2010-01-19",
+      "end": "2010-02-06",
+      "magnitude": 0.218,
+      "detail": ""
+    },
+    {
+      "kind": "volume_hausse",
+      "segment": "Germany",
+      "start": "2011-02-10",
+      "end": "2011-02-22",
+      "magnitude": 0.509,
+      "detail": ""
+    },
+    {
+      "kind": "volume_baisse",
+      "segment": "Netherlands",
+      "start": "2011-06-13",
+      "end": "2011-06-26",
+      "magnitude": 0.661,
+      "detail": ""
+    },
+    {
+      "kind": "prix",
+      "segment": "France",
+      "start": "2010-08-09",
+      "end": "2010-08-29",
+      "magnitude": 0.113,
+      "detail": ""
+    },
+    {
+      "kind": "vides",
+      "segment": "Netherlands",
+      "start": "2011-10-01",
+      "end": "2011-10-27",
+      "magnitude": 0.389,
+      "detail": ""
+    },
+    {
+      "kind": "vides",
+      "segment": "France",
+      "start": "2010-03-18",
+      "end": "2010-04-13",
+      "magnitude": 0.163,
+      "detail": ""
+    },
+    {
+      "kind": "volume_baisse",
+      "segment": "France",
+      "start": "2011-03-04",
+      "end": "2011-03-22",
+      "magnitude": 0.555,
+      "detail": ""
+    },
+    {
+      "kind": "volume_hausse",
+      "segment": "United Kingdom",
+      "start": "2011-05-08",
+      "end": "2011-05-20",
+      "magnitude": 0.885,
+      "detail": ""
+    },
+    {
+      "kind": "prix",
+      "segment": "EIRE",
+      "start": "2011-10-29",
+      "end": "2011-11-06",
+      "magnitude": -0.194,
+      "detail": ""
+    },
+    {
+      "kind": "volume_hausse",
+      "segment": "EIRE",
+      "start": "2011-04-10",
+      "end": "2011-05-04",
+      "magnitude": 0.467,
+      "detail": ""
+    },
+    {
+      "kind": "volume_baisse",
+      "segment": "Germany",
+      "start": "2010-04-18",
+      "end": "2010-04-27",
+      "magnitude": 0.541,
+      "detail": ""
+    },
+    {
+      "kind": "volume_hausse",
+      "segment": "France",
+      "start": "2010-12-02",
+      "end": "2010-12-10",
+      "magnitude": 0.788,
+      "detail": ""
+    },
+    {
+      "kind": "volume_hausse",
+      "segment": "United Kingdom",
+      "start": "2010-09-25",
+      "end": "2010-10-02",
+      "magnitude": 0.981,
+      "detail": ""
+    },
+    {
+      "kind": "volume_baisse",
+      "segment": "Germany",
+      "start": "2011-09-03",
+      "end": "2011-09-28",
+      "magnitude": 0.573,
+      "detail": ""
+    },
+    {
+      "kind": "vides",
+      "segment": "EIRE",
+      "start": "2011-06-22",
+      "end": "2011-07-13",
+      "magnitude": 0.262,
+      "detail": ""
+    },
+    {
+      "kind": "prix",
+      "segment": "France",
+      "start": "2011-07-18",
+      "end": "2011-07-26",
+      "magnitude": 0.149,
+      "detail": ""
+    },
+    {
+      "kind": "volume_baisse",
+      "segment": "Netherlands",
+      "start": "2010-10-01",
+      "end": "2010-10-14",
+      "magnitude": 0.523,
+      "detail": ""
+    },
+    {
+      "kind": "vides",
+      "segment": "United Kingdom",
+      "start": "2010-02-19",
+      "end": "2010-03-19",
+      "magnitude": 0.317,
+      "detail": ""
+    }
+  ],
+  "resultats": [
+    {
+      "prix": "brut",
+      "reglage": {
+        "method": "A_regles",
+        "calendar": false,
+        "volume_ratio": 0.8,
+        "empty_rise": 0.1,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 12,
+      "taux_7j": 0.4,
+      "detectees_total": 17,
+      "delai_median_jours": 4.0,
+      "episodes": 145,
+      "fausses_alarmes": 86,
+      "fausses_alarmes_par_mois": 3.55,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 1.0,
+        "volume_baisse": 0.222,
+        "volume_hausse": 0.5
+      },
+      "fausses_alarmes_par_an": 42.6
+    },
+    {
+      "prix": "brut",
+      "reglage": {
+        "method": "A_regles",
+        "calendar": false,
+        "volume_ratio": 0.8,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 12,
+      "taux_7j": 0.4,
+      "detectees_total": 17,
+      "delai_median_jours": 3.0,
+      "episodes": 151,
+      "fausses_alarmes": 88,
+      "fausses_alarmes_par_mois": 3.63,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 1.0,
+        "volume_baisse": 0.222,
+        "volume_hausse": 0.5
+      },
+      "fausses_alarmes_par_an": 43.6
+    },
+    {
+      "prix": "brut",
+      "reglage": {
+        "method": "A_regles",
+        "calendar": false,
+        "volume_ratio": 0.5,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 30,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 8,
+      "taux_7j": 0.2667,
+      "detectees_total": 14,
+      "delai_median_jours": 4.5,
+      "episodes": 131,
+      "fausses_alarmes": 74,
+      "fausses_alarmes_par_mois": 3.05,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 1.0,
+        "volume_baisse": 0.111,
+        "volume_hausse": 0.125
+      },
+      "fausses_alarmes_par_an": 36.6
+    },
+    {
+      "prix": "brut",
+      "reglage": {
+        "method": "A_regles",
+        "calendar": false,
+        "volume_ratio": 1.2,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 10,
+      "taux_7j": 0.3333,
+      "detectees_total": 16,
+      "delai_median_jours": 4.0,
+      "episodes": 112,
+      "fausses_alarmes": 63,
+      "fausses_alarmes_par_mois": 2.6,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 1.0,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.5
+      },
+      "fausses_alarmes_par_an": 31.2
+    },
+    {
+      "prix": "brut",
+      "reglage": {
+        "method": "B_tests",
+        "calendar": false,
+        "volume_ratio": 0.3,
+        "empty_rise": 0.05,
+        "psi": 0.5,
+        "alpha": 0.01,
+        "min_count": 30,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 6,
+      "taux_7j": 0.2,
+      "detectees_total": 12,
+      "delai_median_jours": 7.0,
+      "episodes": 170,
+      "fausses_alarmes": 99,
+      "fausses_alarmes_par_mois": 4.08,
+      "taux_7j_par_type": {
+        "prix": 0.286,
+        "vides": 0.667,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.0
+      },
+      "fausses_alarmes_par_an": 49.0
+    },
+    {
+      "prix": "brut",
+      "reglage": {
+        "method": "B_tests",
+        "calendar": false,
+        "volume_ratio": 0.3,
+        "empty_rise": 0.05,
+        "psi": 2.0,
+        "alpha": 0.0001,
+        "min_count": 30,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 5,
+      "taux_7j": 0.1667,
+      "detectees_total": 9,
+      "delai_median_jours": 6.0,
+      "episodes": 136,
+      "fausses_alarmes": 77,
+      "fausses_alarmes_par_mois": 3.18,
+      "taux_7j_par_type": {
+        "prix": 0.286,
+        "vides": 0.5,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.0
+      },
+      "fausses_alarmes_par_an": 38.1
+    },
+    {
+      "prix": "brut",
+      "reglage": {
+        "method": "C_cusum",
+        "calendar": false,
+        "volume_ratio": 0.3,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 12.0
+      },
+      "derives": 30,
+      "detectees_7j": 2,
+      "taux_7j": 0.0667,
+      "detectees_total": 7,
+      "delai_median_jours": 10.0,
+      "episodes": 20,
+      "fausses_alarmes": 8,
+      "fausses_alarmes_par_mois": 0.33,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 0.0,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.25
+      },
+      "fausses_alarmes_par_an": 4.0
+    },
+    {
+      "prix": "brut",
+      "reglage": {
+        "method": "C_cusum",
+        "calendar": false,
+        "volume_ratio": 0.3,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 20.0
+      },
+      "derives": 30,
+      "detectees_7j": 1,
+      "taux_7j": 0.0333,
+      "detectees_total": 2,
+      "delai_median_jours": 15.0,
+      "episodes": 8,
+      "fausses_alarmes": 3,
+      "fausses_alarmes_par_mois": 0.12,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 0.0,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.125
+      },
+      "fausses_alarmes_par_an": 1.5
+    },
+    {
+      "prix": "par_produit",
+      "reglage": {
+        "method": "A_regles",
+        "calendar": false,
+        "volume_ratio": 0.8,
+        "empty_rise": 0.1,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 12,
+      "taux_7j": 0.4,
+      "detectees_total": 17,
+      "delai_median_jours": 4.0,
+      "episodes": 145,
+      "fausses_alarmes": 86,
+      "fausses_alarmes_par_mois": 3.55,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 1.0,
+        "volume_baisse": 0.222,
+        "volume_hausse": 0.5
+      },
+      "fausses_alarmes_par_an": 42.6
+    },
+    {
+      "prix": "par_produit",
+      "reglage": {
+        "method": "A_regles",
+        "calendar": false,
+        "volume_ratio": 0.8,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 12,
+      "taux_7j": 0.4,
+      "detectees_total": 17,
+      "delai_median_jours": 3.0,
+      "episodes": 151,
+      "fausses_alarmes": 88,
+      "fausses_alarmes_par_mois": 3.63,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 1.0,
+        "volume_baisse": 0.222,
+        "volume_hausse": 0.5
+      },
+      "fausses_alarmes_par_an": 43.6
+    },
+    {
+      "prix": "par_produit",
+      "reglage": {
+        "method": "A_regles",
+        "calendar": false,
+        "volume_ratio": 0.5,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 30,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 8,
+      "taux_7j": 0.2667,
+      "detectees_total": 14,
+      "delai_median_jours": 4.5,
+      "episodes": 131,
+      "fausses_alarmes": 74,
+      "fausses_alarmes_par_mois": 3.05,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 1.0,
+        "volume_baisse": 0.111,
+        "volume_hausse": 0.125
+      },
+      "fausses_alarmes_par_an": 36.6
+    },
+    {
+      "prix": "par_produit",
+      "reglage": {
+        "method": "A_regles",
+        "calendar": false,
+        "volume_ratio": 1.2,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 10,
+      "taux_7j": 0.3333,
+      "detectees_total": 16,
+      "delai_median_jours": 4.0,
+      "episodes": 112,
+      "fausses_alarmes": 63,
+      "fausses_alarmes_par_mois": 2.6,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 1.0,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.5
+      },
+      "fausses_alarmes_par_an": 31.2
+    },
+    {
+      "prix": "par_produit",
+      "reglage": {
+        "method": "B_tests",
+        "calendar": false,
+        "volume_ratio": 0.3,
+        "empty_rise": 0.05,
+        "psi": 0.5,
+        "alpha": 0.01,
+        "min_count": 30,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 9,
+      "taux_7j": 0.3,
+      "detectees_total": 12,
+      "delai_median_jours": 0.0,
+      "episodes": 118,
+      "fausses_alarmes": 64,
+      "fausses_alarmes_par_mois": 2.64,
+      "taux_7j_par_type": {
+        "prix": 0.714,
+        "vides": 0.667,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.0
+      },
+      "fausses_alarmes_par_an": 31.7
+    },
+    {
+      "prix": "par_produit",
+      "reglage": {
+        "method": "B_tests",
+        "calendar": false,
+        "volume_ratio": 0.3,
+        "empty_rise": 0.05,
+        "psi": 2.0,
+        "alpha": 0.0001,
+        "min_count": 30,
+        "cusum_k": 0.5,
+        "cusum_h": 5.0
+      },
+      "derives": 30,
+      "detectees_7j": 8,
+      "taux_7j": 0.2667,
+      "detectees_total": 11,
+      "delai_median_jours": 1.0,
+      "episodes": 122,
+      "fausses_alarmes": 72,
+      "fausses_alarmes_par_mois": 2.97,
+      "taux_7j_par_type": {
+        "prix": 0.714,
+        "vides": 0.5,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.0
+      },
+      "fausses_alarmes_par_an": 35.6
+    },
+    {
+      "prix": "par_produit",
+      "reglage": {
+        "method": "C_cusum",
+        "calendar": false,
+        "volume_ratio": 0.3,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 12.0
+      },
+      "derives": 30,
+      "detectees_7j": 3,
+      "taux_7j": 0.1,
+      "detectees_total": 9,
+      "delai_median_jours": 10.0,
+      "episodes": 20,
+      "fausses_alarmes": 7,
+      "fausses_alarmes_par_mois": 0.29,
+      "taux_7j_par_type": {
+        "prix": 0.143,
+        "vides": 0.0,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.25
+      },
+      "fausses_alarmes_par_an": 3.5
+    },
+    {
+      "prix": "par_produit",
+      "reglage": {
+        "method": "C_cusum",
+        "calendar": false,
+        "volume_ratio": 0.3,
+        "empty_rise": 0.05,
+        "psi": 0.25,
+        "alpha": 0.01,
+        "min_count": 10,
+        "cusum_k": 0.5,
+        "cusum_h": 20.0
+      },
+      "derives": 30,
+      "detectees_7j": 1,
+      "taux_7j": 0.0333,
+      "detectees_total": 3,
+      "delai_median_jours": 10.0,
+      "episodes": 9,
+      "fausses_alarmes": 3,
+      "fausses_alarmes_par_mois": 0.12,
+      "taux_7j_par_type": {
+        "prix": 0.0,
+        "vides": 0.0,
+        "volume_baisse": 0.0,
+        "volume_hausse": 0.125
+      },
+      "fausses_alarmes_par_an": 1.5
+    }
+  ]
+}

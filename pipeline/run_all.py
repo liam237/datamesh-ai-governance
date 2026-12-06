@@ -46,7 +46,13 @@ def _design_mechanism9() -> None:
     main()
 
 
-# Les examens (mécanismes 1, 4 et 9, fichiers evaluation/final_exam_*.py) ne sont PAS ici :
+def _design_mechanism2() -> None:
+    from evaluation.evaluate_drift import main
+
+    main()
+
+
+# Les examens (mécanismes 1, 2, 4 et 9) et l'essai sur Online Retail II, fichiers evaluation/final_exam_*.py) ne sont PAS ici :
 # chacun ne doit s'exécuter qu'une fois, à la main.
 # L'examen du mécanisme 1 (evaluation/final_exam_mechanism1.py) n'est PAS ici :
 # il ne doit s'exécuter qu'une fois, à la main.
@@ -62,6 +68,7 @@ STEPS = [
     ("Mécanisme 1 : boucle avec le Data Steward, réglage et vérification", _design_mechanism1),
     ("Mécanisme 4 : données personnelles, comparaison et vérification", _design_mechanism4),
     ("Mécanisme 9 : doublons de clients, comparaison et vérification", _design_mechanism9),
+    ("Mécanisme 2 : dérives, réglage des deux niveaux d'alerte et vérification", _design_mechanism2),
     ("Évaluation des autres mécanismes : métriques et figures", None),
 ]
 

@@ -1,0 +1,375 @@
+{
+  "n_derives": 64,
+  "niveaux": {
+    "niveau_1_signal": {
+      "gagnant_fixe": "B_tests",
+      "resultats": {
+        "A_regles": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": false,
+            "volume_ratio": 0.8,
+            "empty_rise": 0.1,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 64,
+          "detectees_7j": 10,
+          "taux_7j": 0.1562,
+          "detectees_total": 16,
+          "delai_median_jours": 6.5,
+          "episodes": 74,
+          "fausses_alarmes": 39,
+          "fausses_alarmes_par_mois": 3.25,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.667,
+            "volume_baisse": 0.1,
+            "volume_hausse": 0.179
+          },
+          "secondes": 17.0,
+          "respecte_plafond": true
+        },
+        "A_regles+calendrier": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": true,
+            "volume_ratio": 0.8,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 64,
+          "detectees_7j": 5,
+          "taux_7j": 0.0781,
+          "detectees_total": 11,
+          "delai_median_jours": 10.0,
+          "episodes": 38,
+          "fausses_alarmes": 16,
+          "fausses_alarmes_par_mois": 1.33,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.5,
+            "volume_baisse": 0.1,
+            "volume_hausse": 0.036
+          },
+          "secondes": 17.0,
+          "respecte_plafond": true
+        },
+        "B_tests": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.5,
+            "alpha": 0.01,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 64,
+          "detectees_7j": 8,
+          "taux_7j": 0.125,
+          "detectees_total": 10,
+          "delai_median_jours": 5.0,
+          "episodes": 73,
+          "fausses_alarmes": 39,
+          "fausses_alarmes_par_mois": 3.25,
+          "taux_7j_par_type": {
+            "canal": 0.3,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.2,
+            "volume_hausse": 0.107
+          },
+          "secondes": 17.0,
+          "respecte_plafond": true
+        },
+        "B_tests+calendrier": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.5,
+            "alpha": 0.01,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 64,
+          "detectees_7j": 7,
+          "taux_7j": 0.1094,
+          "detectees_total": 9,
+          "delai_median_jours": 5.0,
+          "episodes": 52,
+          "fausses_alarmes": 22,
+          "fausses_alarmes_par_mois": 1.83,
+          "taux_7j_par_type": {
+            "canal": 0.3,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.2,
+            "volume_hausse": 0.071
+          },
+          "secondes": 17.0,
+          "respecte_plafond": true
+        },
+        "C_cusum": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 12.0
+          },
+          "derives": 64,
+          "detectees_7j": 8,
+          "taux_7j": 0.125,
+          "detectees_total": 17,
+          "delai_median_jours": 8.0,
+          "episodes": 71,
+          "fausses_alarmes": 34,
+          "fausses_alarmes_par_mois": 2.83,
+          "taux_7j_par_type": {
+            "canal": 0.2,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.2,
+            "volume_hausse": 0.143
+          },
+          "secondes": 1.3,
+          "respecte_plafond": true
+        },
+        "C_cusum+calendrier": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 12.0
+          },
+          "derives": 64,
+          "detectees_7j": 6,
+          "taux_7j": 0.0938,
+          "detectees_total": 11,
+          "delai_median_jours": 7.0,
+          "episodes": 37,
+          "fausses_alarmes": 14,
+          "fausses_alarmes_par_mois": 1.17,
+          "taux_7j_par_type": {
+            "canal": 0.2,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.2,
+            "volume_hausse": 0.071
+          },
+          "secondes": 1.3,
+          "respecte_plafond": true
+        }
+      }
+    },
+    "niveau_2_alerte": {
+      "gagnant_fixe": "A_regles+calendrier",
+      "resultats": {
+        "A_regles": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": false,
+            "volume_ratio": 0.5,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 64,
+          "detectees_7j": 5,
+          "taux_7j": 0.0781,
+          "detectees_total": 8,
+          "delai_median_jours": 6.0,
+          "episodes": 23,
+          "fausses_alarmes": 11,
+          "fausses_alarmes_par_mois": 0.92,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.2,
+            "volume_hausse": 0.107
+          },
+          "secondes": 14.5,
+          "respecte_plafond": true
+        },
+        "A_regles+calendrier": {
+          "reglage": {
+            "method": "A_regles",
+            "calendar": true,
+            "volume_ratio": 1.2,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 64,
+          "detectees_7j": 4,
+          "taux_7j": 0.0625,
+          "detectees_total": 6,
+          "delai_median_jours": 6.0,
+          "episodes": 17,
+          "fausses_alarmes": 8,
+          "fausses_alarmes_par_mois": 0.67,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.5,
+            "volume_baisse": 0.0,
+            "volume_hausse": 0.036
+          },
+          "secondes": 14.5,
+          "respecte_plafond": true
+        },
+        "B_tests": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 2.0,
+            "alpha": 0.0001,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 64,
+          "detectees_7j": 4,
+          "taux_7j": 0.0625,
+          "detectees_total": 7,
+          "delai_median_jours": 6.0,
+          "episodes": 32,
+          "fausses_alarmes": 17,
+          "fausses_alarmes_par_mois": 1.42,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.1,
+            "volume_hausse": 0.107
+          },
+          "secondes": 14.5,
+          "respecte_plafond": false
+        },
+        "B_tests+calendrier": {
+          "reglage": {
+            "method": "B_tests",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 2.0,
+            "alpha": 0.0001,
+            "min_count": 30,
+            "cusum_k": 0.5,
+            "cusum_h": 5.0
+          },
+          "derives": 64,
+          "detectees_7j": 3,
+          "taux_7j": 0.0469,
+          "detectees_total": 7,
+          "delai_median_jours": 8.0,
+          "episodes": 15,
+          "fausses_alarmes": 4,
+          "fausses_alarmes_par_mois": 0.33,
+          "taux_7j_par_type": {
+            "canal": 0.0,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.2,
+            "volume_hausse": 0.036
+          },
+          "secondes": 14.5,
+          "respecte_plafond": true
+        },
+        "C_cusum": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": false,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 20.0
+          },
+          "derives": 64,
+          "detectees_7j": 6,
+          "taux_7j": 0.0938,
+          "detectees_total": 10,
+          "delai_median_jours": 6.0,
+          "episodes": 26,
+          "fausses_alarmes": 12,
+          "fausses_alarmes_par_mois": 1.0,
+          "taux_7j_par_type": {
+            "canal": 0.1,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.1,
+            "volume_hausse": 0.143
+          },
+          "secondes": 1.4,
+          "respecte_plafond": true
+        },
+        "C_cusum+calendrier": {
+          "reglage": {
+            "method": "C_cusum",
+            "calendar": true,
+            "volume_ratio": 0.3,
+            "empty_rise": 0.05,
+            "psi": 0.25,
+            "alpha": 0.01,
+            "min_count": 10,
+            "cusum_k": 0.5,
+            "cusum_h": 20.0
+          },
+          "derives": 64,
+          "detectees_7j": 2,
+          "taux_7j": 0.0312,
+          "detectees_total": 5,
+          "delai_median_jours": 9.0,
+          "episodes": 9,
+          "fausses_alarmes": 3,
+          "fausses_alarmes_par_mois": 0.25,
+          "taux_7j_par_type": {
+            "canal": 0.1,
+            "prix": 0.0,
+            "vides": 0.0,
+            "volume_baisse": 0.1,
+            "volume_hausse": 0.0
+          },
+          "secondes": 1.4,
+          "respecte_plafond": true
+        }
+      }
+    }
+  }
+}

@@ -49,3 +49,10 @@ def test_episodes_regroupent_les_alertes_rapprochees():
 def test_injection_reproductible_et_sans_chevauchement():
     p1, p2 = plan(7), plan(7)
     assert [vars(e) for e in p1] == [vars(e) for e in p2] and len(p1) == 50
+
+
+def test_examen_et_essai_reel_jamais_lances_automatiquement():
+    import pathlib
+    pipeline = (pathlib.Path(__file__).resolve().parents[1] / "pipeline" / "run_all.py").read_text(encoding="utf-8")
+    for forbidden in ("final_exam_" + "drift", "online_retail" + "_drift"):
+        assert "from evaluation." + forbidden not in pipeline
