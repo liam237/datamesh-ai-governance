@@ -1,0 +1,65 @@
+{
+  "gagnant_fixe": "B_fellegi_sunter",
+  "resultats": {
+    "A_regles": {
+      "paires_proposees": 100,
+      "VP": 60,
+      "FP": 40,
+      "FN": 0,
+      "precision": 0.6,
+      "rappel": 1.0,
+      "F1": 0.75,
+      "blocage_completude": 1.0,
+      "blocage_paires_candidates": 388612,
+      "blocage_reduction": 0.916968,
+      "rappel_par_variation": {
+        "email_different": 1.0,
+        "faute_de_frappe": 1.0,
+        "initiale_prenom": 1.0,
+        "sans_accents": 1.0
+      },
+      "homonymes_fusionnes_a_tort": "40 / 40",
+      "secondes": 1.0
+    },
+    "B_fellegi_sunter": {
+      "paires_proposees": 57,
+      "VP": 57,
+      "FP": 0,
+      "FN": 3,
+      "precision": 1.0,
+      "rappel": 0.95,
+      "F1": 0.9744,
+      "blocage_completude": 1.0,
+      "blocage_paires_candidates": 388612,
+      "blocage_reduction": 0.916968,
+      "rappel_par_variation": {
+        "email_different": 0.8,
+        "faute_de_frappe": 1.0,
+        "initiale_prenom": 1.0,
+        "sans_accents": 1.0
+      },
+      "homonymes_fusionnes_a_tort": "0 / 40",
+      "secondes": 1.58
+    },
+    "C_supervise": {
+      "paires_proposees": 60,
+      "VP": 59,
+      "FP": 1,
+      "FN": 1,
+      "precision": 0.9833,
+      "rappel": 0.9833,
+      "F1": 0.9833,
+      "blocage_completude": 1.0,
+      "blocage_paires_candidates": 388612,
+      "blocage_reduction": 0.916968,
+      "rappel_par_variation": {
+        "email_different": 1.0,
+        "faute_de_frappe": 0.9333,
+        "initiale_prenom": 1.0,
+        "sans_accents": 1.0
+      },
+      "homonymes_fusionnes_a_tort": "1 / 40",
+      "secondes": 1.41
+    }
+  }
+}

@@ -22,3 +22,5 @@ typer==0.9.4
 fr_core_news_md @ https://github.com/explosion/spacy-models/releases/download/fr_core_news_md-3.7.0/fr_core_news_md-3.7.0-py3-none-any.whl
 # Lecture du modèle Excel des tickets externes (mécanisme 4)
 openpyxl==3.1.5
+# Mécanisme 9 : doublons (blocage, comparaisons, modèle de Fellegi et Sunter)
+recordlinkage==0.16

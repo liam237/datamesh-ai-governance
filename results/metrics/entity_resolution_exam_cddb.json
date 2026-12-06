@@ -1,0 +1,44 @@
+{
+  "gagnant_fixe": "B_fellegi_sunter",
+  "resultats": {
+    "A_regles": {
+      "paires_proposees": 191,
+      "VP": 183,
+      "FP": 8,
+      "FN": 117,
+      "precision": 0.9581,
+      "rappel": 0.61,
+      "F1": 0.7454,
+      "blocage_completude": 0.9733,
+      "blocage_paires_candidates": 437957,
+      "blocage_reduction": 0.990809,
+      "secondes": 80.49
+    },
+    "B_fellegi_sunter": {
+      "paires_proposees": 5539,
+      "VP": 264,
+      "FP": 5275,
+      "FN": 36,
+      "precision": 0.0477,
+      "rappel": 0.88,
+      "F1": 0.0904,
+      "blocage_completude": 0.9733,
+      "blocage_paires_candidates": 437957,
+      "blocage_reduction": 0.990809,
+      "secondes": 81.33
+    },
+    "C_supervise": {
+      "paires_proposees": 649,
+      "VP": 262,
+      "FP": 387,
+      "FN": 38,
+      "precision": 0.4037,
+      "rappel": 0.8733,
+      "F1": 0.5522,
+      "blocage_completude": 0.9733,
+      "blocage_paires_candidates": 437957,
+      "blocage_reduction": 0.990809,
+      "secondes": 81.54
+    }
+  }
+}

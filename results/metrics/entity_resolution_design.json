@@ -1,0 +1,133 @@
+{
+  "conception": {
+    "A_regles": {
+      "paires_proposees": 100,
+      "VP": 60,
+      "FP": 40,
+      "FN": 0,
+      "precision": 0.6,
+      "rappel": 1.0,
+      "F1": 0.75,
+      "blocage_completude": 1.0,
+      "blocage_paires_candidates": 392411,
+      "blocage_reduction": 0.916156,
+      "rappel_par_variation": {
+        "email_different": 1.0,
+        "faute_de_frappe": 1.0,
+        "initiale_prenom": 1.0,
+        "sans_accents": 1.0
+      },
+      "homonymes_fusionnes_a_tort": "40 / 40",
+      "secondes": 0.98
+    },
+    "B_fellegi_sunter": {
+      "paires_proposees": 56,
+      "VP": 56,
+      "FP": 0,
+      "FN": 4,
+      "precision": 1.0,
+      "rappel": 0.9333,
+      "F1": 0.9655,
+      "blocage_completude": 1.0,
+      "blocage_paires_candidates": 392411,
+      "blocage_reduction": 0.916156,
+      "rappel_par_variation": {
+        "email_different": 0.7333,
+        "faute_de_frappe": 1.0,
+        "initiale_prenom": 1.0,
+        "sans_accents": 1.0
+      },
+      "homonymes_fusionnes_a_tort": "0 / 40",
+      "secondes": 1.52
+    },
+    "C_supervise": {
+      "paires_proposees": 80,
+      "VP": 58,
+      "FP": 22,
+      "FN": 2,
+      "precision": 0.725,
+      "rappel": 0.9667,
+      "F1": 0.8286,
+      "blocage_completude": 1.0,
+      "blocage_paires_candidates": 392411,
+      "blocage_reduction": 0.916156,
+      "rappel_par_variation": {
+        "email_different": 1.0,
+        "faute_de_frappe": 1.0,
+        "initiale_prenom": 0.8667,
+        "sans_accents": 1.0
+      },
+      "homonymes_fusionnes_a_tort": "1 / 40",
+      "secondes": 5.4
+    }
+  },
+  "developpement": {
+    "A_regles": {
+      "paires_proposees": 101,
+      "VP": 60,
+      "FP": 41,
+      "FN": 0,
+      "precision": 0.5941,
+      "rappel": 1.0,
+      "F1": 0.7453,
+      "blocage_completude": 1.0,
+      "blocage_paires_candidates": 400524,
+      "blocage_reduction": 0.914423,
+      "rappel_par_variation": {
+        "email_different": 1.0,
+        "faute_de_frappe": 1.0,
+        "initiale_prenom": 1.0,
+        "sans_accents": 1.0
+      },
+      "homonymes_fusionnes_a_tort": "40 / 40",
+      "secondes": 1.04
+    },
+    "B_fellegi_sunter": {
+      "paires_proposees": 55,
+      "VP": 55,
+      "FP": 0,
+      "FN": 5,
+      "precision": 1.0,
+      "rappel": 0.9167,
+      "F1": 0.9565,
+      "blocage_completude": 1.0,
+      "blocage_paires_candidates": 400524,
+      "blocage_reduction": 0.914423,
+      "rappel_par_variation": {
+        "email_different": 0.6667,
+        "faute_de_frappe": 1.0,
+        "initiale_prenom": 1.0,
+        "sans_accents": 1.0
+      },
+      "homonymes_fusionnes_a_tort": "0 / 40",
+      "secondes": 1.56
+    },
+    "C_supervise": {
+      "paires_proposees": 63,
+      "VP": 58,
+      "FP": 5,
+      "FN": 2,
+      "precision": 0.9206,
+      "rappel": 0.9667,
+      "F1": 0.9431,
+      "blocage_completude": 1.0,
+      "blocage_paires_candidates": 400524,
+      "blocage_reduction": 0.914423,
+      "rappel_par_variation": {
+        "email_different": 1.0,
+        "faute_de_frappe": 0.8667,
+        "initiale_prenom": 1.0,
+        "sans_accents": 1.0
+      },
+      "homonymes_fusionnes_a_tort": "5 / 40",
+      "secondes": 1.58
+    }
+  },
+  "choix": {
+    "gagnant": "B_fellegi_sunter",
+    "eligibles": [
+      "B_fellegi_sunter"
+    ],
+    "raison": "meilleur rappel parmi les méthodes à au moins 95 % de précision"
+  }
+}

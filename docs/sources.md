@@ -23,3 +23,14 @@ Bibliographie tenue au fil du projet. Chaque source est rattachée à l'étape o
 - Saito, T., Rehmsmeier, M. *The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets*. PLOS ONE, 10(3), 2015.
 - Wilcoxon, F. *Individual Comparisons by Ranking Methods*. Biometrics Bulletin, 1(6), 1945.
 - Labovitz, G., Chang, Y. S., Rosansky, V. *Making Quality Work: A Leadership Guide for the Results-Driven Manager*. HarperBusiness, 1993. Origine couramment citée de la règle « 1-10-100 » (prévention 1, correction 10, défaillance 100), qui fonde le critère de coût du mécanisme 1. Présentation : https://martech.org/assessing-impact-poor-data-1-10-100-rule (référence du livre à vérifier sur un exemplaire avant le mémoire).
+
+## Étape 5d : mécanisme 9, doublons de clients
+
+- Fellegi, I. P., Sunter, A. B. *A Theory for Record Linkage*. Journal of the American Statistical Association, 64(328), 1969.
+- De Bruin, J. *Python Record Linkage Toolkit* (`recordlinkage` 0.16), Université d'Utrecht, licence BSD. https://github.com/J535D165/recordlinkage
+- Institut Hasso Plattner (Potsdam), *CD Datasets* : 9 763 CD extraits de freeDB, 300 paires de doublons vérifiées (liste corrigée en 2018). https://hpi.de/en/database-group/projects/data-integration-projects/repeatability/datasets/cd-datasets/
+- Steorts, R., Kaplan, A., Sunil, S. *cd: CD Data for Entity Resolution*, paquet R, CRAN, 2020, licence CC0. https://cran.r-project.org/web/packages/cd/refman/cd.html
+- Copie utilisée : dépôt pyJedAI (AI-team-UoA, Université d'Athènes), licence Apache 2.0, commit eb44609, fichiers `data/der/cddb/cddb.csv` et `gt.csv` → `data_external/cddb/`. https://github.com/AI-team-UoA/pyjedai
+- Draisbach, U., Naumann, F. *DuDe: The Duplicate Detection Toolkit*. Atelier QDB, VLDB 2010.
+- Draisbach, U., Naumann, F. *On Choosing Thresholds for Duplicate Detection* (Research-in-Progress), 2013 (lieu de publication à vérifier ; PDF sur hpi.de).
+- Panse, F., Naumann, F. *Evaluation of Duplicate Detection Algorithms: From Quality Measures to Test Data Generation*. ICDE 2021.
