@@ -1,0 +1,140 @@
+{
+  "A_regex_simple": {
+    "tickets_trouves": "9/20",
+    "ic95_tickets": [
+      0.258,
+      0.658
+    ],
+    "valeurs_masquees": "9/25",
+    "part_valeurs_masquees": 0.36,
+    "ic95_valeurs": [
+      0.202,
+      0.555
+    ],
+    "valeurs_qui_fuient": [
+      "Kamga II",
+      "Koum 2 Paul",
+      "Aissatou",
+      "Benali",
+      "18 rue des Manguiers",
+      "Nguyen",
+      "Haddad",
+      "7 bd des Ecoles",
+      "+33 6 55 44 33 22",
+      "Mballa",
+      "42 avenue des Baobabs",
+      "N'Diaye",
+      "Kim",
+      "3 rue Pasteur",
+      "Amrani",
+      "Novak"
+    ]
+  },
+  "B_regex_cles": {
+    "tickets_trouves": "10/20",
+    "ic95_tickets": [
+      0.299,
+      0.701
+    ],
+    "valeurs_masquees": "10/25",
+    "part_valeurs_masquees": 0.4,
+    "ic95_valeurs": [
+      0.234,
+      0.593
+    ],
+    "valeurs_qui_fuient": [
+      "Kamga II",
+      "Koum 2 Paul",
+      "Aissatou",
+      "Benali",
+      "18 rue des Manguiers",
+      "Nguyen",
+      "Haddad",
+      "7 bd des Ecoles",
+      "Mballa",
+      "42 avenue des Baobabs",
+      "N'Diaye",
+      "Kim",
+      "3 rue Pasteur",
+      "Amrani",
+      "Novak"
+    ]
+  },
+  "B+C_annuaire": {
+    "tickets_trouves": "18/20",
+    "ic95_tickets": [
+      0.699,
+      0.972
+    ],
+    "valeurs_masquees": "19/25",
+    "part_valeurs_masquees": 0.76,
+    "ic95_valeurs": [
+      0.566,
+      0.885
+    ],
+    "valeurs_qui_fuient": [
+      "Aissatou",
+      "Mballa",
+      "N'Diaye",
+      "Kim",
+      "Amrani",
+      "Novak"
+    ]
+  },
+  "B+D_spacy": {
+    "tickets_trouves": "19/20",
+    "ic95_tickets": [
+      0.764,
+      0.991
+    ],
+    "valeurs_masquees": "23/25",
+    "part_valeurs_masquees": 0.92,
+    "ic95_valeurs": [
+      0.75,
+      0.978
+    ],
+    "valeurs_qui_fuient": [
+      "Mballa",
+      "Novak"
+    ]
+  },
+  "B+C_annuaire_filtre": {
+    "tickets_trouves": "18/20",
+    "ic95_tickets": [
+      0.699,
+      0.972
+    ],
+    "valeurs_masquees": "19/25",
+    "part_valeurs_masquees": 0.76,
+    "ic95_valeurs": [
+      0.566,
+      0.885
+    ],
+    "valeurs_qui_fuient": [
+      "Aissatou",
+      "Mballa",
+      "N'Diaye",
+      "Kim",
+      "Amrani",
+      "Novak"
+    ]
+  },
+  "B+D_spacy_filtre": {
+    "tickets_trouves": "18/20",
+    "ic95_tickets": [
+      0.699,
+      0.972
+    ],
+    "valeurs_masquees": "22/25",
+    "part_valeurs_masquees": 0.88,
+    "ic95_valeurs": [
+      0.7,
+      0.958
+    ],
+    "valeurs_qui_fuient": [
+      "Kamga II",
+      "Mballa",
+      "Novak"
+    ]
+  }
+}

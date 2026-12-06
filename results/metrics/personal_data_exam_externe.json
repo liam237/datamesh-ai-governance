@@ -1,0 +1,343 @@
+{
+  "gagnant_fixe": "B+C_annuaire_filtre",
+  "resultats": {
+    "A_regex_simple": {
+      "alertes": 9,
+      "VP": 9,
+      "FP": 0,
+      "FN": 11,
+      "VN": 30,
+      "precision": 1.0,
+      "rappel": 0.45,
+      "F1": 0.6207,
+      "secondes": 0.0,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 0.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.2727,
+        "adresse": 0.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 0.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 20
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "pb livr, rappeler Kamga II demain matin",
+          "attendu": "Kamga II"
+        },
+        {
+          "texte": "voir avec Koum 2 Paul avant renvoi colis",
+          "attendu": "Koum 2 Paul"
+        },
+        {
+          "texte": "nouvelle adresse M. Benali : 18 rue des Manguiers",
+          "attendu": "Benali;18 rue des Manguiers"
+        },
+        {
+          "texte": "Nguyen passera recuperer la cmd vendredi",
+          "attendu": "Nguyen"
+        },
+        {
+          "texte": "Mme Haddad signale retard",
+          "attendu": "Haddad"
+        }
+      ]
+    },
+    "B_regex_cles": {
+      "alertes": 10,
+      "VP": 10,
+      "FP": 0,
+      "FN": 10,
+      "VN": 30,
+      "precision": 1.0,
+      "rappel": 0.5,
+      "F1": 0.6667,
+      "secondes": 0.0,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.2727,
+        "adresse": 0.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 20
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "pb livr, rappeler Kamga II demain matin",
+          "attendu": "Kamga II"
+        },
+        {
+          "texte": "voir avec Koum 2 Paul avant renvoi colis",
+          "attendu": "Koum 2 Paul"
+        },
+        {
+          "texte": "nouvelle adresse M. Benali : 18 rue des Manguiers",
+          "attendu": "Benali;18 rue des Manguiers"
+        },
+        {
+          "texte": "Nguyen passera recuperer la cmd vendredi",
+          "attendu": "Nguyen"
+        },
+        {
+          "texte": "Mme Haddad signale retard",
+          "attendu": "Haddad"
+        }
+      ]
+    },
+    "B+C_annuaire": {
+      "alertes": 21,
+      "VP": 18,
+      "FP": 3,
+      "FN": 2,
+      "VN": 27,
+      "precision": 0.8571,
+      "rappel": 0.9,
+      "F1": 0.878,
+      "secondes": 0.0,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.8182,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.4545,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 3,
+        "pieges": 20
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 3
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "Benali Transport en retard",
+          "trouve": [
+            "Benali"
+          ]
+        },
+        {
+          "texte": "produit fauteuil Louis indispo",
+          "trouve": [
+            "Louis"
+          ]
+        },
+        {
+          "texte": "Martin Logistique relancée",
+          "trouve": [
+            "Martin"
+          ]
+        }
+      ],
+      "exemples_manques": [
+        {
+          "texte": "Mballa receptionnera le colis",
+          "attendu": "Mballa"
+        },
+        {
+          "texte": "rappel mr N'Diaye demain",
+          "attendu": "N'Diaye"
+        }
+      ]
+    },
+    "B+D_spacy": {
+      "alertes": 21,
+      "VP": 19,
+      "FP": 2,
+      "FN": 1,
+      "VN": 28,
+      "precision": 0.9048,
+      "rappel": 0.95,
+      "F1": 0.9268,
+      "secondes": 3.45,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.9091,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.8182,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 2,
+        "pieges": 20
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 2
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "produit fauteuil Louis indispo",
+          "trouve": [
+            "Louis"
+          ]
+        },
+        {
+          "texte": "Martin Logistique relancée",
+          "trouve": [
+            "Martin Logistique"
+          ]
+        }
+      ],
+      "exemples_manques": [
+        {
+          "texte": "Mballa receptionnera le colis",
+          "attendu": "Mballa"
+        }
+      ]
+    },
+    "B+C_annuaire_filtre": {
+      "alertes": 19,
+      "VP": 18,
+      "FP": 1,
+      "FN": 2,
+      "VN": 29,
+      "precision": 0.9474,
+      "rappel": 0.9,
+      "F1": 0.9231,
+      "secondes": 0.0,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.8182,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.4545,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 1,
+        "pieges": 20
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 1
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "produit fauteuil Louis indispo",
+          "trouve": [
+            "Louis"
+          ]
+        }
+      ],
+      "exemples_manques": [
+        {
+          "texte": "Mballa receptionnera le colis",
+          "attendu": "Mballa"
+        },
+        {
+          "texte": "rappel mr N'Diaye demain",
+          "attendu": "N'Diaye"
+        }
+      ]
+    },
+    "B+D_spacy_filtre": {
+      "alertes": 20,
+      "VP": 18,
+      "FP": 2,
+      "FN": 2,
+      "VN": 28,
+      "precision": 0.9,
+      "rappel": 0.9,
+      "F1": 0.9,
+      "secondes": 0.03,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.8182,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.7273,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 2,
+        "pieges": 20
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 2
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "produit fauteuil Louis indispo",
+          "trouve": [
+            "Louis"
+          ]
+        },
+        {
+          "texte": "Martin Logistique relancée",
+          "trouve": [
+            "Martin Logistique"
+          ]
+        }
+      ],
+      "exemples_manques": [
+        {
+          "texte": "pb livr, rappeler Kamga II demain matin",
+          "attendu": "Kamga II"
+        },
+        {
+          "texte": "Mballa receptionnera le colis",
+          "attendu": "Mballa"
+        }
+      ]
+    }
+  }
+}
