@@ -58,7 +58,13 @@ def _design_mechanism3() -> None:
     main()
 
 
-# Les examens (mécanismes 1, 2, 3, 4 et 9) et les essais sur Online Retail II, fichiers evaluation/final_exam_*.py) ne sont PAS ici :
+def _design_mechanism6() -> None:
+    from evaluation.evaluate_behaviour import main
+
+    main()
+
+
+# Les examens (mécanismes 1, 2, 3, 4, 6 et 9) et les essais sur Online Retail II, fichiers evaluation/final_exam_*.py) ne sont PAS ici :
 # chacun ne doit s'exécuter qu'une fois, à la main.
 # L'examen du mécanisme 1 (evaluation/final_exam_mechanism1.py) n'est PAS ici :
 # il ne doit s'exécuter qu'une fois, à la main.
@@ -76,6 +82,7 @@ STEPS = [
     ("Mécanisme 9 : doublons de clients, comparaison et vérification", _design_mechanism9),
     ("Mécanisme 2 : dérives, réglage des deux niveaux d'alerte et vérification", _design_mechanism2),
     ("Mécanisme 3 : auto-correction, règles autorisées et vérification", _design_mechanism3),
+    ("Mécanisme 6 : comportements d'accès, réglage et vérification", _design_mechanism6),
     ("Évaluation des autres mécanismes : métriques et figures", None),
 ]
 

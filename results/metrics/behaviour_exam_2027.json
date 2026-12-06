@@ -1,0 +1,80 @@
+{
+  "gagnant_fixe": "A_regles",
+  "resultats": {
+    "A_regles": {
+      "reglage": {
+        "method": "A_regles",
+        "hors_heures": 6,
+        "export_lignes": 1000000.0,
+        "refus": 3,
+        "z": 5.0,
+        "part": 0.01
+      },
+      "scenarios": 30,
+      "detectes_1j": 18,
+      "taux_1j": 0.6,
+      "detectes_total": 26,
+      "journees_signalees": 56,
+      "fausses_alarmes": 15,
+      "fausses_alarmes_par_semaine": 0.29,
+      "taux_1j_par_scenario": {
+        "derive_lente": 0.2,
+        "export_massif": 0.0,
+        "horaires_inhabituels": 0.5,
+        "produit_hors_habitudes": 0.8,
+        "refus_repetes": 1.0
+      },
+      "respecte_plafond": true
+    },
+    "B_profil": {
+      "reglage": {
+        "method": "B_profil",
+        "hors_heures": 1,
+        "export_lignes": 100000.0,
+        "refus": 5,
+        "z": 20.0,
+        "part": 0.01
+      },
+      "scenarios": 30,
+      "detectes_1j": 4,
+      "taux_1j": 0.1333,
+      "detectes_total": 4,
+      "journees_signalees": 83,
+      "fausses_alarmes": 79,
+      "fausses_alarmes_par_semaine": 1.52,
+      "taux_1j_par_scenario": {
+        "derive_lente": 0.0,
+        "export_massif": 1.0,
+        "horaires_inhabituels": 0.0,
+        "produit_hors_habitudes": 0.1,
+        "refus_repetes": 0.5
+      },
+      "respecte_plafond": true
+    },
+    "C_isolation": {
+      "reglage": {
+        "method": "C_isolation",
+        "hors_heures": 1,
+        "export_lignes": 100000.0,
+        "refus": 5,
+        "z": 5.0,
+        "part": 0.02
+      },
+      "scenarios": 30,
+      "detectes_1j": 14,
+      "taux_1j": 0.4667,
+      "detectes_total": 19,
+      "journees_signalees": 278,
+      "fausses_alarmes": 249,
+      "fausses_alarmes_par_semaine": 4.78,
+      "taux_1j_par_scenario": {
+        "derive_lente": 0.0,
+        "export_massif": 0.0,
+        "horaires_inhabituels": 0.1,
+        "produit_hors_habitudes": 1.0,
+        "refus_repetes": 0.75
+      },
+      "respecte_plafond": true
+    }
+  }
+}
