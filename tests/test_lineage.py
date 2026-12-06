@@ -57,3 +57,30 @@ def test_analyse_d_impact_et_couverture():
                                                                 "service_client.clients_finance"], SCHEMA):
             if col != "__indirect__":
                 assert g.sources(out, col), f"{out}.{col} sans origine"
+
+
+def test_la_validation_declare_ses_filtres_et_le_referentiel_client():
+    """Corrigé à l'étape 7b bis : la quarantaine dépend des colonnes lues par le contrat (dont le
+    client connu du Service client), et le masquage dépend de l'annuaire des clients."""
+    checked = FR.contract_checked_columns()
+    assert ("ventes.transactions", "canal") in checked                       # règle « canal connu »
+    assert ("service_client.clients_interne", "client_id") in checked       # règle « client connu »
+    g = L.ColumnGraph(events())
+    hit = g.impact("ventes.transactions", "canal")
+    assert ("finance.ca_mensuel", "ca_eur") in hit                          # par les lignes retenues
+    assert not [x for x in g.impact("ventes.transactions", "canal", direct_only=True) if x[0].startswith("finance.")]
+    assert ("service_client.tickets_masques", "commentaire") in g.impact("service_client.clients_interne", "nom")
+    steps = {s.job: s for s in FR.steps()}
+    assert "service_client.clients_interne" in steps["ventes.validation"].inputs
+    assert "service_client.clients_interne" in steps["service_client.masquage"].inputs
+
+
+def test_la_publication_suit_le_contrat_actuel():
+    import pandas as pd
+    tx = pd.DataFrame({"transaction_id": ["T1"], "date_transaction": [pd.Timestamp("2025-03-01 22:00")],
+                       "client_id": ["C1"], "type_transaction": ["vente"], "categorie": ["Maison"],
+                       "montant": [10.0], "quantite": [1], "pays": ["FR"], "devise": ["EUR"],
+                       "segment": ["Particulier"], "canal": ["Magasin"]})
+    clients = pd.DataFrame({"client_id": ["C1"]})
+    flags = FR.quarantine_flags(tx, clients)
+    assert flags.loc["T1", "q-magasin-horaires"]                            # règle ajoutée en 1.1.0

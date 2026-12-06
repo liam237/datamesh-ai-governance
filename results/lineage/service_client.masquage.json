@@ -41,6 +41,45 @@
           ]
         }
       }
+    },
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "service_client.clients_interne",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "client_id"
+            },
+            {
+              "name": "prenom"
+            },
+            {
+              "name": "nom"
+            },
+            {
+              "name": "email"
+            },
+            {
+              "name": "telephone"
+            },
+            {
+              "name": "ville"
+            },
+            {
+              "name": "pays"
+            },
+            {
+              "name": "segment"
+            },
+            {
+              "name": "date_creation"
+            }
+          ]
+        }
+      }
     }
   ],
   "outputs": [
@@ -89,6 +128,28 @@
                       "masking": false
                     }
                   ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "prenom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "nom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
+                    }
+                  ]
                 }
               ]
             },
@@ -103,6 +164,28 @@
                       "type": "DIRECT",
                       "subtype": "IDENTITY",
                       "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "prenom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "nom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
                     }
                   ]
                 }
@@ -121,6 +204,28 @@
                       "masking": false
                     }
                   ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "prenom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "nom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
+                    }
+                  ]
                 }
               ]
             },
@@ -135,6 +240,28 @@
                       "type": "DIRECT",
                       "subtype": "IDENTITY",
                       "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "prenom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "nom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
                     }
                   ]
                 }
@@ -153,6 +280,28 @@
                       "masking": false
                     }
                   ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "prenom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "nom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
+                    }
+                  ]
                 }
               ]
             },
@@ -167,6 +316,28 @@
                       "type": "DIRECT",
                       "subtype": "TRANSFORMATION",
                       "masking": true
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "prenom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "nom",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "CONDITIONAL"
                     }
                   ]
                 }

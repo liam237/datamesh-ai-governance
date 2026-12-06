@@ -24,6 +24,14 @@ Bibliographie tenue au fil du projet. Chaque source est rattachée à l'étape o
 - Wilcoxon, F. *Individual Comparisons by Ranking Methods*. Biometrics Bulletin, 1(6), 1945.
 - Labovitz, G., Chang, Y. S., Rosansky, V. *Making Quality Work: A Leadership Guide for the Results-Driven Manager*. HarperBusiness, 1993. Origine couramment citée de la règle « 1-10-100 » (prévention 1, correction 10, défaillance 100), qui fonde le critère de coût du mécanisme 1. Présentation : https://martech.org/assessing-impact-poor-data-1-10-100-rule (référence du livre à vérifier sur un exemplaire avant le mémoire).
 
+## Étape 5c : mécanisme 4, données personnelles
+
+- Règlement (UE) 2016/679 (RGPD), article 4.1 (définition de la donnée personnelle) et article 5.1.c (minimisation).
+- ISO 13616-1:2020 (structure de l'IBAN) et ISO/IEC 7064 (clé de contrôle modulo 97-10), utilisées par `iban_is_valid`.
+- Clé de contrôle du numéro de sécurité sociale (NIR) : 97 − (numéro modulo 97), règle publiée par l'Insee et l'Assurance maladie, utilisée par `nir_is_valid`.
+- Honnibal, M., Montani, I., Van Landeghem, S., Boyd, A. *spaCy: Industrial-strength Natural Language Processing in Python*. Zenodo, 2020. doi:10.5281/zenodo.1212303 (Explosion, Berlin ; bibliothèque sous licence MIT). Modèle `fr_core_news_md` 3.7.0 : licence et corpus d'entraînement indiqués sur sa fiche (https://spacy.io/models/fr).
+- GLiNER (Zaratiana et al., NAACL 2024) : envisagé puis écarté, les poids hébergés sur Hugging Face étant inaccessibles depuis l'environnement de travail (journal, étape 5c).
+
 ## Étape 5d : mécanisme 9, doublons de clients
 
 - Fellegi, I. P., Sunter, A. B. *A Theory for Record Linkage*. Journal of the American Statistical Association, 64(328), 1969.
@@ -34,6 +42,18 @@ Bibliographie tenue au fil du projet. Chaque source est rattachée à l'étape o
 - Draisbach, U., Naumann, F. *DuDe: The Duplicate Detection Toolkit*. Atelier QDB, VLDB 2010.
 - Draisbach, U., Naumann, F. *On Choosing Thresholds for Duplicate Detection* (Research-in-Progress), 2013 (lieu de publication à vérifier ; PDF sur hpi.de).
 - Panse, F., Naumann, F. *Evaluation of Duplicate Detection Algorithms: From Quality Measures to Test Data Generation*. ICDE 2021.
+
+## Étape 6 : mécanismes 2, 3 et 6
+
+- Page, E. S. *Continuous Inspection Schemes*. Biometrika, 41(1/2), 1954 (CUSUM).
+- Kolmogorov, A. N. (1933) et Smirnov, N. (1948) : test de Kolmogorov-Smirnov à deux échantillons ; correction de Bonferroni pour les tests multiples.
+- Indice de stabilité de population (PSI) : pratique du crédit scoring ; propriétés étudiées par Yurdakul, B. *Statistical Properties of Population Stability Index*, thèse, Western Michigan University, 2018 (référence à vérifier avant le mémoire).
+- Virtanen, P. et al. *SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python*. Nature Methods, 17, 261–272, 2020.
+- Harris, C. R. et al. *Array programming with NumPy*. Nature, 585, 357–362, 2020.
+- Chen, D. *Online Retail II*. UCI Machine Learning Repository, 2012, licence CC BY 4.0. doi:10.24432/C5CG6D. Fichier téléchargé par l'auteur du mémoire, non versionné (SHA-256 dans `data_external/online_retail_ii/README.md`).
+- Ratcliff, J. W., Metzener, D. E. *Pattern Matching: The Gestalt Approach*. Dr. Dobb's Journal, 1988 : algorithme de `difflib` (bibliothèque standard Python), utilisé par le mécanisme 3 pour rapprocher une valeur d'un référentiel.
+- Règlement (UE) 2024/1689 (règlement sur l'IA), annexe III, point 4 (emploi et gestion des travailleurs) et considérant 57 : la surveillance du comportement des salariés peut relever des systèmes à haut risque (mécanisme 6).
+- Kent, A. D. *Comprehensive, Multi-Source Cyber-Security Events*. Los Alamos National Laboratory, 2015. doi:10.17021/1179829 : jeu de journaux d'accès réels, cité comme piste de validation externe du mécanisme 6, non utilisé (décision du 6c : on écarte les données réelles pour ce mécanisme).
 
 ## Étape 7 : mécanismes 5 et 8
 

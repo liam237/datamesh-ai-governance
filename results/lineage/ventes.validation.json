@@ -56,6 +56,45 @@
           ]
         }
       }
+    },
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "service_client.clients_interne",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "client_id"
+            },
+            {
+              "name": "prenom"
+            },
+            {
+              "name": "nom"
+            },
+            {
+              "name": "email"
+            },
+            {
+              "name": "telephone"
+            },
+            {
+              "name": "ville"
+            },
+            {
+              "name": "pays"
+            },
+            {
+              "name": "segment"
+            },
+            {
+              "name": "date_creation"
+            }
+          ]
+        }
+      }
     }
   ],
   "outputs": [
@@ -119,6 +158,138 @@
                       "masking": false
                     }
                   ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
                 }
               ]
             },
@@ -133,6 +304,138 @@
                       "type": "DIRECT",
                       "subtype": "IDENTITY",
                       "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
                     }
                   ]
                 }
@@ -151,6 +454,138 @@
                       "masking": false
                     }
                   ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
                 }
               ]
             },
@@ -165,6 +600,138 @@
                       "type": "DIRECT",
                       "subtype": "IDENTITY",
                       "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
                     }
                   ]
                 }
@@ -183,6 +750,138 @@
                       "masking": false
                     }
                   ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
                 }
               ]
             },
@@ -197,6 +896,138 @@
                       "type": "DIRECT",
                       "subtype": "IDENTITY",
                       "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
                     }
                   ]
                 }
@@ -215,6 +1046,138 @@
                       "masking": false
                     }
                   ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
                 }
               ]
             },
@@ -229,6 +1192,138 @@
                       "type": "DIRECT",
                       "subtype": "IDENTITY",
                       "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
                     }
                   ]
                 }
@@ -247,6 +1342,138 @@
                       "masking": false
                     }
                   ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
                 }
               ]
             },
@@ -261,6 +1488,138 @@
                       "type": "DIRECT",
                       "subtype": "TRANSFORMATION",
                       "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
                     }
                   ]
                 }
@@ -289,6 +1648,3119 @@
                       "type": "DIRECT",
                       "subtype": "TRANSFORMATION",
                       "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "ventes.lignes_ecartees",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "transaction_id"
+            },
+            {
+              "name": "date_transaction"
+            },
+            {
+              "name": "client_id"
+            },
+            {
+              "name": "type_transaction"
+            },
+            {
+              "name": "categorie"
+            },
+            {
+              "name": "montant"
+            },
+            {
+              "name": "quantite"
+            },
+            {
+              "name": "pays"
+            },
+            {
+              "name": "devise"
+            },
+            {
+              "name": "segment"
+            },
+            {
+              "name": "canal"
+            },
+            {
+              "name": "motifs"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "transaction_id": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "date_transaction": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "client_id": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "type_transaction": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "categorie": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "quantite": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "pays": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "segment": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "canal": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "montant": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "devise": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "motifs": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "ventes.journal_corrections",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "transaction_id"
+            },
+            {
+              "name": "champ"
+            },
+            {
+              "name": "valeur_origine"
+            },
+            {
+              "name": "valeur_proposee"
+            },
+            {
+              "name": "regle"
+            },
+            {
+              "name": "destinataires"
+            },
+            {
+              "name": "statut"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "transaction_id": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "champ": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "valeur_origine": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "valeur_proposee": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "regle": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
                     }
                   ]
                 }

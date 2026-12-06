@@ -1,4 +1,5 @@
 {
+  "jeu": "conception",
   "evenements": 4,
   "conformes_openlineage": true,
   "erreurs_de_schema": [],
@@ -16,36 +17,60 @@
       }
     },
     {
-      "indicateur": "CA Maison FR 2025-01",
-      "valeur_publiee": 91604.54,
-      "valeur_recalculee": 91604.54,
+      "indicateur": "CA Alimentation FR 2025-01",
+      "valeur_publiee": 34295.82,
+      "valeur_recalculee": 34295.82,
       "identiques": true,
-      "ventes_retenues": 428,
+      "ventes_retenues": 448,
       "lignes_ecartees": 8,
       "motifs_d_ecart": {
-        "requis:client_id|q-client-manquant": 3,
-        "requis:montant|q-montant-manquant": 2,
+        "q-magasin-horaires": 3,
+        "q-canal-valide": 2,
         "q-vente-positive": 2,
-        "q-canal-valide": 1
+        "requis:client_id|q-client-manquant": 1
       },
       "corrections_appliquees": {
-        "devise_selon_pays": 2,
-        "montant_valeur_absolue": 1
+        "montant_valeur_absolue": 2
       }
     }
   ],
   "analyse_d_impact": {
-    "ventes.transactions.montant": [
-      "finance.ca_mensuel.ca_eur"
-    ],
-    "ventes.transactions.devise": [
-      "finance.ca_mensuel.ca_eur"
-    ],
-    "ventes.transactions.canal": [],
-    "service_client.clients_interne.segment": [
-      "finance.clients_actifs.segment"
-    ],
-    "service_client.clients_interne.email": []
+    "ventes.transactions.montant": {
+      "valeur_recalculee": [
+        "finance.ca_mensuel.ca_eur"
+      ],
+      "lignes_retenues_seulement": [
+        "finance.clients_actifs",
+        "finance.taux_remboursement"
+      ]
+    },
+    "ventes.transactions.devise": {
+      "valeur_recalculee": [
+        "finance.ca_mensuel.ca_eur"
+      ],
+      "lignes_retenues_seulement": [
+        "finance.clients_actifs",
+        "finance.taux_remboursement"
+      ]
+    },
+    "ventes.transactions.canal": {
+      "valeur_recalculee": [],
+      "lignes_retenues_seulement": [
+        "finance.ca_mensuel",
+        "finance.clients_actifs",
+        "finance.taux_remboursement"
+      ]
+    },
+    "service_client.clients_interne.segment": {
+      "valeur_recalculee": [
+        "finance.clients_actifs.segment"
+      ],
+      "lignes_retenues_seulement": []
+    },
+    "service_client.clients_interne.email": {
+      "valeur_recalculee": [],
+      "lignes_retenues_seulement": []
+    }
   },
   "minimisation": {
     "fuites_detectees": {},

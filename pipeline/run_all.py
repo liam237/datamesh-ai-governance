@@ -73,7 +73,7 @@ def _design_mechanism5() -> None:
 def _demonstrate_mechanism8() -> None:
     from evaluation.demonstrate_lineage import main
 
-    main()
+    main([])
 
 
 # Les examens (mécanismes 1 à 6 et 9) et les essais sur Online Retail II, fichiers evaluation/final_exam_*.py) ne sont PAS ici :

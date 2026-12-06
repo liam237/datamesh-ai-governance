@@ -1,6 +1,6 @@
-# Mécanisme 8 : démonstrations du lignage
+# Mécanisme 8 : démonstrations du lignage (jeu conception)
 
-Généré par `python -m evaluation.demonstrate_lineage`. Ne pas modifier à la main.
+Généré par `python -m evaluation.demonstrate_lineage --jeu conception`. Ne pas modifier à la main.
 
 - Événements OpenLineage produits : 4 ; conformes au schéma officiel 2-0-2 : oui.
 
@@ -11,18 +11,20 @@ Généré par `python -m evaluation.demonstrate_lineage`. Ne pas modifier à la 
 - Valeur publiée : 83 208.24 € ; recalculée depuis le lignage : 83 208.24 € (identiques).
 - 292 ventes retenues ; 0 lignes écartées en quarantaine (aucune) ; corrections appliquées : devise_selon_pays : 1.
 
-**CA Maison FR 2025-01**
+**CA Alimentation FR 2025-01**
 
-- Valeur publiée : 91 604.54 € ; recalculée depuis le lignage : 91 604.54 € (identiques).
-- 428 ventes retenues ; 8 lignes écartées en quarantaine (requis:client_id|q-client-manquant : 3, requis:montant|q-montant-manquant : 2, q-vente-positive : 2, q-canal-valide : 1) ; corrections appliquées : devise_selon_pays : 2, montant_valeur_absolue : 1.
+- Valeur publiée : 34 295.82 € ; recalculée depuis le lignage : 34 295.82 € (identiques).
+- 448 ventes retenues ; 8 lignes écartées en quarantaine (q-magasin-horaires : 3, q-canal-valide : 2, q-vente-positive : 2, requis:client_id|q-client-manquant : 1) ; corrections appliquées : montant_valeur_absolue : 2.
 
 ## 2. Analyse d'impact
 
-- Si `ventes.transactions.montant` change : `finance.ca_mensuel.ca_eur`.
-- Si `ventes.transactions.devise` change : `finance.ca_mensuel.ca_eur`.
-- Si `ventes.transactions.canal` change : aucun indicateur Finance touché.
-- Si `service_client.clients_interne.segment` change : `finance.clients_actifs.segment`.
-- Si `service_client.clients_interne.email` change : aucun indicateur Finance touché.
+Deux niveaux : la valeur d'un indicateur est recalculée à partir de la colonne (dépendance directe), ou seules les lignes retenues peuvent changer (une valeur fautive envoie la ligne en quarantaine, ou elle sert de filtre ou de jointure).
+
+- Si `ventes.transactions.montant` change : valeurs recalculées : `finance.ca_mensuel.ca_eur` ; lignes retenues seulement : `finance.clients_actifs`, `finance.taux_remboursement`.
+- Si `ventes.transactions.devise` change : valeurs recalculées : `finance.ca_mensuel.ca_eur` ; lignes retenues seulement : `finance.clients_actifs`, `finance.taux_remboursement`.
+- Si `ventes.transactions.canal` change : valeurs recalculées : aucune ; lignes retenues seulement : `finance.ca_mensuel`, `finance.clients_actifs`, `finance.taux_remboursement`.
+- Si `service_client.clients_interne.segment` change : valeurs recalculées : `finance.clients_actifs.segment` ; lignes retenues seulement : aucun autre.
+- Si `service_client.clients_interne.email` change : valeurs recalculées : aucune ; lignes retenues seulement : aucun autre.
 
 ## 3. Preuve de minimisation
 

@@ -90,7 +90,7 @@ def column_lineage(step: Step, schema: dict) -> dict:
         if o in step.sql:
             res[o] = sql_column_lineage(step.sql[o], step.inputs, schema)
         else:
-            res[o] = {**step.columns.get(o, {}), "__indirect__": []}
+            res[o] = {**step.columns.get(o, {}), "__indirect__": list(step.indirect.get(o, []))}
     return res
 
 
@@ -166,12 +166,18 @@ class ColumnGraph:
                     stack.append((p[0], p[1]))
         return out
 
-    def impact(self, ds: str, col: str) -> set:
-        """Toutes les colonnes en aval touchées si (ds, col) change (dépendances directes et indirectes)."""
-        seen, stack = set(), [(ds, col), (ds, "*")]
+    def impact(self, ds: str, col: str, direct_only: bool = False) -> set:
+        """Colonnes en aval touchées si (ds, col) change.
+
+        direct_only=True : seulement celles dont la VALEUR est calculée à partir de la colonne ;
+        sinon aussi celles dont les LIGNES retenues dépendent d'elle (filtre, jointure, quarantaine).
+        """
+        seen, stack = set(), [(ds, col)] + ([] if direct_only else [(ds, "*")])
         while stack:
             node = stack.pop()
             for ch in self.children.get(node, ()):
+                if direct_only and ch[2] != "DIRECT":
+                    continue
                 if (ch[0], ch[1]) not in seen:
                     seen.add((ch[0], ch[1]))
                     stack.append((ch[0], ch[1]))
