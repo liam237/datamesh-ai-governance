@@ -186,8 +186,8 @@ def figure(events: list[dict], schemas: dict):
     from notebooks import viz
 
     viz.setup()
-    W, ROW, HEAD, GAP = 2.5, 0.3, 0.42, 0.62
-    X = {0: 0.0, 1: 4.3, 2: 8.6}
+    ROW, HEAD, GAP, PAD = 0.3, 0.42, 0.62, 0.18
+    XLIM = (-0.3, 12.7)                     # fixé avant de mesurer : 1 unité ≈ 1 pouce
     layout = {0: ["ventes.transactions", "service_client.clients_interne", "service_client.tickets"],
               1: ["ventes.transactions_validees", "ventes.lignes_ecartees", "ventes.journal_corrections",
                   "service_client.clients_finance", "service_client.tickets_masques"],
@@ -198,6 +198,40 @@ def figure(events: list[dict], schemas: dict):
     checked = {(ds, c) for ds, c in FR.contract_checked_columns()}
     pii = {(ds, c) for ds, cols in PII.items() for c in cols}
     color = lambda n: viz.PALETTE[0] if n in SOURCES else (viz.PALETTE[2] if n.startswith("finance.") else viz.PALETTE[1])
+
+    fig, ax = plt.subplots(figsize=(13, 13.5))
+    ax.set_xlim(*XLIM)
+    renderer = fig.canvas.get_renderer()
+
+    def text_w(t: str, size: float, bold: bool = False) -> float:
+        """Largeur réelle d'un texte, en unités du graphique (mesurée, pas estimée)."""
+        h = ax.text(0, 0, t, fontsize=size, fontweight="bold" if bold else "normal")
+        bb = h.get_window_extent(renderer).transformed(ax.transData.inverted())
+        h.remove()
+        return bb.width
+
+    def row_label(n, c):
+        return ("◆ " if (n, c) in checked else "") + c
+
+    def is_sent(n, c):
+        return n not in SOURCES or any(ch[2] == "DIRECT" for ch in g.children.get((n, c), ()))
+
+    # Largeur de chaque cadre = son texte le plus long (titre, colonne + mention « non transmise ») + marges
+    width = {}
+    for names in layout.values():
+        for n in names:
+            parts = [text_w(n, 9, True) + 2 * PAD]
+            if n in compact:
+                parts.append(text_w(compact[n], 7.5) + 2 * PAD)
+            else:
+                for c in schemas[n]:
+                    extra = text_w("non transmise", 7) + 0.25 if not is_sent(n, c) else 0
+                    parts.append(0.28 + text_w(row_label(n, c), 8) + extra + PAD)
+            width[n] = max(parts)
+    col_w = {col: max(width[n] for n in names) for col, names in layout.items()}
+    X = {0: 0.0}
+    X[1] = X[0] + col_w[0] + 1.3
+    X[2] = X[1] + col_w[1] + 1.9            # place pour la note à droite de tickets_masques
 
     row_y, box_top, box = {}, {}, {}
     anchors = {1: {"service_client.clients_finance": "service_client.clients_interne",
@@ -210,28 +244,27 @@ def figure(events: list[dict], schemas: dict):
                 y = min(y, box_top[anchor])
             rows = [] if n in compact else schemas[n]
             h = HEAD + (0.62 if n in compact else ROW * len(rows))
-            box[n] = (X[col], y - h, W, h)
+            box[n] = (X[col], y - h, width[n], h)
             box_top[n] = y
             for k, c in enumerate(rows):
                 row_y[(n, c)] = y - HEAD - ROW * (k + 0.5)
             y -= h + GAP
 
-    fig, ax = plt.subplots(figsize=(13, 13.5))
     for n, (x, y0, w, h) in box.items():
         ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0.02,rounding_size=0.08",
                                     facecolor=color(n), alpha=0.10, edgecolor=color(n), linewidth=1.4))
-        ax.text(x + 0.1, y0 + h - HEAD / 2, n, ha="left", va="center", fontsize=9, fontweight="bold", color=viz.INK)
+        ax.text(x + PAD, y0 + h - HEAD / 2, n, ha="left", va="center", fontsize=9, fontweight="bold", color=viz.INK)
         if n in compact:
-            ax.text(x + 0.1, y0 + 0.31, compact[n], ha="left", va="center", fontsize=7.5, color=viz.INK_2)
+            ax.text(x + PAD, y0 + 0.31, compact[n], ha="left", va="center", fontsize=7.5, color=viz.INK_2)
     for (n, c), y in row_y.items():
-        transmitted = n not in SOURCES or any(ch[2] == "DIRECT" for ch in g.children.get((n, c), ()))
-        mark = ("◆ " if (n, c) in checked else "") + c
-        ax.text(X[0 if n in SOURCES else (2 if n.startswith("finance.") else 1)] + 0.28, y, mark, ha="left",
+        transmitted = is_sent(n, c)
+        bx, _, bw, _ = box[n]
+        ax.text(bx + 0.28, y, row_label(n, c), ha="left",
                 va="center", fontsize=8, color=viz.INK if transmitted else viz.MUTED)
         if (n, c) in pii:
-            ax.plot(X[0] + 0.15, y, "o", ms=5, color=viz.PALETTE[7])
+            ax.plot(bx + 0.14, y, "o", ms=5, color=viz.PALETTE[7])
         if not transmitted:
-            ax.text(X[0] + W - 0.1, y, "non transmise", ha="right", va="center", fontsize=7, color=viz.MUTED,
+            ax.text(bx + bw - PAD, y, "non transmise", ha="right", va="center", fontsize=7, color=viz.MUTED,
                     style="italic")
 
     def right(n, c):
@@ -295,7 +328,7 @@ def figure(events: list[dict], schemas: dict):
     ax.text(X[0], bottom - 0.25, "Pas encore dans cette chaîne (prévu à l'étape 8) : boucle IA des anomalies (méc. 1), "
             "dérives (méc. 2), contrôle d'accès et comportements (méc. 5, 6), doublons clients (méc. 9).",
             ha="left", va="top", fontsize=8, color=viz.INK_2)
-    ax.set_xlim(-0.3, X[2] + W + 1.6); ax.set_ylim(bottom - 0.6, 0.95); ax.axis("off")
+    ax.set_xlim(*XLIM); ax.set_ylim(bottom - 0.6, 0.95); ax.axis("off")
     ax.set_title("Lignage colonne par colonne, des sources au reporting Finance (4 événements OpenLineage)")
     viz.save(fig, "16_lignage", "lignage")
     plt.close(fig)
