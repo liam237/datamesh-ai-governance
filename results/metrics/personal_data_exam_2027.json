@@ -1,0 +1,357 @@
+{
+  "gagnant_fixe": "B+C_annuaire_filtre",
+  "resultats": {
+    "A_regex_simple": {
+      "alertes": 282,
+      "VP": 282,
+      "FP": 0,
+      "FN": 193,
+      "VN": 3682,
+      "precision": 1.0,
+      "rappel": 0.5937,
+      "F1": 0.745,
+      "secondes": 0.02,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 367
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "Défaut constaté à l'ouverture, remplacement proposé. Nadia Perrin a appelé deux fois ce matin.",
+          "attendu": "Nadia Perrin"
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Sa fille Pierre passera récupérer le colis.",
+          "attendu": "Pierre"
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Livrer chez la voisine au 17 rue des Tilleuls.",
+          "attendu": "17 rue des Tilleuls"
+        },
+        {
+          "texte": "Retard de livraison de 13 jours, client mécontent. Relance transporteur faite. Sa fille Anaïs passera récupérer le colis. Référence produit 0612-4457-8 en rupture.",
+          "attendu": "Anaïs"
+        },
+        {
+          "texte": "Remboursement partiel accepté, article conservé par le client. Sa fille Mehdi passera récupérer le colis.",
+          "attendu": "Mehdi"
+        }
+      ]
+    },
+    "B_regex_cles": {
+      "alertes": 282,
+      "VP": 282,
+      "FP": 0,
+      "FN": 193,
+      "VN": 3682,
+      "precision": 1.0,
+      "rappel": 0.5937,
+      "F1": 0.745,
+      "secondes": 0.02,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 367
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "Défaut constaté à l'ouverture, remplacement proposé. Nadia Perrin a appelé deux fois ce matin.",
+          "attendu": "Nadia Perrin"
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Sa fille Pierre passera récupérer le colis.",
+          "attendu": "Pierre"
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Livrer chez la voisine au 17 rue des Tilleuls.",
+          "attendu": "17 rue des Tilleuls"
+        },
+        {
+          "texte": "Retard de livraison de 13 jours, client mécontent. Relance transporteur faite. Sa fille Anaïs passera récupérer le colis. Référence produit 0612-4457-8 en rupture.",
+          "attendu": "Anaïs"
+        },
+        {
+          "texte": "Remboursement partiel accepté, article conservé par le client. Sa fille Mehdi passera récupérer le colis.",
+          "attendu": "Mehdi"
+        }
+      ]
+    },
+    "B+C_annuaire": {
+      "alertes": 540,
+      "VP": 475,
+      "FP": 65,
+      "FN": 0,
+      "VN": 3617,
+      "precision": 0.8796,
+      "rappel": 1.0,
+      "F1": 0.936,
+      "secondes": 0.04,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 65,
+        "pieges": 367
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 65
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Défaut constaté à l'ouverture, remplacement proposé. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Produit ne s'allume plus après 14 jours d'utilisation. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        }
+      ],
+      "exemples_manques": []
+    },
+    "B+D_spacy": {
+      "alertes": 944,
+      "VP": 471,
+      "FP": 473,
+      "FN": 4,
+      "VN": 3209,
+      "precision": 0.4989,
+      "rappel": 0.9916,
+      "F1": 0.6638,
+      "secondes": 8.15,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.9712,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.9712,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 114,
+        "pieges": 367
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 473
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours.",
+          "trouve": [
+            "Pièce"
+          ]
+        },
+        {
+          "texte": "Retard de livraison de 5 jours, client mécontent. Relance transporteur faite.",
+          "trouve": [
+            "Relance"
+          ]
+        },
+        {
+          "texte": "Retard de livraison de 14 jours, client mécontent. Relance transporteur faite. Référence produit 0612-4457-8 en rupture.",
+          "trouve": [
+            "Relance"
+          ]
+        },
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Pièce",
+            "Ticket",
+            "Martin Logistique"
+          ]
+        },
+        {
+          "texte": "Retard de livraison de 14 jours, client mécontent. Relance transporteur faite. Montant remboursé : 39,05 €.",
+          "trouve": [
+            "Relance"
+          ]
+        }
+      ],
+      "exemples_manques": [
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Sa fille Pierre passera récupérer le colis.",
+          "attendu": "Pierre"
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Sa fille Nicolas passera récupérer le colis.",
+          "attendu": "Nicolas"
+        },
+        {
+          "texte": "Geste commercial accordé suite au retour, remboursement en cours. Sa fille Anaïs passera récupérer le colis.",
+          "attendu": "Anaïs"
+        },
+        {
+          "texte": "Retour reçu en entrepôt, contrôle qualité en cours. Sa fille Anaïs passera récupérer le colis.",
+          "attendu": "Anaïs"
+        }
+      ]
+    },
+    "B+C_annuaire_filtre": {
+      "alertes": 475,
+      "VP": 475,
+      "FP": 0,
+      "FN": 0,
+      "VN": 3682,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "F1": 1.0,
+      "secondes": 0.04,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 367
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": []
+    },
+    "B+D_spacy_filtre": {
+      "alertes": 462,
+      "VP": 462,
+      "FP": 0,
+      "FN": 13,
+      "VN": 3682,
+      "precision": 1.0,
+      "rappel": 0.9726,
+      "F1": 0.9861,
+      "secondes": 2.68,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.9065,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.9065,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 367
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Sa fille Pierre passera récupérer le colis.",
+          "attendu": "Pierre"
+        },
+        {
+          "texte": "Retard de livraison de 13 jours, client mécontent. Relance transporteur faite. Sa fille Anaïs passera récupérer le colis. Référence produit 0612-4457-8 en rupture.",
+          "attendu": "Anaïs"
+        },
+        {
+          "texte": "Retard de livraison de 8 jours, client mécontent. Relance transporteur faite. Sa fille Pierre passera récupérer le colis.",
+          "attendu": "Pierre"
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Sa fille Nicolas passera récupérer le colis.",
+          "attendu": "Nicolas"
+        },
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours. Sa fille Nicolas passera récupérer le colis.",
+          "attendu": "Nicolas"
+        }
+      ]
+    }
+  }
+}
