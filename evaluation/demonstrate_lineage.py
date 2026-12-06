@@ -12,7 +12,7 @@ seulement que les quatre démonstrations tiennent sur d'autres données.
 4. Couverture : part des colonnes du reporting reliées à une source.
 Chaque événement OpenLineage produit est vérifié contre le schéma officiel.
 Écrit results/lineage/*.json, results/metrics/lineage.json et .md, et la figure 16
-(jeu de conception) ; results/metrics/lineage_test.json et lineage_exam.json sinon.
+en PNG et en draw.io modifiable (jeu de conception) ; results/metrics/lineage_test.json et lineage_exam.json sinon.
 """
 
 import argparse
@@ -25,6 +25,7 @@ import pandas as pd
 from referencing import Registry, Resource
 
 from data_generation import config as C
+from evaluation import lineage_figure
 from evaluation.data import DATASETS, ROOT, SUMMARIES, load_published
 from mechanisms.publication import finance_reporting as FR
 from mechanisms.publication import lineage as L
@@ -168,170 +169,10 @@ def main(argv: list[str] | None = None) -> int:
            f"({d4['couverture']:.0%})."]
     (OUT / "metrics" / f"lineage{suffix}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     if jeu == "conception":
-        figure(events, schemas)
+        lineage_figure.draw(events, schemas, SOURCES, PII, OUT / "figures" / "lignage")
     print("\n".join(md))
     return 0
 
-
-def figure(events: list[dict], schemas: dict):
-    """Figure 16 : le lignage colonne par colonne, tel que le décrivent les événements OpenLineage.
-
-    Trait plein : dépendance DIRECTE (la valeur vient de là). Pointillé : dépendance
-    INDIRECTE (jointure, filtre, condition). Les colonnes lues par les règles du contrat
-    (filtre de la validation) sont marquées ◆ au lieu de 12 pointillés illisibles.
-    """
-    import matplotlib.pyplot as plt
-    from matplotlib.lines import Line2D
-    from matplotlib.patches import FancyBboxPatch
-    from notebooks import viz
-
-    viz.setup()
-    ROW, HEAD, GAP, PAD = 0.3, 0.42, 0.62, 0.18
-    XLIM = (-0.3, 12.7)                     # fixé avant de mesurer : 1 unité ≈ 1 pouce
-    layout = {0: ["ventes.transactions", "service_client.clients_interne", "service_client.tickets"],
-              1: ["ventes.transactions_validees", "ventes.lignes_ecartees", "ventes.journal_corrections",
-                  "service_client.clients_finance", "service_client.tickets_masques"],
-              2: ["finance.ca_mensuel", "finance.clients_actifs", "finance.taux_remboursement"]}
-    compact = {"ventes.lignes_ecartees": "lignes en quarantaine + motifs\n→ Data Steward Ventes",
-               "ventes.journal_corrections": "corrections (valeur d'origine gardée)\n→ Data Steward Ventes"}
-    g = L.ColumnGraph(events)
-    checked = {(ds, c) for ds, c in FR.contract_checked_columns()}
-    pii = {(ds, c) for ds, cols in PII.items() for c in cols}
-    color = lambda n: viz.PALETTE[0] if n in SOURCES else (viz.PALETTE[2] if n.startswith("finance.") else viz.PALETTE[1])
-
-    fig, ax = plt.subplots(figsize=(13, 13.5))
-    ax.set_xlim(*XLIM)
-    renderer = fig.canvas.get_renderer()
-
-    def text_w(t: str, size: float, bold: bool = False) -> float:
-        """Largeur réelle d'un texte, en unités du graphique (mesurée, pas estimée)."""
-        h = ax.text(0, 0, t, fontsize=size, fontweight="bold" if bold else "normal")
-        bb = h.get_window_extent(renderer).transformed(ax.transData.inverted())
-        h.remove()
-        return bb.width
-
-    def row_label(n, c):
-        return ("◆ " if (n, c) in checked else "") + c
-
-    def is_sent(n, c):
-        return n not in SOURCES or any(ch[2] == "DIRECT" for ch in g.children.get((n, c), ()))
-
-    # Largeur de chaque cadre = son texte le plus long (titre, colonne + mention « non transmise ») + marges
-    width = {}
-    for names in layout.values():
-        for n in names:
-            parts = [text_w(n, 9, True) + 2 * PAD]
-            if n in compact:
-                parts.append(text_w(compact[n], 7.5) + 2 * PAD)
-            else:
-                for c in schemas[n]:
-                    extra = text_w("non transmise", 7) + 0.25 if not is_sent(n, c) else 0
-                    parts.append(0.28 + text_w(row_label(n, c), 8) + extra + PAD)
-            width[n] = max(parts)
-    col_w = {col: max(width[n] for n in names) for col, names in layout.items()}
-    X = {0: 0.0}
-    X[1] = X[0] + col_w[0] + 1.3
-    X[2] = X[1] + col_w[1] + 1.9            # place pour la note à droite de tickets_masques
-
-    row_y, box_top, box = {}, {}, {}
-    anchors = {1: {"service_client.clients_finance": "service_client.clients_interne",
-                   "service_client.tickets_masques": "service_client.tickets"}}
-    for col, names in layout.items():
-        y = 0.0
-        for n in names:
-            anchor = anchors.get(col, {}).get(n)
-            if anchor and anchor in box_top:
-                y = min(y, box_top[anchor])
-            rows = [] if n in compact else schemas[n]
-            h = HEAD + (0.62 if n in compact else ROW * len(rows))
-            box[n] = (X[col], y - h, width[n], h)
-            box_top[n] = y
-            for k, c in enumerate(rows):
-                row_y[(n, c)] = y - HEAD - ROW * (k + 0.5)
-            y -= h + GAP
-
-    for n, (x, y0, w, h) in box.items():
-        ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0.02,rounding_size=0.08",
-                                    facecolor=color(n), alpha=0.10, edgecolor=color(n), linewidth=1.4))
-        ax.text(x + PAD, y0 + h - HEAD / 2, n, ha="left", va="center", fontsize=9, fontweight="bold", color=viz.INK)
-        if n in compact:
-            ax.text(x + PAD, y0 + 0.31, compact[n], ha="left", va="center", fontsize=7.5, color=viz.INK_2)
-    for (n, c), y in row_y.items():
-        transmitted = is_sent(n, c)
-        bx, _, bw, _ = box[n]
-        ax.text(bx + 0.28, y, row_label(n, c), ha="left",
-                va="center", fontsize=8, color=viz.INK if transmitted else viz.MUTED)
-        if (n, c) in pii:
-            ax.plot(bx + 0.14, y, "o", ms=5, color=viz.PALETTE[7])
-        if not transmitted:
-            ax.text(bx + bw - PAD, y, "non transmise", ha="right", va="center", fontsize=7, color=viz.MUTED,
-                    style="italic")
-
-    def right(n, c):
-        x, y0, w, h = box[n]
-        return x + w, row_y.get((n, c), y0 + h - HEAD / 2)
-
-    def left(n, c):
-        x, y0, w, h = box[n]
-        return x, row_y.get((n, c), y0 + h - HEAD / 2)
-
-    drawn = set()
-    for ev in events:
-        for o in ev["outputs"]:
-            for col, f in o["facets"]["columnLineage"]["fields"].items():
-                for inp in f["inputFields"]:
-                    t = inp["transformations"][0]
-                    direct = t["type"] == "DIRECT"
-                    src, dst = (inp["name"], inp["field"]), (o["name"], col if direct else None)
-                    if o["name"] in compact:
-                        dst = (o["name"], None)
-                        if inp["name"] != "ventes.transactions" or inp["field"] != "transaction_id":
-                            continue
-                        src = (inp["name"], None)
-                    elif not direct and (ev["job"]["name"] == "ventes.validation"
-                                         and inp["name"] == "ventes.transactions" or t.get("subtype") == "GROUP_BY"):
-                        continue
-                    if src[1] == "*":                       # COUNT(*) : compte les lignes de la table
-                        src = (src[0], None)
-                    if (src, dst) in drawn:
-                        continue
-                    drawn.add((src, dst))
-                    masked = bool(t.get("masking"))
-                    ax.annotate("", xy=left(*dst), xytext=right(*src),
-                                arrowprops=dict(arrowstyle="-|>", lw=1.5 if masked else 0.8, shrinkA=1, shrinkB=1,
-                                                linestyle="-" if direct or src[1] is None else (0, (3, 2)),
-                                                color=viz.PALETTE[7] if masked else viz.MUTED,
-                                                alpha=0.9 if direct or masked else 0.7,
-                                                connectionstyle="arc3,rad=0.0"))
-    # Étiquette de chaque étape, au-dessus du produit qu'elle fabrique
-    steps_txt = {"ventes.transactions_validees": "① validation : règles du contrat 1.1.0 (◆)\n    + corrections sûres (méc. 3)",
-                 "service_client.clients_finance": "② minimisation RGPD (requête SQL)",
-                 "service_client.tickets_masques": "③ masquage (méc. 4, s'appuie sur l'annuaire des clients)",
-                 "finance.ca_mensuel": "④ reporting Finance : SQL DuckDB,\n    lignage déduit par sqlglot",
-                 "service_client.clients_interne": "", "ventes.transactions": "Sources (domaines producteurs)"}
-    for n, t in steps_txt.items():
-        x, y0, w, h = box[n]
-        ax.text(x, y0 + h + 0.12, t, ha="left", va="bottom", fontsize=8, color=viz.INK_2,
-                fontweight="bold" if n in SOURCES else "normal")
-    # Le produit tickets_masques n'alimente aucun indicateur : on le dit plutôt que de laisser une impasse muette.
-    x, y0, w, h = box["service_client.tickets_masques"]
-    ax.text(x + w + 0.15, y0 + h / 2, "lu par la Finance\n(rôle finance_analyste\ndu contrat),\naucun indicateur calculé",
-            ha="left", va="center", fontsize=7.5, color=viz.INK_2, style="italic")
-    handles = [Line2D([], [], color=viz.MUTED, lw=1, label="dépendance directe : la valeur vient de là"),
-               Line2D([], [], color=viz.MUTED, lw=1, ls=(0, (3, 2)), label="dépendance indirecte : jointure, filtre, condition"),
-               Line2D([], [], color=viz.PALETTE[7], lw=1.6, label="passage avec masquage (méc. 4)"),
-               Line2D([], [], color=viz.PALETTE[7], marker="o", lw=0, label="donnée personnelle"),
-               Line2D([], [], color="none", marker="$◆$", markeredgecolor=viz.INK, markerfacecolor=viz.INK, lw=0,
-                      label="colonne lue par les règles du contrat (une valeur fautive écarte la ligne)")]
-    bottom = min(y0 for _, y0, _, _ in box.values())
-    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 0.0), ncol=2, frameon=False, fontsize=8)
-    ax.text(X[0], bottom - 0.25, "Pas encore dans cette chaîne (prévu à l'étape 8) : boucle IA des anomalies (méc. 1), "
-            "dérives (méc. 2), contrôle d'accès et comportements (méc. 5, 6), doublons clients (méc. 9).",
-            ha="left", va="top", fontsize=8, color=viz.INK_2)
-    ax.set_xlim(*XLIM); ax.set_ylim(bottom - 0.6, 0.95); ax.axis("off")
-    ax.set_title("Lignage colonne par colonne, des sources au reporting Finance (4 événements OpenLineage)")
-    viz.save(fig, "16_lignage", "lignage")
-    plt.close(fig)
 
 if __name__ == "__main__":
     raise SystemExit(main())

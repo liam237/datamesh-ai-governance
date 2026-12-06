@@ -84,3 +84,26 @@ def test_la_publication_suit_le_contrat_actuel():
     clients = pd.DataFrame({"client_id": ["C1"]})
     flags = FR.quarantine_flags(tx, clients)
     assert flags.loc["T1", "q-magasin-horaires"]                            # règle ajoutée en 1.1.0
+
+
+def test_figure_modifiable_drawio(tmp_path):
+    """La version draw.io de la figure 16 est un XML valide, une table par produit, des flèches
+    attachées aux colonnes existantes."""
+    import xml.etree.ElementTree as ET
+
+    from evaluation import lineage_figure as LF
+    from evaluation.demonstrate_lineage import PII, SOURCES
+    schemas = {**SCHEMAS, "ventes.transactions_validees": SCHEMAS["ventes.transactions"],
+               "service_client.clients_finance": list(SCHEMA["service_client_clients_finance"]),
+               "service_client.tickets_masques": SCHEMAS["service_client.tickets"],
+               "finance.ca_mensuel": ["mois", "pays", "categorie", "ca_eur", "nb_ventes"],
+               "finance.clients_actifs": ["segment", "mois", "clients_actifs"],
+               "finance.taux_remboursement": ["categorie", "taux"]}
+    m = LF.model(events(), schemas, SOURCES, PII)
+    LF.save_drawio(m, tmp_path / "f.drawio")
+    cells = list(ET.parse(tmp_path / "f.drawio").getroot().iter("mxCell"))
+    ids = {c.get("id") for c in cells}
+    assert sum("swimlane" in (c.get("style") or "") for c in cells) == 11
+    for c in cells:
+        if c.get("source"):
+            assert c.get("source") in ids and c.get("target") in ids
