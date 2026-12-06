@@ -34,6 +34,14 @@ def _design_mechanism1() -> None:
     main()
 
 
+def _design_mechanism4() -> None:
+    from evaluation.evaluate_personal_data import main
+
+    main()
+
+
+# Les examens (mécanismes 1 et 4, fichiers evaluation/final_exam_*.py) ne sont PAS ici :
+# chacun ne doit s'exécuter qu'une fois, à la main.
 # L'examen du mécanisme 1 (evaluation/final_exam_mechanism1.py) n'est PAS ici :
 # il ne doit s'exécuter qu'une fois, à la main.
 STEPS = [
@@ -46,6 +54,7 @@ STEPS = [
     ("Évaluation des références simples (contrat, expert)", _evaluate_baselines),
     ("Mécanisme 1 : comparaison des méthodes de détection d'anomalies", _compare_anomaly_models),
     ("Mécanisme 1 : boucle avec le Data Steward, réglage et vérification", _design_mechanism1),
+    ("Mécanisme 4 : données personnelles, comparaison et vérification", _design_mechanism4),
     ("Évaluation des autres mécanismes : métriques et figures", None),
 ]
 

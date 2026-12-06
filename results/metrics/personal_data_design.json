@@ -1,0 +1,715 @@
+{
+  "conception": {
+    "A_regex_simple": {
+      "alertes": 276,
+      "VP": 276,
+      "FP": 0,
+      "FN": 190,
+      "VN": 3629,
+      "precision": 1.0,
+      "rappel": 0.5923,
+      "F1": 0.7439,
+      "secondes": 0.02,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 366
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "Geste commercial accordé suite au retour, remboursement en cours. Rappeler Mme Lambert chez elle en fin de journée.",
+          "attendu": "Lambert"
+        },
+        {
+          "texte": "Remboursement partiel accepté, article conservé par le client. Rappeler Mme Arnaud chez elle en fin de journée.",
+          "attendu": "Arnaud"
+        },
+        {
+          "texte": "Colis endommagé à la réception, photos demandées. Livrer chez la voisine au 92 rue des Lilas.",
+          "attendu": "92 rue des Lilas"
+        },
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours. Livrer chez la voisine au 113 rue des Acacias.",
+          "attendu": "113 rue des Acacias"
+        },
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours. Rappeler Mme Dumont chez elle en fin de journée.",
+          "attendu": "Dumont"
+        }
+      ]
+    },
+    "B_regex_cles": {
+      "alertes": 276,
+      "VP": 276,
+      "FP": 0,
+      "FN": 190,
+      "VN": 3629,
+      "precision": 1.0,
+      "rappel": 0.5923,
+      "F1": 0.7439,
+      "secondes": 0.02,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 366
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "Geste commercial accordé suite au retour, remboursement en cours. Rappeler Mme Lambert chez elle en fin de journée.",
+          "attendu": "Lambert"
+        },
+        {
+          "texte": "Remboursement partiel accepté, article conservé par le client. Rappeler Mme Arnaud chez elle en fin de journée.",
+          "attendu": "Arnaud"
+        },
+        {
+          "texte": "Colis endommagé à la réception, photos demandées. Livrer chez la voisine au 92 rue des Lilas.",
+          "attendu": "92 rue des Lilas"
+        },
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours. Livrer chez la voisine au 113 rue des Acacias.",
+          "attendu": "113 rue des Acacias"
+        },
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours. Rappeler Mme Dumont chez elle en fin de journée.",
+          "attendu": "Dumont"
+        }
+      ]
+    },
+    "B+C_annuaire": {
+      "alertes": 521,
+      "VP": 466,
+      "FP": 55,
+      "FN": 0,
+      "VN": 3574,
+      "precision": 0.8944,
+      "rappel": 1.0,
+      "F1": 0.9443,
+      "secondes": 0.04,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 55,
+        "pieges": 366
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 55
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "Geste commercial accordé suite au retour, remboursement en cours. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Souhaite connaître la disponibilité en magasin. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Souhaite connaître la disponibilité en magasin. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Remboursement partiel accepté, article conservé par le client. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Réclamation sur l'accueil en magasin, transmise au responsable. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        }
+      ],
+      "exemples_manques": []
+    },
+    "B+D_spacy": {
+      "alertes": 912,
+      "VP": 460,
+      "FP": 452,
+      "FN": 6,
+      "VN": 3177,
+      "precision": 0.5044,
+      "rappel": 0.9871,
+      "F1": 0.6676,
+      "secondes": 3.0,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.9603,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.9603,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 102,
+        "pieges": 366
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 452
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours.",
+          "trouve": [
+            "Pièce"
+          ]
+        },
+        {
+          "texte": "Retard de livraison de 8 jours, client mécontent. Relance transporteur faite.",
+          "trouve": [
+            "Relance"
+          ]
+        },
+        {
+          "texte": "Remboursement validé pour la commande TXN-00000015.",
+          "trouve": [
+            "TXN-00000015"
+          ]
+        },
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours.",
+          "trouve": [
+            "Pièce"
+          ]
+        },
+        {
+          "texte": "Retard de livraison de 11 jours, client mécontent. Relance transporteur faite.",
+          "trouve": [
+            "Relance"
+          ]
+        }
+      ],
+      "exemples_manques": [
+        {
+          "texte": "Défaut constaté à l'ouverture, remplacement proposé. Sa fille Sarah passera récupérer le colis.",
+          "attendu": "Sarah"
+        },
+        {
+          "texte": "Remboursement partiel accepté, article conservé par le client. Sa fille Pierre passera récupérer le colis. Colis de 2,5 kg remis au point relais de Marseille.",
+          "attendu": "Pierre"
+        },
+        {
+          "texte": "Remboursement validé pour la commande TXN-00009680. Sa fille Anaïs passera récupérer le colis. Référence produit 0612-4457-8 en rupture.",
+          "attendu": "Anaïs"
+        },
+        {
+          "texte": "Produit ne s'allume plus après 9 jours d'utilisation. Sa fille Anaïs passera récupérer le colis.",
+          "attendu": "Anaïs"
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Sa fille Nicolas passera récupérer le colis.",
+          "attendu": "Nicolas"
+        }
+      ]
+    },
+    "B+C_annuaire_filtre": {
+      "alertes": 466,
+      "VP": 466,
+      "FP": 0,
+      "FN": 0,
+      "VN": 3629,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "F1": 1.0,
+      "secondes": 0.04,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 366
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": []
+    },
+    "B+D_spacy_filtre": {
+      "alertes": 455,
+      "VP": 455,
+      "FP": 0,
+      "FN": 11,
+      "VN": 3629,
+      "precision": 1.0,
+      "rappel": 0.9764,
+      "F1": 0.9881,
+      "secondes": 2.99,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.9272,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.9272,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 366
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "Défaut constaté à l'ouverture, remplacement proposé. Sa fille Sarah passera récupérer le colis.",
+          "attendu": "Sarah"
+        },
+        {
+          "texte": "Remboursement partiel accepté, article conservé par le client. Sa fille Pierre passera récupérer le colis. Colis de 2,5 kg remis au point relais de Marseille.",
+          "attendu": "Pierre"
+        },
+        {
+          "texte": "Retard de livraison de 9 jours, client mécontent. Relance transporteur faite. Sa fille Nadia passera récupérer le colis.",
+          "attendu": "Nadia"
+        },
+        {
+          "texte": "Remboursement validé pour la commande TXN-00009680. Sa fille Anaïs passera récupérer le colis. Référence produit 0612-4457-8 en rupture.",
+          "attendu": "Anaïs"
+        },
+        {
+          "texte": "Geste commercial accordé suite au retour, remboursement en cours. Rappeler Mme Kamga chez elle en fin de journée.",
+          "attendu": "Kamga"
+        }
+      ]
+    }
+  },
+  "choix": {
+    "gagnant": "B+C_annuaire_filtre",
+    "eligibles": [
+      "B+C_annuaire_filtre",
+      "B+D_spacy_filtre"
+    ],
+    "rappel_max": 1.0,
+    "raison": "meilleur rappel parmi les systèmes à au moins 90 % de précision"
+  },
+  "developpement": {
+    "A_regex_simple": {
+      "alertes": 254,
+      "VP": 254,
+      "FP": 0,
+      "FN": 200,
+      "VN": 3503,
+      "precision": 1.0,
+      "rappel": 0.5595,
+      "F1": 0.7175,
+      "secondes": 0.01,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 315
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "Souhaite connaître la disponibilité en magasin. Livrer chez la voisine au 62 rue des Acacias. Montant remboursé : 34,61 €.",
+          "attendu": "62 rue des Acacias"
+        },
+        {
+          "texte": "Taille trop petite, échange proposé. Sa fille Florian passera récupérer le colis.",
+          "attendu": "Florian"
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Rappeler Mme Lambert chez elle en fin de journée.",
+          "attendu": "Lambert"
+        },
+        {
+          "texte": "Article ne convient pas, retour accepté sous 14 jours. Elsa Lemaire a appelé deux fois ce matin.",
+          "attendu": "Elsa Lemaire"
+        },
+        {
+          "texte": "Réclamation sur l'accueil en magasin, transmise au responsable. Livrer chez la voisine au 45 rue des Lilas.",
+          "attendu": "45 rue des Lilas"
+        }
+      ]
+    },
+    "B_regex_cles": {
+      "alertes": 254,
+      "VP": 254,
+      "FP": 0,
+      "FN": 200,
+      "VN": 3503,
+      "precision": 1.0,
+      "rappel": 0.5595,
+      "F1": 0.7175,
+      "secondes": 0.02,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.0,
+        "adresse": 0.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 315
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "Souhaite connaître la disponibilité en magasin. Livrer chez la voisine au 62 rue des Acacias. Montant remboursé : 34,61 €.",
+          "attendu": "62 rue des Acacias"
+        },
+        {
+          "texte": "Taille trop petite, échange proposé. Sa fille Florian passera récupérer le colis.",
+          "attendu": "Florian"
+        },
+        {
+          "texte": "Colis non reçu, le transporteur indique une livraison effectuée. Enquête ouverte. Rappeler Mme Lambert chez elle en fin de journée.",
+          "attendu": "Lambert"
+        },
+        {
+          "texte": "Article ne convient pas, retour accepté sous 14 jours. Elsa Lemaire a appelé deux fois ce matin.",
+          "attendu": "Elsa Lemaire"
+        },
+        {
+          "texte": "Réclamation sur l'accueil en magasin, transmise au responsable. Livrer chez la voisine au 45 rue des Lilas.",
+          "attendu": "45 rue des Lilas"
+        }
+      ]
+    },
+    "B+C_annuaire": {
+      "alertes": 499,
+      "VP": 454,
+      "FP": 45,
+      "FN": 0,
+      "VN": 3458,
+      "precision": 0.9098,
+      "rappel": 1.0,
+      "F1": 0.9528,
+      "secondes": 0.04,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 45,
+        "pieges": 315
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 45
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "Geste commercial accordé suite au retour, remboursement en cours. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Remboursement validé pour la commande TXN-00000554. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Article ne convient pas, retour accepté sous 14 jours. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Défaut constaté à l'ouverture, remplacement proposé. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        },
+        {
+          "texte": "Colis endommagé à la réception, photos demandées. Ticket transféré au service Martin Logistique.",
+          "trouve": [
+            "Martin"
+          ]
+        }
+      ],
+      "exemples_manques": []
+    },
+    "B+D_spacy": {
+      "alertes": 867,
+      "VP": 451,
+      "FP": 416,
+      "FN": 3,
+      "VN": 3087,
+      "precision": 0.5202,
+      "rappel": 0.9934,
+      "F1": 0.6828,
+      "secondes": 2.89,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.981,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.981,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 87,
+        "pieges": 315
+      },
+      "fausses_alertes_par_type_cru": {
+        "nom_personne": 416
+      },
+      "exemples_fausses_alertes": [
+        {
+          "texte": "Retard de livraison de 2 jours, client mécontent. Relance transporteur faite.",
+          "trouve": [
+            "Relance"
+          ]
+        },
+        {
+          "texte": "Remboursement validé pour la commande TXN-00000512.",
+          "trouve": [
+            "TXN-00000512"
+          ]
+        },
+        {
+          "texte": "Retard de livraison de 3 jours, client mécontent. Relance transporteur faite.",
+          "trouve": [
+            "Relance"
+          ]
+        },
+        {
+          "texte": "Retard de livraison de 11 jours, client mécontent. Relance transporteur faite.",
+          "trouve": [
+            "Relance"
+          ]
+        },
+        {
+          "texte": "Pièce manquante dans le carton, envoi en cours.",
+          "trouve": [
+            "Pièce"
+          ]
+        }
+      ],
+      "exemples_manques": [
+        {
+          "texte": "Remboursement validé pour la commande TXN-00000950. Sa fille Sarah passera récupérer le colis.",
+          "attendu": "Sarah"
+        },
+        {
+          "texte": "Colis endommagé à la réception, photos demandées. Sa fille Nicolas passera récupérer le colis.",
+          "attendu": "Nicolas"
+        },
+        {
+          "texte": "Colis endommagé à la réception, photos demandées. Sa fille Manon passera récupérer le colis.",
+          "attendu": "Manon"
+        }
+      ]
+    },
+    "B+C_annuaire_filtre": {
+      "alertes": 454,
+      "VP": 454,
+      "FP": 0,
+      "FN": 0,
+      "VN": 3503,
+      "precision": 1.0,
+      "rappel": 1.0,
+      "F1": 1.0,
+      "secondes": 0.04,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 1.0,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 315
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": []
+    },
+    "B+D_spacy_filtre": {
+      "alertes": 445,
+      "VP": 445,
+      "FP": 0,
+      "FN": 9,
+      "VN": 3503,
+      "precision": 1.0,
+      "rappel": 0.9802,
+      "F1": 0.99,
+      "secondes": 2.94,
+      "rappel_par_type": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.943,
+        "adresse": 1.0
+      },
+      "bon_type_trouve": {
+        "email": 1.0,
+        "telephone": 1.0,
+        "iban": 1.0,
+        "numero_securite_sociale": 1.0,
+        "nom_personne": 0.943,
+        "adresse": 1.0
+      },
+      "pieges_signales": {
+        "signales": 0,
+        "pieges": 315
+      },
+      "fausses_alertes_par_type_cru": {},
+      "exemples_fausses_alertes": [],
+      "exemples_manques": [
+        {
+          "texte": "Remboursement validé pour la commande TXN-00000950. Sa fille Sarah passera récupérer le colis.",
+          "attendu": "Sarah"
+        },
+        {
+          "texte": "Remboursement validé pour la commande TXN-00010465. Rappeler Mme Kamga chez elle en fin de journée.",
+          "attendu": "Kamga"
+        },
+        {
+          "texte": "Souhaite connaître la disponibilité en magasin. Hélène Vincent a appelé deux fois ce matin.",
+          "attendu": "Hélène Vincent"
+        },
+        {
+          "texte": "Colis endommagé à la réception, photos demandées. Sa fille Nicolas passera récupérer le colis.",
+          "attendu": "Nicolas"
+        },
+        {
+          "texte": "Colis endommagé à la réception, photos demandées. Sa fille Manon passera récupérer le colis.",
+          "attendu": "Manon"
+        }
+      ]
+    }
+  }
+}
