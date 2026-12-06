@@ -1,0 +1,436 @@
+{
+  "regles_automatiques": [
+    "devise_selon_pays",
+    "doublon_copie",
+    "montant_valeur_absolue"
+  ],
+  "gagnant": "A_regles",
+  "conception": {
+    "A_regles": {
+      "regles": {
+        "aucune_proposition": {
+          "incidents": 150,
+          "mesures": 0,
+          "justes": 0,
+          "justesse": null
+        },
+        "devise_selon_pays": {
+          "incidents": 103,
+          "mesures": 103,
+          "justes": 103,
+          "justesse": 1.0
+        },
+        "doublon_copie": {
+          "incidents": 137,
+          "mesures": 137,
+          "justes": 137,
+          "justesse": 1.0
+        },
+        "montant_valeur_absolue": {
+          "incidents": 56,
+          "mesures": 56,
+          "justes": 56,
+          "justesse": 1.0
+        }
+      },
+      "montants": {},
+      "issue": {
+        "juste_auto": 296,
+        "faux_auto": 0,
+        "propose": 0,
+        "humain": 219,
+        "non_mesurable_auto": 0,
+        "anomalies": 515,
+        "part_corrigee_auto_juste": 0.5748,
+        "par_famille": {
+          "doublon_exact": {
+            "juste_auto": 137
+          },
+          "valeur_hors_referentiel": {
+            "humain": 69
+          },
+          "montant_nul_ou_negatif": {
+            "humain": 47,
+            "juste_auto": 56
+          },
+          "devise_incoherente": {
+            "juste_auto": 103
+          },
+          "valeur_manquante": {
+            "humain": 103
+          }
+        }
+      }
+    },
+    "B_referentiel": {
+      "regles": {
+        "aucune_proposition": {
+          "incidents": 178,
+          "mesures": 0,
+          "justes": 0,
+          "justesse": null
+        },
+        "devise_selon_pays": {
+          "incidents": 103,
+          "mesures": 103,
+          "justes": 103,
+          "justesse": 1.0
+        },
+        "doublon_copie": {
+          "incidents": 137,
+          "mesures": 137,
+          "justes": 137,
+          "justesse": 1.0
+        },
+        "montant_valeur_absolue": {
+          "incidents": 56,
+          "mesures": 56,
+          "justes": 56,
+          "justesse": 1.0
+        },
+        "referentiel_normalisation": {
+          "incidents": 25,
+          "mesures": 25,
+          "justes": 14,
+          "justesse": 0.56
+        },
+        "referentiel_plus_proche": {
+          "incidents": 16,
+          "mesures": 16,
+          "justes": 5,
+          "justesse": 0.3125
+        }
+      },
+      "montants": {},
+      "issue": {
+        "juste_auto": 296,
+        "faux_auto": 0,
+        "propose": 41,
+        "humain": 178,
+        "non_mesurable_auto": 0,
+        "anomalies": 515,
+        "part_corrigee_auto_juste": 0.5748,
+        "par_famille": {
+          "doublon_exact": {
+            "juste_auto": 137
+          },
+          "valeur_hors_referentiel": {
+            "propose": 41,
+            "humain": 28
+          },
+          "montant_nul_ou_negatif": {
+            "humain": 47,
+            "juste_auto": 56
+          },
+          "devise_incoherente": {
+            "juste_auto": 103
+          },
+          "valeur_manquante": {
+            "humain": 103
+          }
+        }
+      }
+    },
+    "C_estimation": {
+      "regles": {
+        "aucune_proposition": {
+          "incidents": 69,
+          "mesures": 0,
+          "justes": 0,
+          "justesse": null
+        },
+        "devise_selon_pays": {
+          "incidents": 103,
+          "mesures": 103,
+          "justes": 103,
+          "justesse": 1.0
+        },
+        "doublon_copie": {
+          "incidents": 137,
+          "mesures": 137,
+          "justes": 137,
+          "justesse": 1.0
+        },
+        "montant_estime": {
+          "incidents": 109,
+          "mesures": 47,
+          "justes": 1,
+          "justesse": 0.0213
+        },
+        "montant_valeur_absolue": {
+          "incidents": 56,
+          "mesures": 56,
+          "justes": 56,
+          "justesse": 1.0
+        },
+        "referentiel_normalisation": {
+          "incidents": 25,
+          "mesures": 25,
+          "justes": 14,
+          "justesse": 0.56
+        },
+        "referentiel_plus_proche": {
+          "incidents": 16,
+          "mesures": 16,
+          "justes": 5,
+          "justesse": 0.3125
+        }
+      },
+      "montants": {
+        "reference_mediane": {
+          "MAE": 310.26,
+          "RMSE": 1218.66
+        },
+        "modele": {
+          "n": 47,
+          "MAE": 158.94,
+          "RMSE": 612.87,
+          "erreur_relative_mediane": 0.428
+        }
+      },
+      "issue": {
+        "juste_auto": 296,
+        "faux_auto": 0,
+        "propose": 150,
+        "humain": 69,
+        "non_mesurable_auto": 0,
+        "anomalies": 515,
+        "part_corrigee_auto_juste": 0.5748,
+        "par_famille": {
+          "doublon_exact": {
+            "juste_auto": 137
+          },
+          "valeur_hors_referentiel": {
+            "propose": 41,
+            "humain": 28
+          },
+          "montant_nul_ou_negatif": {
+            "propose": 47,
+            "juste_auto": 56
+          },
+          "devise_incoherente": {
+            "juste_auto": 103
+          },
+          "valeur_manquante": {
+            "humain": 41,
+            "propose": 62
+          }
+        }
+      }
+    }
+  },
+  "developpement": {
+    "A_regles": {
+      "regles": {
+        "aucune_proposition": {
+          "incidents": 153,
+          "mesures": 0,
+          "justes": 0,
+          "justesse": null
+        },
+        "devise_selon_pays": {
+          "incidents": 101,
+          "mesures": 101,
+          "justes": 101,
+          "justesse": 1.0
+        },
+        "doublon_copie": {
+          "incidents": 134,
+          "mesures": 134,
+          "justes": 134,
+          "justesse": 1.0
+        },
+        "montant_valeur_absolue": {
+          "incidents": 49,
+          "mesures": 49,
+          "justes": 49,
+          "justesse": 1.0
+        }
+      },
+      "montants": {},
+      "issue": {
+        "juste_auto": 284,
+        "faux_auto": 0,
+        "propose": 0,
+        "humain": 220,
+        "non_mesurable_auto": 0,
+        "anomalies": 504,
+        "part_corrigee_auto_juste": 0.5635,
+        "par_famille": {
+          "doublon_exact": {
+            "juste_auto": 134
+          },
+          "devise_incoherente": {
+            "juste_auto": 101
+          },
+          "valeur_manquante": {
+            "humain": 101
+          },
+          "montant_nul_ou_negatif": {
+            "juste_auto": 49,
+            "humain": 52
+          },
+          "valeur_hors_referentiel": {
+            "humain": 67
+          }
+        }
+      }
+    },
+    "B_referentiel": {
+      "regles": {
+        "aucune_proposition": {
+          "incidents": 179,
+          "mesures": 0,
+          "justes": 0,
+          "justesse": null
+        },
+        "devise_selon_pays": {
+          "incidents": 101,
+          "mesures": 101,
+          "justes": 101,
+          "justesse": 1.0
+        },
+        "doublon_copie": {
+          "incidents": 134,
+          "mesures": 134,
+          "justes": 134,
+          "justesse": 1.0
+        },
+        "montant_valeur_absolue": {
+          "incidents": 49,
+          "mesures": 49,
+          "justes": 49,
+          "justesse": 1.0
+        },
+        "referentiel_normalisation": {
+          "incidents": 26,
+          "mesures": 26,
+          "justes": 9,
+          "justesse": 0.3462
+        },
+        "referentiel_plus_proche": {
+          "incidents": 15,
+          "mesures": 15,
+          "justes": 5,
+          "justesse": 0.3333
+        }
+      },
+      "montants": {},
+      "issue": {
+        "juste_auto": 284,
+        "faux_auto": 0,
+        "propose": 41,
+        "humain": 179,
+        "non_mesurable_auto": 0,
+        "anomalies": 504,
+        "part_corrigee_auto_juste": 0.5635,
+        "par_famille": {
+          "doublon_exact": {
+            "juste_auto": 134
+          },
+          "devise_incoherente": {
+            "juste_auto": 101
+          },
+          "valeur_manquante": {
+            "humain": 101
+          },
+          "montant_nul_ou_negatif": {
+            "juste_auto": 49,
+            "humain": 52
+          },
+          "valeur_hors_referentiel": {
+            "propose": 41,
+            "humain": 26
+          }
+        }
+      }
+    },
+    "C_estimation": {
+      "regles": {
+        "aucune_proposition": {
+          "incidents": 71,
+          "mesures": 0,
+          "justes": 0,
+          "justesse": null
+        },
+        "devise_selon_pays": {
+          "incidents": 101,
+          "mesures": 101,
+          "justes": 101,
+          "justesse": 1.0
+        },
+        "doublon_copie": {
+          "incidents": 134,
+          "mesures": 134,
+          "justes": 134,
+          "justesse": 1.0
+        },
+        "montant_estime": {
+          "incidents": 108,
+          "mesures": 52,
+          "justes": 2,
+          "justesse": 0.0385
+        },
+        "montant_valeur_absolue": {
+          "incidents": 49,
+          "mesures": 49,
+          "justes": 49,
+          "justesse": 1.0
+        },
+        "referentiel_normalisation": {
+          "incidents": 26,
+          "mesures": 26,
+          "justes": 9,
+          "justesse": 0.3462
+        },
+        "referentiel_plus_proche": {
+          "incidents": 15,
+          "mesures": 15,
+          "justes": 5,
+          "justesse": 0.3333
+        }
+      },
+      "montants": {
+        "reference_mediane": {
+          "MAE": 221.03,
+          "RMSE": 832.35
+        },
+        "modele": {
+          "n": 52,
+          "MAE": 77.26,
+          "RMSE": 185.64,
+          "erreur_relative_mediane": 0.389
+        }
+      },
+      "issue": {
+        "juste_auto": 284,
+        "faux_auto": 0,
+        "propose": 149,
+        "humain": 71,
+        "non_mesurable_auto": 0,
+        "anomalies": 504,
+        "part_corrigee_auto_juste": 0.5635,
+        "par_famille": {
+          "doublon_exact": {
+            "juste_auto": 134
+          },
+          "devise_incoherente": {
+            "juste_auto": 101
+          },
+          "valeur_manquante": {
+            "propose": 56,
+            "humain": 45
+          },
+          "montant_nul_ou_negatif": {
+            "juste_auto": 49,
+            "propose": 52
+          },
+          "valeur_hors_referentiel": {
+            "propose": 41,
+            "humain": 26
+          }
+        }
+      }
+    }
+  }
+}

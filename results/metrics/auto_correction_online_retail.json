@@ -1,0 +1,10 @@
+{
+  "lignes": 1067371,
+  "copies_exactes_suppression_automatique": 34335,
+  "quantites_negatives_hors_annulations": 3457,
+  "prix_nuls_ou_negatifs": 6207,
+  "client_manquant_a_traiter_par_un_humain": 243007,
+  "codes_produit_avec_plusieurs_libelles": 1232,
+  "codes_produit_resolus_par_normalisation": 22,
+  "codes_produit": 4950
+}
