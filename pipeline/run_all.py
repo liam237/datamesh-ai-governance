@@ -70,6 +70,12 @@ def _design_mechanism5() -> None:
     main()
 
 
+def _demonstrate_mechanism8() -> None:
+    from evaluation.demonstrate_lineage import main
+
+    main()
+
+
 # Les examens (mécanismes 1 à 6 et 9) et les essais sur Online Retail II, fichiers evaluation/final_exam_*.py) ne sont PAS ici :
 # chacun ne doit s'exécuter qu'une fois, à la main.
 # L'examen du mécanisme 1 (evaluation/final_exam_mechanism1.py) n'est PAS ici :
@@ -90,6 +96,7 @@ STEPS = [
     ("Mécanisme 3 : auto-correction, règles autorisées et vérification", _design_mechanism3),
     ("Mécanisme 6 : comportements d'accès, réglage et vérification", _design_mechanism6),
     ("Mécanisme 5 : contrôle d'accès dérivé des contrats", _design_mechanism5),
+    ("Mécanisme 8 : lignage, événements OpenLineage et démonstrations", _demonstrate_mechanism8),
     ("Évaluation des autres mécanismes : métriques et figures", None),
 ]
 

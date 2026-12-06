@@ -1,0 +1,302 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-01-01T00:00:00+00:00",
+  "producer": "https://github.com/liam237/datamesh-ai-governance",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+  "run": {
+    "runId": "e3ef0e4c-e90e-5b2f-94e2-0b16ac5a9315"
+  },
+  "job": {
+    "namespace": "datamesh-ai-governance",
+    "name": "ventes.validation",
+    "facets": {}
+  },
+  "inputs": [
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "ventes.transactions",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "transaction_id"
+            },
+            {
+              "name": "date_transaction"
+            },
+            {
+              "name": "client_id"
+            },
+            {
+              "name": "type_transaction"
+            },
+            {
+              "name": "categorie"
+            },
+            {
+              "name": "montant"
+            },
+            {
+              "name": "quantite"
+            },
+            {
+              "name": "pays"
+            },
+            {
+              "name": "devise"
+            },
+            {
+              "name": "segment"
+            },
+            {
+              "name": "canal"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "ventes.transactions_validees",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "transaction_id"
+            },
+            {
+              "name": "date_transaction"
+            },
+            {
+              "name": "client_id"
+            },
+            {
+              "name": "type_transaction"
+            },
+            {
+              "name": "categorie"
+            },
+            {
+              "name": "montant"
+            },
+            {
+              "name": "quantite"
+            },
+            {
+              "name": "pays"
+            },
+            {
+              "name": "devise"
+            },
+            {
+              "name": "segment"
+            },
+            {
+              "name": "canal"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "transaction_id": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "transaction_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "date_transaction": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "client_id": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "type_transaction": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "categorie": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "quantite": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "quantite",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "pays": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "segment": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "canal": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "canal",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "montant": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "devise": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

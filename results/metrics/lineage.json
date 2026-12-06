@@ -1,0 +1,106 @@
+{
+  "evenements": 4,
+  "conformes_openlineage": true,
+  "erreurs_de_schema": [],
+  "expliquer_un_chiffre": [
+    {
+      "indicateur": "CA Maison FR 2025-09",
+      "valeur_publiee": 83208.24,
+      "valeur_recalculee": 83208.24,
+      "identiques": true,
+      "ventes_retenues": 292,
+      "lignes_ecartees": 0,
+      "motifs_d_ecart": {},
+      "corrections_appliquees": {
+        "devise_selon_pays": 1
+      }
+    },
+    {
+      "indicateur": "CA Maison FR 2025-01",
+      "valeur_publiee": 91604.54,
+      "valeur_recalculee": 91604.54,
+      "identiques": true,
+      "ventes_retenues": 428,
+      "lignes_ecartees": 8,
+      "motifs_d_ecart": {
+        "requis:client_id|q-client-manquant": 3,
+        "requis:montant|q-montant-manquant": 2,
+        "q-vente-positive": 2,
+        "q-canal-valide": 1
+      },
+      "corrections_appliquees": {
+        "devise_selon_pays": 2,
+        "montant_valeur_absolue": 1
+      }
+    }
+  ],
+  "analyse_d_impact": {
+    "ventes.transactions.montant": [
+      "finance.ca_mensuel.ca_eur"
+    ],
+    "ventes.transactions.devise": [
+      "finance.ca_mensuel.ca_eur"
+    ],
+    "ventes.transactions.canal": [],
+    "service_client.clients_interne.segment": [
+      "finance.clients_actifs.segment"
+    ],
+    "service_client.clients_interne.email": []
+  },
+  "minimisation": {
+    "fuites_detectees": {},
+    "colonnes_personnelles_verifiees": 5,
+    "contre_epreuve_email_ajoute_par_erreur": [
+      "service_client.clients_interne.email → service_client.clients_finance.email"
+    ]
+  },
+  "couverture": {
+    "colonnes_reporting": 10,
+    "reliees_a_une_source": 10,
+    "couverture": 1.0,
+    "origines": {
+      "finance.ca_mensuel.mois": [
+        "ventes.transactions.date_transaction"
+      ],
+      "finance.ca_mensuel.pays": [
+        "ventes.transactions.pays"
+      ],
+      "finance.ca_mensuel.categorie": [
+        "ventes.transactions.categorie"
+      ],
+      "finance.ca_mensuel.ca_eur": [
+        "ventes.transactions.devise",
+        "ventes.transactions.montant",
+        "ventes.transactions.pays"
+      ],
+      "finance.ca_mensuel.nb_ventes": [
+        "ventes.transactions.canal",
+        "ventes.transactions.categorie",
+        "ventes.transactions.client_id",
+        "ventes.transactions.date_transaction",
+        "ventes.transactions.devise",
+        "ventes.transactions.montant",
+        "ventes.transactions.pays",
+        "ventes.transactions.quantite",
+        "ventes.transactions.segment",
+        "ventes.transactions.transaction_id",
+        "ventes.transactions.type_transaction"
+      ],
+      "finance.clients_actifs.segment": [
+        "service_client.clients_interne.segment"
+      ],
+      "finance.clients_actifs.mois": [
+        "ventes.transactions.date_transaction"
+      ],
+      "finance.clients_actifs.clients_actifs": [
+        "ventes.transactions.client_id"
+      ],
+      "finance.taux_remboursement.categorie": [
+        "ventes.transactions.categorie"
+      ],
+      "finance.taux_remboursement.taux": [
+        "ventes.transactions.type_transaction"
+      ]
+    }
+  }
+}

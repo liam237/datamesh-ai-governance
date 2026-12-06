@@ -34,3 +34,11 @@ Bibliographie tenue au fil du projet. Chaque source est rattachée à l'étape o
 - Draisbach, U., Naumann, F. *DuDe: The Duplicate Detection Toolkit*. Atelier QDB, VLDB 2010.
 - Draisbach, U., Naumann, F. *On Choosing Thresholds for Duplicate Detection* (Research-in-Progress), 2013 (lieu de publication à vérifier ; PDF sur hpi.de).
 - Panse, F., Naumann, F. *Evaluation of Duplicate Detection Algorithms: From Quality Measures to Test Data Generation*. ICDE 2021.
+
+## Étape 7 : mécanismes 5 et 8
+
+- Règlement (UE) 2016/679 (RGPD), article 5.1.c (minimisation des données).
+- *Open Data Contract Standard* v3.1.0, section `roles` (Bitol, Linux Foundation).
+- Open Policy Agent (CNCF, licence Apache 2.0), cité comme outil de production pour la politique d'accès. https://www.openpolicyagent.org
+- Spécification OpenLineage 2-0-2 et facettes `columnLineage` 1-2-0, `schema` 1-2-0, `sql` 1-1-0 (Linux Foundation, licence Apache 2.0). Schémas copiés dans `docs/schemas/openlineage/` depuis https://github.com/OpenLineage/OpenLineage (commit eb23133).
+- Mao, T. et contributeurs, *sqlglot* 25.34.1 (licence MIT). https://github.com/tobymao/sqlglot

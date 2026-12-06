@@ -1,0 +1,492 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-01-01T00:00:00+00:00",
+  "producer": "https://github.com/liam237/datamesh-ai-governance",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+  "run": {
+    "runId": "2b410b65-8486-5c35-ad5b-2f4ee780cc9b"
+  },
+  "job": {
+    "namespace": "datamesh-ai-governance",
+    "name": "finance.reporting",
+    "facets": {
+      "sql": {
+        "_producer": "https://github.com/liam237/datamesh-ai-governance",
+        "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/SQLJobFacet.json#/$defs/SQLJobFacet",
+        "query": "SELECT date_trunc('month', t.date_transaction) AS mois, t.pays, t.categorie,\n       SUM(CASE WHEN t.devise = 'CHF' THEN t.montant / 0.94 ELSE t.montant END) AS ca_eur,\n       COUNT(*) AS nb_ventes\nFROM ventes_transactions_validees AS t\nWHERE t.type_transaction = 'vente'\nGROUP BY 1, 2, 3"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "ventes.transactions_validees",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "transaction_id"
+            },
+            {
+              "name": "date_transaction"
+            },
+            {
+              "name": "client_id"
+            },
+            {
+              "name": "type_transaction"
+            },
+            {
+              "name": "categorie"
+            },
+            {
+              "name": "montant"
+            },
+            {
+              "name": "quantite"
+            },
+            {
+              "name": "pays"
+            },
+            {
+              "name": "devise"
+            },
+            {
+              "name": "segment"
+            },
+            {
+              "name": "canal"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "service_client.clients_finance",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "client_id"
+            },
+            {
+              "name": "segment"
+            },
+            {
+              "name": "ville"
+            },
+            {
+              "name": "date_creation"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "finance.ca_mensuel",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "mois"
+            },
+            {
+              "name": "pays"
+            },
+            {
+              "name": "categorie"
+            },
+            {
+              "name": "ca_eur"
+            },
+            {
+              "name": "nb_ventes"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "mois": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "pays": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "pays",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "categorie": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "ca_eur": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "devise",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "AGGREGATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "montant",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "AGGREGATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            },
+            "nb_ventes": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "*",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "AGGREGATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "FILTER"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "finance.clients_actifs",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "segment"
+            },
+            {
+              "name": "mois"
+            },
+            {
+              "name": "clients_actifs"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "segment": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_finance",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_finance",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "JOIN"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "JOIN"
+                    }
+                  ]
+                }
+              ]
+            },
+            "mois": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "date_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "TRANSFORMATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_finance",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "JOIN"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "JOIN"
+                    }
+                  ]
+                }
+              ]
+            },
+            "clients_actifs": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "AGGREGATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_finance",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "JOIN"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "JOIN"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "finance.taux_remboursement",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "categorie"
+            },
+            {
+              "name": "taux"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "categorie": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "GROUP_BY"
+                    }
+                  ]
+                }
+              ]
+            },
+            "taux": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "type_transaction",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "AGGREGATION",
+                      "masking": false
+                    }
+                  ]
+                },
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "ventes.transactions_validees",
+                  "field": "categorie",
+                  "transformations": [
+                    {
+                      "type": "INDIRECT",
+                      "subtype": "GROUP_BY"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "eventType": "COMPLETE",
+  "eventTime": "2026-01-01T00:00:00+00:00",
+  "producer": "https://github.com/liam237/datamesh-ai-governance",
+  "schemaURL": "https://openlineage.io/spec/2-0-2/OpenLineage.json#/$defs/RunEvent",
+  "run": {
+    "runId": "4fcc4f72-e04e-5518-a21e-0cbc38ef0edb"
+  },
+  "job": {
+    "namespace": "datamesh-ai-governance",
+    "name": "service_client.minimisation",
+    "facets": {
+      "sql": {
+        "_producer": "https://github.com/liam237/datamesh-ai-governance",
+        "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/SQLJobFacet.json#/$defs/SQLJobFacet",
+        "query": "SELECT client_id, segment, ville, date_creation\nFROM service_client_clients_interne"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "service_client.clients_interne",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "client_id"
+            },
+            {
+              "name": "prenom"
+            },
+            {
+              "name": "nom"
+            },
+            {
+              "name": "email"
+            },
+            {
+              "name": "telephone"
+            },
+            {
+              "name": "ville"
+            },
+            {
+              "name": "pays"
+            },
+            {
+              "name": "segment"
+            },
+            {
+              "name": "date_creation"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "namespace": "datamesh-ai-governance",
+      "name": "service_client.clients_finance",
+      "facets": {
+        "schema": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
+          "fields": [
+            {
+              "name": "client_id"
+            },
+            {
+              "name": "segment"
+            },
+            {
+              "name": "ville"
+            },
+            {
+              "name": "date_creation"
+            }
+          ]
+        },
+        "columnLineage": {
+          "_producer": "https://github.com/liam237/datamesh-ai-governance",
+          "_schemaURL": "https://openlineage.io/spec/facets/1-2-0/ColumnLineageDatasetFacet.json#/$defs/ColumnLineageDatasetFacet",
+          "fields": {
+            "client_id": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "client_id",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "segment": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "segment",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "ville": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "ville",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "date_creation": {
+              "inputFields": [
+                {
+                  "namespace": "datamesh-ai-governance",
+                  "name": "service_client.clients_interne",
+                  "field": "date_creation",
+                  "transformations": [
+                    {
+                      "type": "DIRECT",
+                      "subtype": "IDENTITY",
+                      "masking": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
