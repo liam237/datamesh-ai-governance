@@ -1,0 +1,161 @@
+{
+ "jeu": "test",
+ "ca_reference_eur": 12008342.27,
+ "configurations": {
+  "sans_controle": {
+   "cases": 340,
+   "ecart_moyen_eur": 620.91,
+   "ecart_moyen_pct": 1.973,
+   "pire_case_eur": 64298.52,
+   "pire_case": "2025-09 / FR / Électronique",
+   "cases_fausses_plus_de_1_pct": 141,
+   "ecart_total_annee_eur": 34456.49,
+   "ecart_total_annee_pct": 0.287,
+   "charge": {},
+   "ecart_par_famille": {
+    "montant_nul_ou_negatif": {
+     "euros_en_trop": -97408.0,
+     "ventes_touchees": 101
+    },
+    "pic_client": {
+     "euros_en_trop": 58676.0,
+     "ventes_touchees": 101
+    },
+    "doublon_exact": {
+     "euros_en_trop": 29727.0,
+     "ventes_touchees": 134
+    },
+    "doublon_approche": {
+     "euros_en_trop": 19222.0,
+     "ventes_touchees": 67
+    },
+    "magasin_hors_horaires": {
+     "euros_en_trop": 15944.0,
+     "ventes_touchees": 67
+    },
+    "rafale_achats": {
+     "euros_en_trop": 7483.0,
+     "ventes_touchees": 68
+    },
+    "devise_incoherente": {
+     "euros_en_trop": 813.0,
+     "ventes_touchees": 53
+    }
+   }
+  },
+  "contrat_seul": {
+   "cases": 300,
+   "ecart_moyen_eur": 499.92,
+   "ecart_moyen_pct": 1.614,
+   "pire_case_eur": 32344.92,
+   "pire_case": "2025-09 / FR / Électronique",
+   "cases_fausses_plus_de_1_pct": 91,
+   "ecart_total_annee_eur": -33720.85,
+   "ecart_total_annee_pct": -0.281,
+   "charge": {
+    "lignes_mises_de_cote": 571
+   },
+   "ecart_par_famille": {
+    "pic_client": {
+     "euros_en_trop": 58676.0,
+     "ventes_touchees": 101
+    },
+    "montant_nul_ou_negatif": {
+     "euros_en_trop": -55903.0,
+     "ventes_touchees": 101
+    },
+    "devise_incoherente": {
+     "euros_en_trop": -29329.0,
+     "ventes_touchees": 101
+    },
+    "doublon_approche": {
+     "euros_en_trop": 19222.0,
+     "ventes_touchees": 67
+    },
+    "valeur_hors_referentiel": {
+     "euros_en_trop": -17912.0,
+     "ventes_touchees": 67
+    },
+    "valeur_manquante": {
+     "euros_en_trop": -15958.0,
+     "ventes_touchees": 45
+    },
+    "rafale_achats": {
+     "euros_en_trop": 7483.0,
+     "ventes_touchees": 68
+    }
+   }
+  },
+  "chaine_complete": {
+   "cases": 300,
+   "ecart_moyen_eur": 275.9,
+   "ecart_moyen_pct": 1.178,
+   "pire_case_eur": 5775.48,
+   "pire_case": "2025-11 / ES / Mode",
+   "cases_fausses_plus_de_1_pct": 64,
+   "ecart_total_annee_eur": 3078.38,
+   "ecart_total_annee_pct": 0.026,
+   "charge": {
+    "lignes_examinees": 1013,
+    "lignes_examinees_par_semaine": 19.1,
+    "dont_mises_de_cote_par_le_contrat": 571,
+    "dont_envoyees_par_le_mecanisme_1": 442,
+    "anomalies_confirmees": 761,
+    "corrigees_automatiquement_ou_acceptees": 298,
+    "renvoyees_a_l_equipe_productrice": 463,
+    "relachees_car_justes": 0,
+    "signalements_du_mecanisme_3": 504,
+    "propositions_refusees_par_le_responsable": 27
+   },
+   "ecart_par_famille": {
+    "pic_client": {
+     "euros_en_trop": 51884.0,
+     "ventes_touchees": 101
+    },
+    "valeur_manquante": {
+     "euros_en_trop": -15958.0,
+     "ventes_touchees": 45
+    },
+    "montant_nul_ou_negatif": {
+     "euros_en_trop": -14399.0,
+     "ventes_touchees": 52
+    },
+    "valeur_hors_referentiel": {
+     "euros_en_trop": -13826.0,
+     "ventes_touchees": 53
+    },
+    "prix_unitaire_aberrant": {
+     "euros_en_trop": -9711.0,
+     "ventes_touchees": 101
+    },
+    "rafale_achats": {
+     "euros_en_trop": 5087.0,
+     "ventes_touchees": 51
+    }
+   }
+  },
+  "chaine_complete_apres_retour": {
+   "cases": 300,
+   "ecart_moyen_eur": 194.67,
+   "ecart_moyen_pct": 0.77,
+   "pire_case_eur": 2875.5,
+   "pire_case": "2025-01 / FR / Alimentation",
+   "cases_fausses_plus_de_1_pct": 47,
+   "ecart_total_annee_eur": 57438.48,
+   "ecart_total_annee_pct": 0.478,
+   "charge": {},
+   "ecart_par_famille": {
+    "pic_client": {
+     "euros_en_trop": 52352.0,
+     "ventes_touchees": 96
+    },
+    "rafale_achats": {
+     "euros_en_trop": 5087.0,
+     "ventes_touchees": 51
+    }
+   }
+  }
+ },
+ "autres_mecanismes": {},
+ "secondes": 10.8
+}

@@ -34,7 +34,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.5
           },
-          "secondes": 15.2,
+          "secondes": 22.0,
           "respecte_plafond": true
         },
         "A_regles+calendrier": {
@@ -64,7 +64,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.4
           },
-          "secondes": 15.2,
+          "secondes": 22.0,
           "respecte_plafond": true
         },
         "B_tests": {
@@ -94,7 +94,7 @@
             "volume_baisse": 0.222,
             "volume_hausse": 0.0
           },
-          "secondes": 15.2,
+          "secondes": 22.0,
           "respecte_plafond": true
         },
         "B_tests+calendrier": {
@@ -124,7 +124,7 @@
             "volume_baisse": 0.222,
             "volume_hausse": 0.0
           },
-          "secondes": 15.2,
+          "secondes": 22.0,
           "respecte_plafond": true
         },
         "C_cusum": {
@@ -154,7 +154,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.1
           },
-          "secondes": 1.4,
+          "secondes": 1.8,
           "respecte_plafond": true
         },
         "C_cusum+calendrier": {
@@ -184,7 +184,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.1
           },
-          "secondes": 1.4,
+          "secondes": 1.8,
           "respecte_plafond": true
         }
       },
@@ -228,7 +228,7 @@
             "volume_baisse": 0.222,
             "volume_hausse": 0.526
           },
-          "secondes": 15.1,
+          "secondes": 22.8,
           "respecte_plafond": true
         },
         "A_regles+calendrier": {
@@ -258,7 +258,7 @@
             "volume_baisse": 0.111,
             "volume_hausse": 0.368
           },
-          "secondes": 15.1,
+          "secondes": 22.8,
           "respecte_plafond": true
         },
         "B_tests": {
@@ -288,7 +288,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.105
           },
-          "secondes": 15.1,
+          "secondes": 22.8,
           "respecte_plafond": true
         },
         "B_tests+calendrier": {
@@ -318,7 +318,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.105
           },
-          "secondes": 15.1,
+          "secondes": 22.8,
           "respecte_plafond": true
         },
         "C_cusum": {
@@ -348,7 +348,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.421
           },
-          "secondes": 1.3,
+          "secondes": 1.8,
           "respecte_plafond": true
         },
         "C_cusum+calendrier": {
@@ -378,7 +378,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.316
           },
-          "secondes": 1.3,
+          "secondes": 1.8,
           "respecte_plafond": true
         }
       }
@@ -413,7 +413,7 @@
             "volume_baisse": 0.111,
             "volume_hausse": 0.0
           },
-          "secondes": 15.2,
+          "secondes": 22.0,
           "respecte_plafond": true
         },
         "A_regles+calendrier": {
@@ -443,7 +443,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.2
           },
-          "secondes": 15.2,
+          "secondes": 22.0,
           "respecte_plafond": true
         },
         "B_tests": {
@@ -473,7 +473,7 @@
             "volume_baisse": 0.111,
             "volume_hausse": 0.0
           },
-          "secondes": 15.2,
+          "secondes": 22.0,
           "respecte_plafond": false
         },
         "B_tests+calendrier": {
@@ -503,7 +503,7 @@
             "volume_baisse": 0.111,
             "volume_hausse": 0.0
           },
-          "secondes": 15.2,
+          "secondes": 22.0,
           "respecte_plafond": true
         },
         "C_cusum": {
@@ -533,7 +533,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.1
           },
-          "secondes": 1.4,
+          "secondes": 1.6,
           "respecte_plafond": true
         },
         "C_cusum+calendrier": {
@@ -563,7 +563,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.1
           },
-          "secondes": 1.4,
+          "secondes": 1.6,
           "respecte_plafond": true
         }
       },
@@ -606,7 +606,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.105
           },
-          "secondes": 15.1,
+          "secondes": 20.7,
           "respecte_plafond": true
         },
         "A_regles+calendrier": {
@@ -636,7 +636,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.158
           },
-          "secondes": 15.1,
+          "secondes": 20.7,
           "respecte_plafond": false
         },
         "B_tests": {
@@ -666,7 +666,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.105
           },
-          "secondes": 15.1,
+          "secondes": 20.7,
           "respecte_plafond": false
         },
         "B_tests+calendrier": {
@@ -696,7 +696,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.105
           },
-          "secondes": 15.1,
+          "secondes": 20.7,
           "respecte_plafond": true
         },
         "C_cusum": {
@@ -726,7 +726,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.105
           },
-          "secondes": 1.4,
+          "secondes": 1.9,
           "respecte_plafond": true
         },
         "C_cusum+calendrier": {
@@ -756,7 +756,7 @@
             "volume_baisse": 0.0,
             "volume_hausse": 0.0
           },
-          "secondes": 1.4,
+          "secondes": 1.9,
           "respecte_plafond": true
         }
       }

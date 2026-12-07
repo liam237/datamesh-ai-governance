@@ -8,9 +8,9 @@ Blocage : 392411 paires candidates (réduction 91.6156%), complétude 1.000.
 
 | Méthode | Précision | Rappel | F1 | Paires proposées | Fausses fusions | Homonymes fusionnés | Temps (s) |
 |---|---|---|---|---|---|---|---|
-| A · règles d'expert | 0.600 | 1.000 | 0.750 | 100 | 40 | 40 / 40 | 0.98 |
-| B · Fellegi-Sunter (sans étiquettes) **(retenue)** | 1.000 | 0.933 | 0.966 | 56 | 0 | 0 / 40 | 1.52 |
-| C · supervisé (HistGradientBoosting) | 0.725 | 0.967 | 0.829 | 80 | 22 | 1 / 40 | 5.4 |
+| A · règles d'expert | 0.600 | 1.000 | 0.750 | 100 | 40 | 40 / 40 | 1.62 |
+| B · Fellegi-Sunter (sans étiquettes) **(retenue)** | 1.000 | 0.933 | 0.966 | 56 | 0 | 0 / 40 | 2.26 |
+| C · supervisé (HistGradientBoosting) | 0.725 | 0.967 | 0.829 | 80 | 22 | 1 / 40 | 7.71 |
 
 | Variation | A · règles d'expert | B · Fellegi-Sunter (sans étiquettes) | C · supervisé (HistGradientBoosting) |
 |---|---|---|---|
@@ -25,9 +25,9 @@ Blocage : 400524 paires candidates (réduction 91.4423%), complétude 1.000.
 
 | Méthode | Précision | Rappel | F1 | Paires proposées | Fausses fusions | Homonymes fusionnés | Temps (s) |
 |---|---|---|---|---|---|---|---|
-| A · règles d'expert | 0.594 | 1.000 | 0.745 | 101 | 41 | 40 / 40 | 1.04 |
-| B · Fellegi-Sunter (sans étiquettes) **(retenue)** | 1.000 | 0.917 | 0.957 | 55 | 0 | 0 / 40 | 1.56 |
-| C · supervisé (HistGradientBoosting) | 0.921 | 0.967 | 0.943 | 63 | 5 | 5 / 40 | 1.58 |
+| A · règles d'expert | 0.594 | 1.000 | 0.745 | 101 | 41 | 40 / 40 | 1.76 |
+| B · Fellegi-Sunter (sans étiquettes) **(retenue)** | 1.000 | 0.917 | 0.957 | 55 | 0 | 0 / 40 | 2.46 |
+| C · supervisé (HistGradientBoosting) | 0.921 | 0.967 | 0.943 | 63 | 5 | 5 / 40 | 2.28 |
 
 | Variation | A · règles d'expert | B · Fellegi-Sunter (sans étiquettes) | C · supervisé (HistGradientBoosting) |
 |---|---|---|---|

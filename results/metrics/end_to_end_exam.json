@@ -1,0 +1,192 @@
+{
+ "jeu": "examen",
+ "ca_reference_eur": 12076679.77,
+ "configurations": {
+  "sans_controle": {
+   "cases": 344,
+   "ecart_moyen_eur": 566.65,
+   "ecart_moyen_pct": 1.97,
+   "pire_case_eur": 9151.89,
+   "pire_case": "2025-05 / BE / Électronique",
+   "cases_fausses_plus_de_1_pct": 162,
+   "ecart_total_annee_eur": 144637.91,
+   "ecart_total_annee_pct": 1.198,
+   "charge": {},
+   "ecart_par_famille": {
+    "pic_client": {
+     "euros_en_trop": 58620.0,
+     "ventes_touchees": 104
+    },
+    "montant_nul_ou_negatif": {
+     "euros_en_trop": -44516.0,
+     "ventes_touchees": 104
+    },
+    "magasin_hors_horaires": {
+     "euros_en_trop": 42907.0,
+     "ventes_touchees": 70
+    },
+    "doublon_exact": {
+     "euros_en_trop": 37236.0,
+     "ventes_touchees": 139
+    },
+    "doublon_approche": {
+     "euros_en_trop": 25499.0,
+     "ventes_touchees": 70
+    },
+    "rejeu_lot": {
+     "euros_en_trop": 16294.0,
+     "ventes_touchees": 48
+    },
+    "rafale_achats": {
+     "euros_en_trop": 6650.0,
+     "ventes_touchees": 68
+    },
+    "devise_incoherente": {
+     "euros_en_trop": 1948.0,
+     "ventes_touchees": 58
+    }
+   }
+  },
+  "contrat_seul": {
+   "cases": 300,
+   "ecart_moyen_eur": 593.95,
+   "ecart_moyen_pct": 1.873,
+   "pire_case_eur": 19414.83,
+   "pire_case": "2025-06 / DE / Électronique",
+   "cases_fausses_plus_de_1_pct": 112,
+   "ecart_total_annee_eur": -36392.89,
+   "ecart_total_annee_pct": -0.301,
+   "charge": {
+    "lignes_mises_de_cote": 591
+   },
+   "ecart_par_famille": {
+    "pic_client": {
+     "euros_en_trop": 58620.0,
+     "ventes_touchees": 104
+    },
+    "devise_incoherente": {
+     "euros_en_trop": -52937.0,
+     "ventes_touchees": 104
+    },
+    "valeur_manquante": {
+     "euros_en_trop": -39125.0,
+     "ventes_touchees": 44
+    },
+    "montant_nul_ou_negatif": {
+     "euros_en_trop": -31691.0,
+     "ventes_touchees": 104
+    },
+    "doublon_approche": {
+     "euros_en_trop": 25499.0,
+     "ventes_touchees": 70
+    },
+    "valeur_hors_referentiel": {
+     "euros_en_trop": -19703.0,
+     "ventes_touchees": 70
+    },
+    "rejeu_lot": {
+     "euros_en_trop": 16294.0,
+     "ventes_touchees": 48
+    },
+    "rafale_achats": {
+     "euros_en_trop": 6650.0,
+     "ventes_touchees": 68
+    }
+   }
+  },
+  "chaine_complete": {
+   "cases": 300,
+   "ecart_moyen_eur": 420.35,
+   "ecart_moyen_pct": 1.299,
+   "pire_case_eur": 19414.83,
+   "pire_case": "2025-06 / DE / Électronique",
+   "cases_fausses_plus_de_1_pct": 84,
+   "ecart_total_annee_eur": 1288.04,
+   "ecart_total_annee_pct": 0.011,
+   "charge": {
+    "lignes_examinees": 1048,
+    "lignes_examinees_par_semaine": 19.8,
+    "dont_mises_de_cote_par_le_contrat": 591,
+    "dont_envoyees_par_le_mecanisme_1": 457,
+    "anomalies_confirmees": 782,
+    "corrigees_automatiquement_ou_acceptees": 316,
+    "renvoyees_a_l_equipe_productrice": 466,
+    "relachees_car_justes": 0,
+    "signalements_du_mecanisme_3": 521,
+    "propositions_refusees_par_le_responsable": 21
+   },
+   "ecart_par_famille": {
+    "pic_client": {
+     "euros_en_trop": 55728.0,
+     "ventes_touchees": 104
+    },
+    "valeur_manquante": {
+     "euros_en_trop": -39125.0,
+     "ventes_touchees": 44
+    },
+    "montant_nul_ou_negatif": {
+     "euros_en_trop": -18866.0,
+     "ventes_touchees": 51
+    },
+    "rejeu_lot": {
+     "euros_en_trop": 16114.0,
+     "ventes_touchees": 47
+    },
+    "valeur_hors_referentiel": {
+     "euros_en_trop": -9420.0,
+     "ventes_touchees": 50
+    },
+    "prix_unitaire_aberrant": {
+     "euros_en_trop": -8135.0,
+     "ventes_touchees": 104
+    },
+    "rafale_achats": {
+     "euros_en_trop": 4918.0,
+     "ventes_touchees": 53
+    },
+    "doublon_approche": {
+     "euros_en_trop": 74.0,
+     "ventes_touchees": 2
+    }
+   }
+  },
+  "chaine_complete_apres_retour": {
+   "cases": 300,
+   "ecart_moyen_eur": 257.57,
+   "ecart_moyen_pct": 0.927,
+   "pire_case_eur": 4916.46,
+   "pire_case": "2025-08 / FR / Électronique",
+   "cases_fausses_plus_de_1_pct": 63,
+   "ecart_total_annee_eur": 77272.36,
+   "ecart_total_annee_pct": 0.64,
+   "charge": {},
+   "ecart_par_famille": {
+    "pic_client": {
+     "euros_en_trop": 56166.0,
+     "ventes_touchees": 101
+    },
+    "rejeu_lot": {
+     "euros_en_trop": 16114.0,
+     "ventes_touchees": 47
+    },
+    "rafale_achats": {
+     "euros_en_trop": 4918.0,
+     "ventes_touchees": 53
+    },
+    "doublon_approche": {
+     "euros_en_trop": 74.0,
+     "ventes_touchees": 2
+    }
+   }
+  }
+ },
+ "autres_mecanismes": {
+  "mecanisme_6_journees_signalees_par_an": 56,
+  "mecanisme_5_droits_en_trop_a_revoir": 47,
+  "mecanisme_5_acces_legitimes_bloques_par_an": 250,
+  "mecanisme_9_paires_de_doublons_a_confirmer": 57,
+  "mecanisme_10_propositions_par_mois": 9.9,
+  "mecanisme_7_notices_a_relire": 11
+ },
+ "secondes": 43.0
+}

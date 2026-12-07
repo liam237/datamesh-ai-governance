@@ -86,6 +86,13 @@ def _design_mechanism10() -> None:
 # chacun ne doit s'exécuter qu'une fois, à la main.
 # L'examen du mécanisme 1 (evaluation/final_exam_mechanism1.py) n'est PAS ici :
 # il ne doit s'exécuter qu'une fois, à la main.
+def _chain_end_to_end() -> None:
+    """Étape 8 : la chaîne entière sur le jeu 2026 (le jeu 2027 se lance à la main, une seule fois)."""
+    from evaluation import end_to_end, end_to_end_figure
+    end_to_end.main(["--jeu", "test"])
+    end_to_end_figure.main([])
+
+
 STEPS = [
     ("Génération des données simulées (conception, développement, examen)", _generate_data),
     ("1. À l'arrivée : anomalies, données personnelles", None),
@@ -104,6 +111,7 @@ STEPS = [
     ("Mécanisme 5 : contrôle d'accès dérivé des contrats", _design_mechanism5),
     ("Mécanisme 8 : lignage, événements OpenLineage et démonstrations", _demonstrate_mechanism8),
     ("Mécanisme 10 : rangement chaud / tiède / froid (FinOps), réglage et vérification", _design_mechanism10),
+    ("Étape 8 : chaîne de bout en bout et justesse du chiffre d'affaires", _chain_end_to_end),
     ("Évaluation des autres mécanismes : métriques et figures", None),
 ]
 
