@@ -7,11 +7,11 @@ __pycache__/
 .ipynb_checkpoints/
 notebooks/_test_*.ipynb
 
-# Secrets : seuls .env.example et .env.chiffre (chiffré par SOPS + age) sont versionnés
+# Secrets : seuls .env.example et cles.chiffre.env (chiffré par SOPS + age) sont versionnés
 .env
 .env.*
 !.env.example
-!.env.chiffre
+!cles.chiffre.env
 
 # Données générées (régénérables par une commande, donc non versionnées)
 data/

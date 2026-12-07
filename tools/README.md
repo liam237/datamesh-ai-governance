@@ -8,7 +8,7 @@ l'auteur, car l'API n'est pas joignable depuis l'environnement de travail.
 
 ### Une seule fois : la clé, chiffrée
 
-La clé de l'API est versionnée **chiffrée** dans `.env.chiffre`, avec
+La clé de l'API est versionnée **chiffrée** dans `cles.chiffre.env`, avec
 [SOPS](https://github.com/getsops/sops) (licence MPL 2.0) et
 [age](https://github.com/FiloSottile/age) (licence BSD). Le fichier `.env` en clair n'est
 jamais versionné, et un test (`tests/test_documentation.py`) échoue si une clé en clair
@@ -26,13 +26,13 @@ age-keygen -o $env:APPDATA\sops\age\keys.txt     # affiche « Public key: age1..
 
 - La **clé publique** (`age1…`) va dans `.sops.yaml`. Elle sert seulement à chiffrer et peut être publique.
 - Le fichier **`keys.txt` est secret** : il ne va jamais dans le dépôt. Faites-en une copie de
-  secours, par exemple dans un gestionnaire de mots de passe : sans lui, `.env.chiffre`
+  secours, par exemple dans un gestionnaire de mots de passe : sans lui, `cles.chiffre.env`
   devient illisible.
 
 Créer le fichier chiffré, sans jamais écrire la clé en clair dans le dépôt :
 
 ```powershell
-sops edit .env.chiffre
+sops edit cles.chiffre.env
 ```
 
 Un éditeur s'ouvre. Écrire une seule ligne, `MISTRAL_API_KEY=` suivi de la clé, puis
@@ -43,8 +43,8 @@ révoquer dans la console Mistral et en créer une autre.
 
 ```powershell
 git pull
-sops exec-env .env.chiffre "python tools/appeler_mistral.py --test"
-sops exec-env .env.chiffre "python tools/appeler_mistral.py results/documentation/conception/consignes.jsonl"
+sops exec-env cles.chiffre.env "python tools/appeler_mistral.py --test"
+sops exec-env cles.chiffre.env "python tools/appeler_mistral.py results/documentation/conception/consignes.jsonl"
 git add results/documentation
 git commit -m "Mécanisme 7 : réponses du modèle (conception)"
 git push

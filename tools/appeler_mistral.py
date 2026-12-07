@@ -4,13 +4,13 @@ Pourquoi ici et pas dans le pipeline : l'API n'est pas joignable depuis l'enviro
 de travail. Le script n'utilise que la bibliothèque standard de Python : rien à installer.
 
 La clé n'est JAMAIS écrite en clair sur le disque : on lance le script à travers SOPS,
-qui déchiffre .env.chiffre en mémoire et passe la clé comme variable d'environnement :
+qui déchiffre cles.chiffre.env en mémoire et passe la clé comme variable d'environnement :
 
-    sops exec-env .env.chiffre "python tools/appeler_mistral.py results/documentation/conception/consignes.jsonl"
+    sops exec-env cles.chiffre.env "python tools/appeler_mistral.py results/documentation/conception/consignes.jsonl"
 
 Test de la clé seule (une question très courte) :
 
-    sops exec-env .env.chiffre "python tools/appeler_mistral.py --test"
+    sops exec-env cles.chiffre.env "python tools/appeler_mistral.py --test"
 
 Chaque consigne est envoyée DEUX fois (mesure de reproductibilité). Les réponses vont
 dans reponses.jsonl, à côté du fichier de consignes ; si le script est interrompu, on
@@ -47,7 +47,7 @@ def call(body: dict, key: str) -> tuple[dict, float]:
                 time.sleep(wait)
                 continue
             if e.code == 401:
-                sys.exit("Clé refusée (401) : vérifiez MISTRAL_API_KEY dans .env.chiffre.")
+                sys.exit("Clé refusée (401) : vérifiez MISTRAL_API_KEY dans cles.chiffre.env.")
             sys.exit(f"Erreur {e.code} de l'API : {msg}")
         except urllib.error.URLError as e:
             sys.exit(f"API injoignable : {e.reason}. Connexion internet ?")
@@ -57,7 +57,7 @@ def call(body: dict, key: str) -> tuple[dict, float]:
 def main(argv: list[str]) -> int:
     key = os.environ.get("MISTRAL_API_KEY", "").strip()
     if not key:
-        sys.exit("MISTRAL_API_KEY absente. Lancez le script avec : sops exec-env .env.chiffre \"python ...\"")
+        sys.exit("MISTRAL_API_KEY absente. Lancez le script avec : sops exec-env cles.chiffre.env \"python ...\"")
     if argv[:1] == ["--test"]:
         body = {"model": "ministral-8b-2512", "temperature": 0,
                 "messages": [{"role": "user", "content": "Réponds seulement : bonjour."}]}

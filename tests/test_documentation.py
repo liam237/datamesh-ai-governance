@@ -66,7 +66,7 @@ def test_aucune_cle_mistral_en_clair_dans_le_depot():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
     files = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True).stdout.split()
-    files += [str(p.relative_to(root)) for p in root.glob(".env*") if p.name != ".env"]
+    files += [str(p.relative_to(root)) for p in root.glob(".env*") if p.name != ".env"] + [str(p.relative_to(root)) for p in root.glob("*.env")]
     pattern = re.compile(r"MISTRAL_API_KEY\s*[=:]\s*(\S+)")
     for f in set(files):
         p = root / f
