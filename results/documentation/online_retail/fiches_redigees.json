@@ -1,0 +1,45 @@
+{
+ "online_retail.lignes_factures": {
+  "A": {
+   "table": "La table online_retail.lignes_factures compte 1067371 lignes et 8 colonnes. Elle est produite par l'étape suivante : Export du système de facturation d'un commerce en ligne britannique (cadeaux), décembre 2009 à décembre 2011.",
+   "colonnes": {
+    "Invoice": "Texte.",
+    "StockCode": "Texte.",
+    "Description": "Texte. 0,4 % de valeurs vides.",
+    "Quantity": "Nombre entier. De -80995 à 80995.",
+    "InvoiceDate": "Date et heure. Du 2009-12-01 au 2011-12-09.",
+    "Price": "Nombre décimal. De -53594.36 à 38970.",
+    "Customer ID": "Nombre décimal. Donnée personnelle. 22,8 % de valeurs vides.",
+    "Country": "Texte."
+   }
+  },
+  "B": {
+   "table": "Cette table recense les lignes de factures d’un commerce en ligne spécialisé dans les cadeaux, couvrant la période de décembre 2009 à décembre 2011. Elle détaille les articles vendus, leurs quantités, prix et informations liées aux clients et aux commandes.",
+   "colonnes": {
+    "Invoice": "Numéro unique identifiant chaque facture émise par le commerce en ligne.",
+    "StockCode": "Code interne désignant le produit vendu sur la facture.",
+    "Description": "Libellé du produit figurant sur la facture (nom ou référence du cadeau).",
+    "Quantity": "Nombre d’unités du produit commandé, incluant des valeurs négatives (retours ou annulations).",
+    "InvoiceDate": "Date et heure exacte de l’émission de la facture, comprise entre le 1er décembre 2009 et le 9 décembre 2011.",
+    "Price": "Prix unitaire du produit indiqué sur la facture, avec des valeurs négatives possibles.",
+    "Customer ID": "Identifiant client associé à la ligne de facture (donnée personnelle). 22,8 % des lignes ne contiennent pas cet identifiant.",
+    "Country": "Pays de livraison ou d’origine de la commande, parmi 43 pays référencés."
+   }
+  },
+  "C": {
+   "table": "Cette table recense les lignes de factures d’un commerce en ligne spécialisé dans les cadeaux, couvrant la période de décembre 2009 à décembre 2011. Elle détaille les articles vendus, leurs quantités, prix et informations liées aux clients et aux commandes.",
+   "colonnes": {
+    "Invoice": "Numéro unique identifiant chaque facture émise par le commerce en ligne.",
+    "StockCode": "Code interne désignant le produit vendu sur la facture.",
+    "Description": "Libellé du produit figurant sur la facture (nom ou référence du cadeau).",
+    "Quantity": "Nombre d’unités du produit commandé, incluant des valeurs négatives (retours ou annulations).",
+    "InvoiceDate": "Date et heure exacte de l’émission de la facture, comprise entre le 1er décembre 2009 et le 9 décembre 2011.",
+    "Price": "Prix unitaire du produit indiqué sur la facture, avec des valeurs négatives possibles.",
+    "Customer ID": "Identifiant client associé à la ligne de facture (donnée personnelle). 22,8 % des lignes ne contiennent pas cet identifiant.",
+    "Country": "Pays de livraison ou d’origine de la commande, parmi 43 pays référencés."
+   },
+   "a_valider_par_le_data_steward": [],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ }
+}

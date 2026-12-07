@@ -1,0 +1,4 @@
+table,methode,faits,faits_absents,couverture,mots_table,longueur_table_ok,colonnes_trop_longues,jargon,fuites,a_valider,exemples_absents,reproductible,secondes,jetons
+online_retail.lignes_factures,A,14,0,1.0,34,True,0,0,0,0,,,,
+online_retail.lignes_factures,B,6,0,1.0,41,True,0,0,0,0,,True,61.38,1097.0
+online_retail.lignes_factures,C,6,0,1.0,41,True,0,0,0,0,,,,

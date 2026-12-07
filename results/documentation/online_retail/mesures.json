@@ -1,0 +1,46 @@
+{
+ "jeu": "online_retail",
+ "essai": null,
+ "tables": 1,
+ "par_methode": [
+  {
+   "methode": "A",
+   "faits": 14,
+   "faits_absents": 0,
+   "couverture": 1.0,
+   "longueur_ok": 1.0,
+   "colonnes_trop_longues": 0,
+   "jargon": 0,
+   "fuites": 0,
+   "a_valider": 0,
+   "taux_invention": 0.0
+  },
+  {
+   "methode": "B",
+   "faits": 6,
+   "faits_absents": 0,
+   "couverture": 1.0,
+   "longueur_ok": 1.0,
+   "colonnes_trop_longues": 0,
+   "jargon": 0,
+   "fuites": 0,
+   "a_valider": 0,
+   "taux_invention": 0.0
+  },
+  {
+   "methode": "C",
+   "faits": 6,
+   "faits_absents": 0,
+   "couverture": 1.0,
+   "longueur_ok": 1.0,
+   "colonnes_trop_longues": 0,
+   "jargon": 0,
+   "fuites": 0,
+   "a_valider": 0,
+   "taux_invention": 0.0
+  }
+ ],
+ "reproductibilite_B": 1.0,
+ "secondes_par_table_B": 61.38,
+ "jetons_total_B": 1097
+}

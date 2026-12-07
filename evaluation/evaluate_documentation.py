@@ -153,13 +153,28 @@ def evaluate(jeu: str, essai: int | None = None) -> dict:
     res.to_csv(folder / "mesures_par_table.csv", index=False)
     (folder / "fiches_redigees.json").write_text(json.dumps(docs, ensure_ascii=False, indent=1), encoding="utf-8")
     (folder / "mesures.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
-    if essai is None:                                  # relecture à l'aveugle : à l'examen seulement
-        blind_review(docs, sheets, folder)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return summary
 
 
-def blind_review(docs: dict, sheets: dict, folder: Path) -> None:
+def review_exam() -> Path:
+    """Une seule grille pour l'examen : jeu 2027 + Online Retail II. La clé est écrite HORS du dépôt
+    (KEY), et n'y entre qu'une fois les notes rendues, pour que l'aveugle soit réel."""
+    docs, sheets = {}, {}
+    for jeu in ("examen", "online_retail"):
+        f = OUT / jeu
+        docs |= json.loads((f / "fiches_redigees.json").read_text(encoding="utf-8"))
+        sheets |= json.loads((f / "fiches.json").read_text(encoding="utf-8"))
+    folder = OUT / "relecture"
+    folder.mkdir(parents=True, exist_ok=True)
+    blind_review(docs, sheets, folder, key_path=KEY)
+    return folder / "relecture_a_l_aveugle.xlsx"
+
+
+KEY = ROOT.parent / "cle_relecture_mecanisme7.json"        # hors du dépôt jusqu'à la relecture
+
+
+def blind_review(docs: dict, sheets: dict, folder: Path, key_path: Path | None = None) -> None:
     """Grille Excel : pour chaque table, sa description et 3 colonnes au hasard, par A, B, C mélangés."""
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
@@ -170,23 +185,24 @@ def blind_review(docs: dict, sheets: dict, folder: Path) -> None:
     ws = wb.active
     ws.title = "Relecture"
     head = ["N°", "Table", "Élément", "Texte", "Exactitude (1-5)", "Clarté (1-5)", "Utilité (1-5)", "Remarque"]
-    ws.append(["Relecture à l'aveugle, mécanisme 7. Notez chaque texte de 1 (mauvais) à 5 (excellent) dans les "
-               "cellules jaunes. Exactitude : vérifiable dans la fiche de faits (onglet Fiches). Ne pas ouvrir "
-               "cle_relecture.json avant d'avoir fini."])
+    ws.append(["Notez chaque texte de 1 (mauvais) à 5 (excellent) dans les cellules jaunes. "
+               "Critères et exemple : onglet « Mode d'emploi ». Fiches de faits : onglet « Fiches »."])
     ws.append(head)
     key, n = {}, 0
     for name, by_method in docs.items():
         cols = list(sheets[name]["colonnes"])
         items = ["__table__"] + rng.sample(cols, min(3, len(cols)))
         for item in items:
-            methods = list(by_method)
-            rng.shuffle(methods)
-            for m in methods:
+            texts = {}                                  # texte -> méthodes qui l'ont écrit (B et C souvent identiques)
+            for m, d in by_method.items():
+                t = d["table"] if item == "__table__" else d["colonnes"][item]
+                texts.setdefault(t, []).append(m)
+            order = list(texts)
+            rng.shuffle(order)
+            for text in order:
                 n += 1
-                d = by_method[m]
-                text = d["table"] if item == "__table__" else d["colonnes"][item]
                 ws.append([n, name, "description de la table" if item == "__table__" else f"colonne {item}", text])
-                key[n] = m
+                key[n] = texts[text]
     yellow = PatternFill("solid", fgColor="FFF2CC")
     dv = DataValidation(type="whole", operator="between", formula1="1", formula2="5", allow_blank=True)
     ws.add_data_validation(dv)
@@ -200,6 +216,36 @@ def blind_review(docs: dict, sheets: dict, folder: Path) -> None:
     for col, w in zip("ABCDEFGH", [5, 30, 26, 80, 12, 12, 12, 30]):
         ws.column_dimensions[col].width = w
     ws.freeze_panes = "A3"
+    guide = wb.create_sheet("Mode d'emploi", 0)
+    for row in [
+        ["Relecture à l'aveugle du mécanisme 7 (documentation par modèle de langage)"],
+        [],
+        ["Chaque ligne de l'onglet Relecture est un texte de catalogue. Vous ne savez pas qui l'a écrit : "
+         "des phrases toutes faites, le modèle seul, ou le modèle vérifié. C'est voulu."],
+        ["Notez chaque texte de 1 à 5 dans les trois cellules jaunes, sans revenir sur une note pour "
+         "« équilibrer ». Les textes d'un même élément sont côte à côte : comparez-les."],
+        [],
+        ["Critère", "1", "3", "5"],
+        ["Exactitude : ce qui est dit est-il vrai d'après la fiche (onglet Fiches) ?",
+         "une erreur qui tromperait le lecteur", "une approximation sans conséquence", "tout est vrai"],
+        ["Clarté : un contrôleur de gestion comprend-il du premier coup ?",
+         "incompréhensible ou jargon", "compréhensible avec effort", "limpide"],
+        ["Utilité : le texte aide-t-il à savoir à quoi sert la donnée et comment l'utiliser ?",
+         "n'apprend rien", "utile mais incomplet", "exactement ce qu'il faut savoir"],
+        [],
+        ["Exemple : « Texte. 0,1 % de valeurs vides. » pour une colonne client_id serait noté par exemple "
+         "Exactitude 5, Clarté 3, Utilité 1 : c'est vrai, mais cela ne dit pas ce qu'est la colonne."],
+        [],
+        ["La clé (qui a écrit quoi) n'est pas dans ce fichier. Elle sera ajoutée au dépôt une fois les notes rendues."],
+    ]:
+        guide.append(row)
+    guide.column_dimensions["A"].width = 70
+    for col in "BCD":
+        guide.column_dimensions[col].width = 32
+    for r in guide.iter_rows():
+        for c in r:
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+    guide["A1"].font = Font(bold=True, size=13)
     fs = wb.create_sheet("Fiches")
     fs.append(["Table", "Fiche de faits (ce que le modèle avait le droit de savoir)"])
     for name, sheet in sheets.items():
@@ -212,16 +258,19 @@ def blind_review(docs: dict, sheets: dict, folder: Path) -> None:
             for cell in row:
                 cell.font = Font(name="Arial", bold=cell.font.bold)
     wb.save(folder / "relecture_a_l_aveugle.xlsx")
-    (folder / "cle_relecture.json").write_text(json.dumps(key, indent=0), encoding="utf-8")
+    (key_path or folder / "cle_relecture.json").write_text(json.dumps(key, indent=0), encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=["preparer", "evaluer"])
+    p.add_argument("action", choices=["preparer", "evaluer", "relecture"])
     p.add_argument("--jeu", choices=[*DATASETS, "online_retail"], default="conception")
     p.add_argument("--essai", type=int, default=None, help="numéro d'essai (jeu de conception seulement)")
     a = p.parse_args(argv if argv is not None else sys.argv[1:])
-    prepare(a.jeu, a.essai) if a.action == "preparer" else evaluate(a.jeu, a.essai)
+    if a.action == "relecture":
+        print(review_exam())
+    else:
+        prepare(a.jeu, a.essai) if a.action == "preparer" else evaluate(a.jeu, a.essai)
     return 0
 
 
