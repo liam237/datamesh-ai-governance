@@ -153,7 +153,8 @@ def evaluate(jeu: str, essai: int | None = None) -> dict:
     res.to_csv(folder / "mesures_par_table.csv", index=False)
     (folder / "fiches_redigees.json").write_text(json.dumps(docs, ensure_ascii=False, indent=1), encoding="utf-8")
     (folder / "mesures.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
-    blind_review(docs, sheets, folder)
+    if essai is None:                                  # relecture à l'aveugle : à l'examen seulement
+        blind_review(docs, sheets, folder)
     print(json.dumps(summary, ensure_ascii=False, indent=1))
     return summary
 

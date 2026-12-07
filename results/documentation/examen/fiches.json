@@ -1,0 +1,913 @@
+{
+ "ventes.transactions": {
+  "table": "ventes.transactions",
+  "domaine": "ventes",
+  "nb_lignes": 37103,
+  "nb_colonnes": 11,
+  "colonnes": {
+   "transaction_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 37103,
+    "identifiant_unique": true
+   },
+   "date_transaction": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 36915,
+    "premiere_date": "2025-01-01",
+    "derniere_date": "2025-12-31"
+   },
+   "client_id": {
+    "type": "texte",
+    "vides": "0,1 %",
+    "nb_valeurs_distinctes": 2977
+   },
+   "type_transaction": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 2,
+    "valeurs": [
+     "remboursement",
+     "vente"
+    ]
+   },
+   "categorie": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 9,
+    "valeurs": [
+     "Alimentation",
+     "Jouets",
+     "MODE",
+     "Maison",
+     "Mode",
+     "Sport",
+     "electronique",
+     "Électronique",
+     "Électroniques"
+    ]
+   },
+   "montant": {
+    "type": "nombre décimal",
+    "vides": "0,2 %",
+    "nb_valeurs_distinctes": 22823,
+    "minimum": -16264.87,
+    "maximum": 42193.59
+   },
+   "quantite": {
+    "type": "nombre entier",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 86,
+    "minimum": 1,
+    "maximum": 112
+   },
+   "pays": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 8,
+    "valeurs": [
+     "BE",
+     "CH",
+     "DE",
+     "ES",
+     "FR",
+     "FRA",
+     "IT",
+     "fr"
+    ]
+   },
+   "devise": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3,
+    "valeurs": [
+     "CHF",
+     "EUR",
+     "USD"
+    ]
+   },
+   "segment": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3,
+    "valeurs": [
+     "Particulier",
+     "Premium",
+     "Professionnel"
+    ]
+   },
+   "canal": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 6,
+    "valeurs": [
+     "Magasin",
+     "Marketplace",
+     "Mobile",
+     "Téléphone",
+     "Web",
+     "web"
+    ]
+   }
+  },
+  "lue_par": "le domaine producteur"
+ },
+ "service_client.clients_interne": {
+  "table": "service_client.clients_interne",
+  "domaine": "service_client",
+  "nb_lignes": 3060,
+  "nb_colonnes": 9,
+  "colonnes": {
+   "client_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3060,
+    "identifiant_unique": true
+   },
+   "prenom": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 73,
+    "donnee_personnelle": true
+   },
+   "nom": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 99,
+    "donnee_personnelle": true
+   },
+   "email": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3015,
+    "donnee_personnelle": true
+   },
+   "telephone": {
+    "type": "texte",
+    "vides": "0,6 %",
+    "nb_valeurs_distinctes": 3000,
+    "donnee_personnelle": true
+   },
+   "ville": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 32
+   },
+   "pays": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 5,
+    "valeurs": [
+     "BE",
+     "CH",
+     "DE",
+     "ES",
+     "FR"
+    ]
+   },
+   "segment": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3,
+    "valeurs": [
+     "Particulier",
+     "Premium",
+     "Professionnel"
+    ]
+   },
+   "date_creation": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 1706,
+    "premiere_date": "2019-01-05",
+    "derniere_date": "2025-10-12"
+   }
+  },
+  "lue_par": "le domaine producteur"
+ },
+ "service_client.tickets": {
+  "table": "service_client.tickets",
+  "domaine": "service_client",
+  "nb_lignes": 4157,
+  "nb_colonnes": 6,
+  "colonnes": {
+   "ticket_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 4157,
+    "identifiant_unique": true
+   },
+   "client_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 1815
+   },
+   "transaction_id": {
+    "type": "texte",
+    "vides": "23,3 %",
+    "nb_valeurs_distinctes": 3119
+   },
+   "date_ticket": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 4157,
+    "premiere_date": "2025-01-02",
+    "derniere_date": "2026-01-20"
+   },
+   "motif": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 6,
+    "valeurs": [
+     "autre",
+     "information",
+     "livraison",
+     "produit_defectueux",
+     "remboursement",
+     "retour"
+    ]
+   },
+   "commentaire": {
+    "type": "texte",
+    "vides": "3,6 %",
+    "nb_valeurs_distinctes": 1102,
+    "donnee_personnelle": true
+   }
+  },
+  "lue_par": "le domaine producteur"
+ },
+ "ventes.transactions_validees": {
+  "table": "ventes.transactions_validees",
+  "domaine": "ventes",
+  "nb_lignes": 36669,
+  "nb_colonnes": 11,
+  "colonnes": {
+   "transaction_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 36669,
+    "identifiant_unique": true,
+    "origine": [
+     "ventes.transactions.transaction_id"
+    ]
+   },
+   "date_transaction": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 36621,
+    "premiere_date": "2025-01-01",
+    "derniere_date": "2025-12-31",
+    "origine": [
+     "ventes.transactions.date_transaction"
+    ]
+   },
+   "client_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 2977,
+    "origine": [
+     "ventes.transactions.client_id"
+    ]
+   },
+   "type_transaction": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 2,
+    "valeurs": [
+     "remboursement",
+     "vente"
+    ],
+    "origine": [
+     "ventes.transactions.type_transaction"
+    ]
+   },
+   "categorie": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 5,
+    "valeurs": [
+     "Alimentation",
+     "Maison",
+     "Mode",
+     "Sport",
+     "Électronique"
+    ],
+    "origine": [
+     "ventes.transactions.categorie"
+    ]
+   },
+   "montant": {
+    "type": "nombre décimal",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 22729,
+    "minimum": -16264.87,
+    "maximum": 42193.59,
+    "origine": [
+     "ventes.transactions.montant"
+    ]
+   },
+   "quantite": {
+    "type": "nombre entier",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 86,
+    "minimum": 1,
+    "maximum": 112,
+    "origine": [
+     "ventes.transactions.quantite"
+    ]
+   },
+   "pays": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 5,
+    "valeurs": [
+     "BE",
+     "CH",
+     "DE",
+     "ES",
+     "FR"
+    ],
+    "origine": [
+     "ventes.transactions.pays"
+    ]
+   },
+   "devise": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 2,
+    "valeurs": [
+     "CHF",
+     "EUR"
+    ],
+    "origine": [
+     "ventes.transactions.devise",
+     "ventes.transactions.pays"
+    ]
+   },
+   "segment": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3,
+    "valeurs": [
+     "Particulier",
+     "Premium",
+     "Professionnel"
+    ],
+    "origine": [
+     "ventes.transactions.segment"
+    ]
+   },
+   "canal": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3,
+    "valeurs": [
+     "Magasin",
+     "Mobile",
+     "Web"
+    ],
+    "origine": [
+     "ventes.transactions.canal"
+    ]
+   }
+  },
+  "produite_par": "Règles du contrat 1.1.0 (quarantaine) puis corrections automatiques sûres du mécanisme 3 (devise d'après le pays, valeur absolue, copie de doublon supprimée).",
+  "lue_par": "la Finance (rôle finance_analyste du contrat)"
+ },
+ "ventes.lignes_ecartees": {
+  "table": "ventes.lignes_ecartees",
+  "domaine": "ventes",
+  "nb_lignes": 295,
+  "nb_colonnes": 12,
+  "colonnes": {
+   "transaction_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 295,
+    "identifiant_unique": true,
+    "origine": [
+     "ventes.transactions.transaction_id"
+    ]
+   },
+   "date_transaction": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 295,
+    "premiere_date": "2025-01-02",
+    "derniere_date": "2025-12-30",
+    "origine": [
+     "ventes.transactions.date_transaction"
+    ]
+   },
+   "client_id": {
+    "type": "texte",
+    "vides": "14,9 %",
+    "nb_valeurs_distinctes": 236,
+    "origine": [
+     "ventes.transactions.client_id"
+    ]
+   },
+   "type_transaction": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 1,
+    "valeurs": [
+     "vente"
+    ],
+    "origine": [
+     "ventes.transactions.type_transaction"
+    ]
+   },
+   "categorie": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 9,
+    "valeurs": [
+     "Alimentation",
+     "Jouets",
+     "MODE",
+     "Maison",
+     "Mode",
+     "Sport",
+     "electronique",
+     "Électronique",
+     "Électroniques"
+    ],
+    "origine": [
+     "ventes.transactions.categorie"
+    ]
+   },
+   "montant": {
+    "type": "nombre décimal",
+    "vides": "20,3 %",
+    "nb_valeurs_distinctes": 184,
+    "minimum": 0,
+    "maximum": 19414.83,
+    "origine": [
+     "ventes.transactions.montant"
+    ]
+   },
+   "quantite": {
+    "type": "nombre entier",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 31,
+    "minimum": 1,
+    "maximum": 51,
+    "origine": [
+     "ventes.transactions.quantite"
+    ]
+   },
+   "pays": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 8,
+    "valeurs": [
+     "BE",
+     "CH",
+     "DE",
+     "ES",
+     "FR",
+     "FRA",
+     "IT",
+     "fr"
+    ],
+    "origine": [
+     "ventes.transactions.pays"
+    ]
+   },
+   "devise": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 2,
+    "valeurs": [
+     "CHF",
+     "EUR"
+    ],
+    "origine": [
+     "ventes.transactions.devise"
+    ]
+   },
+   "segment": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3,
+    "valeurs": [
+     "Particulier",
+     "Premium",
+     "Professionnel"
+    ],
+    "origine": [
+     "ventes.transactions.segment"
+    ]
+   },
+   "canal": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 6,
+    "valeurs": [
+     "Magasin",
+     "Marketplace",
+     "Mobile",
+     "Téléphone",
+     "Web",
+     "web"
+    ],
+    "origine": [
+     "ventes.transactions.canal"
+    ]
+   },
+   "motifs": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 8,
+    "valeurs": [
+     "q-canal-valide",
+     "q-categorie-valide",
+     "q-magasin-horaires",
+     "q-pays-valide",
+     "q-pays-valide|q-devise-coherente",
+     "q-vente-positive",
+     "requis:client_id|q-client-manquant",
+     "requis:montant|q-montant-manquant"
+    ],
+    "origine": [
+     "service_client.clients_interne.client_id",
+     "ventes.transactions.canal",
+     "ventes.transactions.categorie",
+     "ventes.transactions.client_id",
+     "ventes.transactions.date_transaction",
+     "ventes.transactions.devise",
+     "ventes.transactions.montant",
+     "ventes.transactions.pays",
+     "ventes.transactions.quantite",
+     "ventes.transactions.segment",
+     "ventes.transactions.transaction_id",
+     "ventes.transactions.type_transaction"
+    ]
+   }
+  },
+  "produite_par": "Règles du contrat 1.1.0 (quarantaine) puis corrections automatiques sûres du mécanisme 3 (devise d'après le pays, valeur absolue, copie de doublon supprimée).",
+  "lue_par": "le Data Steward Ventes"
+ },
+ "ventes.journal_corrections": {
+  "table": "ventes.journal_corrections",
+  "domaine": "ventes",
+  "nb_lignes": 451,
+  "nb_colonnes": 7,
+  "colonnes": {
+   "transaction_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 451,
+    "identifiant_unique": true,
+    "origine": [
+     "ventes.transactions.transaction_id"
+    ]
+   },
+   "champ": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 4,
+    "valeurs": [
+     "client_id",
+     "devise",
+     "ligne",
+     "montant"
+    ],
+    "origine": [
+     "ventes.transactions.categorie",
+     "ventes.transactions.client_id",
+     "ventes.transactions.date_transaction",
+     "ventes.transactions.devise",
+     "ventes.transactions.montant",
+     "ventes.transactions.pays"
+    ]
+   },
+   "valeur_origine": {
+    "type": "texte",
+    "vides": "23,1 %",
+    "nb_valeurs_distinctes": 57,
+    "origine": [
+     "ventes.transactions.categorie",
+     "ventes.transactions.client_id",
+     "ventes.transactions.date_transaction",
+     "ventes.transactions.devise",
+     "ventes.transactions.montant",
+     "ventes.transactions.pays"
+    ]
+   },
+   "valeur_proposee": {
+    "type": "texte",
+    "vides": "34,4 %",
+    "nb_valeurs_distinctes": 55,
+    "origine": [
+     "ventes.transactions.categorie",
+     "ventes.transactions.client_id",
+     "ventes.transactions.date_transaction",
+     "ventes.transactions.devise",
+     "ventes.transactions.montant",
+     "ventes.transactions.pays"
+    ]
+   },
+   "regle": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 4,
+    "valeurs": [
+     "aucune_proposition",
+     "devise_selon_pays",
+     "doublon_copie",
+     "montant_valeur_absolue"
+    ],
+    "origine": [
+     "ventes.transactions.categorie",
+     "ventes.transactions.client_id",
+     "ventes.transactions.date_transaction",
+     "ventes.transactions.devise",
+     "ventes.transactions.montant",
+     "ventes.transactions.pays"
+    ]
+   },
+   "destinataires": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 1,
+    "valeurs": [
+     "Data Steward Ventes ; domaine producteur Ventes"
+    ]
+   },
+   "statut": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 2,
+    "valeurs": [
+     "a_traiter_par_un_humain",
+     "corrige_provisoire"
+    ]
+   }
+  },
+  "produite_par": "Règles du contrat 1.1.0 (quarantaine) puis corrections automatiques sûres du mécanisme 3 (devise d'après le pays, valeur absolue, copie de doublon supprimée).",
+  "lue_par": "le Data Steward Ventes"
+ },
+ "service_client.clients_finance": {
+  "table": "service_client.clients_finance",
+  "domaine": "service_client",
+  "nb_lignes": 3060,
+  "nb_colonnes": 4,
+  "colonnes": {
+   "client_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3060,
+    "identifiant_unique": true,
+    "origine": [
+     "service_client.clients_interne.client_id"
+    ]
+   },
+   "segment": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3,
+    "valeurs": [
+     "Particulier",
+     "Premium",
+     "Professionnel"
+    ],
+    "origine": [
+     "service_client.clients_interne.segment"
+    ]
+   },
+   "ville": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 32,
+    "origine": [
+     "service_client.clients_interne.ville"
+    ]
+   },
+   "date_creation": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 1706,
+    "premiere_date": "2019-01-05",
+    "derniere_date": "2025-10-12",
+    "origine": [
+     "service_client.clients_interne.date_creation"
+    ]
+   }
+  },
+  "produite_par": "Minimisation RGPD : seules les colonnes prévues au contrat partent vers la Finance.",
+  "lue_par": "la Finance (rôle finance_analyste du contrat)"
+ },
+ "service_client.tickets_masques": {
+  "table": "service_client.tickets_masques",
+  "domaine": "service_client",
+  "nb_lignes": 4157,
+  "nb_colonnes": 6,
+  "colonnes": {
+   "ticket_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 4157,
+    "identifiant_unique": true,
+    "origine": [
+     "service_client.tickets.ticket_id"
+    ]
+   },
+   "client_id": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 1815,
+    "origine": [
+     "service_client.tickets.client_id"
+    ]
+   },
+   "transaction_id": {
+    "type": "texte",
+    "vides": "23,3 %",
+    "nb_valeurs_distinctes": 3119,
+    "origine": [
+     "service_client.tickets.transaction_id"
+    ]
+   },
+   "date_ticket": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 4157,
+    "premiere_date": "2025-01-02",
+    "derniere_date": "2026-01-20",
+    "origine": [
+     "service_client.tickets.date_ticket"
+    ]
+   },
+   "motif": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 6,
+    "valeurs": [
+     "autre",
+     "information",
+     "livraison",
+     "produit_defectueux",
+     "remboursement",
+     "retour"
+    ],
+    "origine": [
+     "service_client.tickets.motif"
+    ]
+   },
+   "commentaire": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 858,
+    "masquee": true,
+    "origine": [
+     "service_client.tickets.commentaire"
+    ]
+   }
+  },
+  "produite_par": "Masquage des données personnelles du commentaire (mécanisme 4, annuaire des clients).",
+  "lue_par": "la Finance (rôle finance_analyste du contrat)"
+ },
+ "finance.ca_mensuel": {
+  "table": "finance.ca_mensuel",
+  "domaine": "finance",
+  "nb_lignes": 300,
+  "nb_colonnes": 5,
+  "colonnes": {
+   "mois": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 12,
+    "premiere_date": "2025-01-01",
+    "derniere_date": "2025-12-01",
+    "origine": [
+     "ventes.transactions_validees.date_transaction"
+    ]
+   },
+   "pays": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 5,
+    "valeurs": [
+     "BE",
+     "CH",
+     "DE",
+     "ES",
+     "FR"
+    ],
+    "origine": [
+     "ventes.transactions_validees.pays"
+    ]
+   },
+   "categorie": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 5,
+    "valeurs": [
+     "Alimentation",
+     "Maison",
+     "Mode",
+     "Sport",
+     "Électronique"
+    ],
+    "origine": [
+     "ventes.transactions_validees.categorie"
+    ]
+   },
+   "ca_eur": {
+    "type": "nombre décimal",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 300,
+    "minimum": 2180.19,
+    "maximum": 468841.46,
+    "origine": [
+     "ventes.transactions_validees.devise",
+     "ventes.transactions_validees.montant"
+    ]
+   },
+   "nb_ventes": {
+    "type": "nombre entier",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 115,
+    "minimum": 28,
+    "maximum": 550
+   }
+  },
+  "produite_par": "Indicateurs du reporting Finance.",
+  "lue_par": "la Finance (rôle finance_analyste du contrat)"
+ },
+ "finance.clients_actifs": {
+  "table": "finance.clients_actifs",
+  "domaine": "finance",
+  "nb_lignes": 36,
+  "nb_colonnes": 3,
+  "colonnes": {
+   "segment": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 3,
+    "valeurs": [
+     "Particulier",
+     "Premium",
+     "Professionnel"
+    ],
+    "origine": [
+     "service_client.clients_finance.segment"
+    ]
+   },
+   "mois": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 12,
+    "premiere_date": "2025-01-01",
+    "derniere_date": "2025-12-01",
+    "origine": [
+     "ventes.transactions_validees.date_transaction"
+    ]
+   },
+   "clients_actifs": {
+    "type": "nombre entier",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 31,
+    "minimum": 165,
+    "maximum": 1406,
+    "origine": [
+     "ventes.transactions_validees.client_id"
+    ]
+   }
+  },
+  "produite_par": "Indicateurs du reporting Finance.",
+  "lue_par": "la Finance (rôle finance_analyste du contrat)"
+ },
+ "finance.taux_remboursement": {
+  "table": "finance.taux_remboursement",
+  "domaine": "finance",
+  "nb_lignes": 5,
+  "nb_colonnes": 2,
+  "colonnes": {
+   "categorie": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 5,
+    "identifiant_unique": true,
+    "origine": [
+     "ventes.transactions_validees.categorie"
+    ]
+   },
+   "taux": {
+    "type": "nombre décimal",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 5,
+    "minimum": 0.01,
+    "maximum": 0.12,
+    "origine": [
+     "ventes.transactions_validees.type_transaction"
+    ]
+   }
+  },
+  "produite_par": "Indicateurs du reporting Finance.",
+  "lue_par": "la Finance (rôle finance_analyste du contrat)"
+ }
+}

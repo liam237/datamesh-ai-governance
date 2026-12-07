@@ -1,0 +1,58 @@
+{
+ "online_retail.lignes_factures": {
+  "table": "online_retail.lignes_factures",
+  "domaine": "online_retail",
+  "nb_lignes": 1067371,
+  "nb_colonnes": 8,
+  "colonnes": {
+   "Invoice": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 53628
+   },
+   "StockCode": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 5305
+   },
+   "Description": {
+    "type": "texte",
+    "vides": "0,4 %",
+    "nb_valeurs_distinctes": 5698
+   },
+   "Quantity": {
+    "type": "nombre entier",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 1057,
+    "minimum": -80995,
+    "maximum": 80995
+   },
+   "InvoiceDate": {
+    "type": "date et heure",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 47635,
+    "premiere_date": "2009-12-01",
+    "derniere_date": "2011-12-09"
+   },
+   "Price": {
+    "type": "nombre décimal",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 2807,
+    "minimum": -53594.36,
+    "maximum": 38970
+   },
+   "Customer ID": {
+    "type": "nombre décimal",
+    "vides": "22,8 %",
+    "nb_valeurs_distinctes": 5942,
+    "donnee_personnelle": true
+   },
+   "Country": {
+    "type": "texte",
+    "vides": "0,0 %",
+    "nb_valeurs_distinctes": 43
+   }
+  },
+  "produite_par": "Export du système de facturation d'un commerce en ligne britannique (cadeaux), décembre 2009 à décembre 2011."
+ }
+}
