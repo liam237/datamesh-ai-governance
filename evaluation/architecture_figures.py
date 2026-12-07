@@ -109,8 +109,59 @@ def chain() -> Diagram:
     return d
 
 
+def deployment() -> Diagram:
+    d = Diagram(title="Étape 8 : ce qui tourne où (déploiement du POC)")
+    w = lambda t, *more, **kw: d.box(t, [(t, 9.5, True)] + [(m, 8.5, False) for m in more], fill="#ffffff", **kw)
+    domains = d.group("dom", "Domaines producteurs", [
+        w("Ventes", "dépose les transactions du jour"),
+        w("Service client", "dépose clients et tickets")], fill=C["sources"][0], edge=C["sources"][1])
+    pipe = w("Lanceur Python (pipeline/run_all.py)", "les dix mécanismes, étape par étape,",
+             "une commande lance tout", edge="#2a78d6")
+    pg = w("PostgreSQL", "décisions des Data Stewards, files d'attente,", "journal des corrections, résultats",
+           edge="#6250d6")
+    garage = w("Garage (stockage objet compatible S3)", "données brutes, produits publiés,",
+               "événements OpenLineage ; classes chaud / froid", edge="#1baf7a")
+    stack = d.group("compose", "Docker Compose (un PC ou un serveur)", [pipe, pg, garage],
+                    fill="#f4f3f0", edge="#52514e")
+    llm = w("llama.cpp + Ministral 3 8B", "sur le PC de l'auteur pendant le POC ;",
+            "un conteneur de plus en production", "(méc. 7 : fiches de catalogue)", edge="#c98a00")
+    humans = d.box("humains", [("Data Stewards, Data Owners, DPD", 9.5, True),
+                               ("reçoivent les propositions, décident", 8.5, False),
+                               ("(fichiers et tableaux de bord)", 8.5, False)], fill="#ffffff", edge=HUMAN)
+    finance = d.group("fin", "Consommateurs", [w("Finance", "lit les produits publiés")],
+                      fill=C["finance"][0], edge=C["finance"][1])
+    alt = d.group("alt", "Alternatives et options (non déployées)", [
+        w("Apache Airflow 3", "bon choix pour la production : chaque étape", "du lanceur deviendrait une tâche d'un DAG ;",
+          "écarté pour le POC : lourd, trop de technologies", dashed=True, edge="#8a8984"),
+        w("OpenMetadata (catalogue)", "optionnel : lignage et fiches déjà aux formats", "standard (OpenLineage, ODCS)",
+          dashed=True, edge="#8a8984"),
+        w("MinIO (prévu au départ)", "remplacé par Garage : version libre abandonnée,", "dépôt archivé le 25 avril 2026",
+          dashed=True, edge="#8a8984")], fill="#ffffff", edge="#8a8984", horizontal=True)
+    code = w("GitHub (liam237/datamesh-ai-governance)", "code, contrats ODCS, résultats et figures versionnés ;",
+             "les tests tournent à chaque envoi", edge="#52514e")
+
+    GX, GY = 1.35, 0.7
+    d.place(domains, 0, 0.3)
+    d.place(stack, domains.w + GX, 0)
+    x3 = stack.x + stack.w + GX
+    d.place(finance, x3, 0.3)
+    d.place(humans, x3, finance.y + finance.h + GY)
+    y2 = stack.y + stack.h + GY
+    d.place(llm, stack.x + stack.w - llm.w, y2)
+    code.measure()
+    d.place(code, max(0.0, stack.x - code.w + 1.0), y2)          # la flèche « déploie » part de GitHub
+    d.place(alt, 0, max(llm.y + llm.h, code.y + code.h) + GY)
+    d.arrow(domains, stack, label="dépôt quotidien")
+    d.arrow(stack, finance, label="produits publiés")
+    d.arrow(stack, llm, label=" consignes du méc. 7 (HTTP local)", side="v", dashed=True)
+    d.arrow(stack, humans, label="propositions")
+    d.arrow(code, stack, label=" déploie", side="v", dashed=True)
+    return d
+
+
 def main() -> int:
     chain().save(OUT, "18_chaine_bout_en_bout")
+    deployment().save(OUT, "19_deploiement")
     print(f"Schéma écrit dans {OUT.relative_to(ROOT)}")
     return 0
 
