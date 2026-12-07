@@ -1,7 +1,7 @@
 """Famille inconnue du jeu d'EXAMEN (graine 2027) : un rejeu de lot.
 
 Écrite le 22 novembre 2026, APRÈS le gel des variables du mécanisme 1
-(commit 440fe26), pour que les variables n'aient pas pu être conçues pour elle.
+(étiquette git `variables-gelees`), pour que les variables n'aient pas pu être conçues pour elle.
 
 L'incident simulé est un incident de pipeline, pas une fraude : le fichier
 quotidien d'un système source (un pays × un canal) est renvoyé une seconde
