@@ -152,12 +152,12 @@ def to_markdown(res: dict) -> str:
              f"## Jeu de conception : {N_SPLITS} découpages 70 / 30 (médianes)", "",
              f"Hasard : AUC-PR = {res['taux_anomalies_conception']:.3f}, AUC-ROC = 0,5. "
              f"Budget : {BUDGET:.0%} des ventes examinées en plus de la quarantaine de l'expert.", "",
-             "| Méthode | Type | AUC-PR (min – max) | AUC-ROC | Rappel au budget | Rappel sur ce que l'expert rate | Précision de ces alertes |",
+             "| Méthode | Type | AUC-PR (min à max) | AUC-ROC | Rappel au budget | Rappel sur ce que l'expert rate | Précision de ces alertes |",
              "|---|---|---|---|---|---|---|"]
     for n in order:
         r = agg.loc[n]
         kind = "supervisé (repère)" if AD.is_supervised(n) else "non supervisé"
-        lines.append(f"| {L[n]} | {kind} | {r.auc_pr:.3f} ({r.auc_pr_min:.3f} – {r.auc_pr_max:.3f}) | {r.auc_roc:.3f} | "
+        lines.append(f"| {L[n]} | {kind} | {r.auc_pr:.3f} ({r.auc_pr_min:.3f} à {r.auc_pr_max:.3f}) | {r.auc_roc:.3f} | "
                      f"{r.rappel_budget:.3f} | {r.rappel_complement:.3f} | {r.precision_complement:.3f} |")
     lines += ["", "## Choix (règle fixée à l'avance)", "",
               f"- Premier : {L[c['premier']]} ; deuxième : {L[c['deuxieme']]}.",
@@ -169,7 +169,7 @@ def to_markdown(res: dict) -> str:
               "| Système | AUC-PR | AUC-ROC | Alertes IA en plus | Précision | Rappel | F1 |",
               "|---|---|---|---|---|---|---|"]
     e = t["expert_seul"]
-    lines.append(f"| Expert seul | — | — | 0 | {e['precision']:.3f} | {e['rappel']:.3f} | {e['F1']:.3f} |")
+    lines.append(f"| Expert seul | - | - | 0 | {e['precision']:.3f} | {e['rappel']:.3f} | {e['F1']:.3f} |")
     for n in order:
         r = t[n]; s = r["expert_plus_ia"]
         mark = " **(gagnant)**" if n == c["gagnant"] else ""

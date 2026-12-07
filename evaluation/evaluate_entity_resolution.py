@@ -127,7 +127,7 @@ def to_markdown(title: str, blocks: dict, winner: str | None = None) -> str:
             r = res[m]
             mark = " **(retenue)**" if m == winner else ""
             lines.append(f"| {L[m]}{mark} | {r['precision']:.3f} | {r['rappel']:.3f} | {r['F1']:.3f} | "
-                         f"{r['paires_proposees']} | {r['FP']} | {r.get('homonymes_fusionnes_a_tort', '—')} | {r['secondes']} |")
+                         f"{r['paires_proposees']} | {r['FP']} | {r.get('homonymes_fusionnes_a_tort', '-')} | {r['secondes']} |")
         if "rappel_par_variation" in any_r:
             vars_ = list(any_r["rappel_par_variation"])
             lines += ["", "| Variation | " + " | ".join(L[m] for m in ER.METHODS) + " |", "|---|" + "---|" * 3]

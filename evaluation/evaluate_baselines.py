@@ -52,7 +52,7 @@ def to_markdown(results: dict) -> str:
               "| Famille | " + " | ".join(c.replace("/", " · ") for c in cols) + " |",
               "|---|" + "---|" * len(cols)]
     for fam in families:
-        cells = [f"{results[c]['rappel_par_famille'][fam]:.2f}" if fam in results[c]["rappel_par_famille"] else "—"
+        cells = [f"{results[c]['rappel_par_famille'][fam]:.2f}" if fam in results[c]["rappel_par_famille"] else "-"
                  for c in cols]
         lines.append(f"| {fam} | " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"

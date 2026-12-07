@@ -157,7 +157,7 @@ def main() -> int:
     for rule in AC.RULES + ["aucune_proposition"]:
         if rule in acc:
             a = acc[rule]
-            j = "—" if a["justesse"] is None else f"{a['justesse']:.1%}"
+            j = "-" if a["justesse"] is None else f"{a['justesse']:.1%}"
             md.append(f"| {rule} | {a['incidents']} | {a['mesures']} | {a['justes']} | {j} | "
                       f"{'oui' if rule in auto_rules else 'non'} |")
     for key, title in [("conception", "Jeu de conception"), ("developpement", "Jeu 2026 (vérification)")]:

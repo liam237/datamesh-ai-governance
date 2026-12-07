@@ -22,6 +22,6 @@ Généré par `python -m evaluation.evaluate_baselines`. Ne pas modifier à la m
 | montant_nul_ou_negatif | 1.00 | 1.00 | 1.00 | 1.00 |
 | pic_client | 0.00 | 0.00 | 0.00 | 0.00 |
 | prix_unitaire_aberrant | 0.00 | 1.00 | 0.00 | 1.00 |
-| rafale_achats | — | — | 0.00 | 0.00 |
+| rafale_achats | - | - | 0.00 | 0.00 |
 | valeur_hors_referentiel | 1.00 | 1.00 | 1.00 | 1.00 |
 | valeur_manquante | 1.00 | 1.00 | 1.00 | 1.00 |

@@ -1255,7 +1255,7 @@
     "gagnant": "isolation_forest",
     "seuils": {
       "score_z_robuste": 8.139954783237833,
-      "mahalanobis_robuste": 17140.40424265008,
+      "mahalanobis_robuste": 17140.40424267114,
       "isolation_forest": 0.5877015615954072,
       "lof": 1.4635114815075085,
       "one_class_svm": -10.552796657920425,

@@ -12,7 +12,7 @@ Généré par `python -m evaluation.evaluate_auto_correction`. Ne pas modifier �
 | referentiel_normalisation | 25 | 25 | 14 | 56.0% | non |
 | referentiel_plus_proche | 16 | 16 | 5 | 31.2% | non |
 | montant_estime | 109 | 47 | 1 | 2.1% | non |
-| aucune_proposition | 69 | 0 | 0 | — | non |
+| aucune_proposition | 69 | 0 | 0 | - | non |
 
 ## Jeu de conception : ce que devient chaque anomalie
 

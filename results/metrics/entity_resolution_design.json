@@ -18,7 +18,7 @@
         "sans_accents": 1.0
       },
       "homonymes_fusionnes_a_tort": "40 / 40",
-      "secondes": 1.62
+      "secondes": 1.18
     },
     "B_fellegi_sunter": {
       "paires_proposees": 56,
@@ -38,7 +38,7 @@
         "sans_accents": 1.0
       },
       "homonymes_fusionnes_a_tort": "0 / 40",
-      "secondes": 2.26
+      "secondes": 1.79
     },
     "C_supervise": {
       "paires_proposees": 80,
@@ -58,7 +58,7 @@
         "sans_accents": 1.0
       },
       "homonymes_fusionnes_a_tort": "1 / 40",
-      "secondes": 7.71
+      "secondes": 6.21
     }
   },
   "developpement": {
@@ -80,7 +80,7 @@
         "sans_accents": 1.0
       },
       "homonymes_fusionnes_a_tort": "40 / 40",
-      "secondes": 1.76
+      "secondes": 1.15
     },
     "B_fellegi_sunter": {
       "paires_proposees": 55,
@@ -100,7 +100,7 @@
         "sans_accents": 1.0
       },
       "homonymes_fusionnes_a_tort": "0 / 40",
-      "secondes": 2.46
+      "secondes": 1.71
     },
     "C_supervise": {
       "paires_proposees": 63,
@@ -120,7 +120,7 @@
         "sans_accents": 1.0
       },
       "homonymes_fusionnes_a_tort": "5 / 40",
-      "secondes": 2.28
+      "secondes": 1.71
     }
   },
   "choix": {

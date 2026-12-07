@@ -25,14 +25,14 @@ def source(d, text, y):
 
 def fig1() -> Diagram:
     d = Diagram()
-    cols = [("1. Data Warehouse", "1990 – 2010", BLUE, ["Schéma à l'écriture", "Inmon (descendant), Kimball (ascendant)", "",
-             "+ cohérence, auditabilité", "– rigidité, coût d'évolution"]),
-            ("2. Data Lake", "2010 – 2018", GREEN, ["Schéma à la lecture", "Dixon (2010), cloud et big data", "",
-             "+ flexibilité, volume", "– marécage de données, pas de gouvernance"]),
-            ("3. Architectures hybrides", "2018 – 2024", YELLOW, ["Lakehouse (Armbrust, 2021), Data Hub,", "Data Fabric, Modern Data Stack", "",
-             "+ compromis technique", "– souvent monolithique, gouvernance secondaire"]),
+    cols = [("1. Data Warehouse", "de 1990 à 2010", BLUE, ["Schéma à l'écriture", "Inmon (descendant), Kimball (ascendant)", "",
+             "Atouts : cohérence, auditabilité", "Limites : rigidité, coût d'évolution"]),
+            ("2. Data Lake", "de 2010 à 2018", GREEN, ["Schéma à la lecture", "Dixon (2010), cloud et big data", "",
+             "Atouts : flexibilité, volume", "Limites : marécage de données, pas de gouvernance"]),
+            ("3. Architectures hybrides", "de 2018 à 2024", YELLOW, ["Lakehouse (Armbrust, 2021), Data Hub,", "Data Fabric, Modern Data Stack", "",
+             "Atouts : compromis technique", "Limites : souvent monolithique, gouvernance secondaire"]),
             ("4. Data Mesh", "depuis 2019", PURPLE, ["Dehghani (2019, 2022), quatre principes :", "1. propriété par domaine", "2. la donnée comme produit",
-             "3. plateforme en libre-service", "4. gouvernance fédérée computationnelle", "", "+ passage à l'échelle, gouvernance dans le code"])]
+             "3. plateforme en libre-service", "4. gouvernance fédérée computationnelle", "", "Atouts : passage à l'échelle, gouvernance dans le code"])]
     boxes = [box(d, f"c{i}", t, lines, col) for i, (t, _, col, lines) in enumerate(cols)]
     w = max(b.w for b in boxes)
     h1, h2 = max(boxes[0].h, boxes[1].h), max(boxes[2].h, boxes[3].h)

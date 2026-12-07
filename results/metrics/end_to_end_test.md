@@ -35,4 +35,4 @@ Charge du responsable des données (chaîne complète) :
 - signalements du mecanisme 3 : 504
 - propositions refusees par le responsable : 27
 
-Temps de calcul : 10.8 s.
+Temps de calcul : 7.4 s.

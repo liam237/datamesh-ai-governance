@@ -2,7 +2,7 @@
 
 Usage : `python -m evaluation.online_retail_drift`
 
-Protocole fixé avant l'exécution (journal de bord, « Étape 6a — Examen 2027 du
+Protocole fixé avant l'exécution (journal de bord, « Étape 6a : Examen 2027 du
 mécanisme 2, et protocole de l'essai sur Online Retail II »). Hors pipeline et
 hors tests ; refuse de s'exécuter deux fois.
 

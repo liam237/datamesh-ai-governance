@@ -1,6 +1,6 @@
 # datamesh-ai-governance
 
-**Gouvernance fédérée computationnelle par l'intelligence artificielle pour un Data Mesh** — version novembre 2026.
+**Gouvernance fédérée computationnelle par l'intelligence artificielle pour un Data Mesh**, version novembre 2026.
 
 Ce dépôt contient mon projet de mémoire (William Vanel Fonkui Kamgang). J'y reprends de fond en comble la version 2 de mon prototype, avec la même idée de départ et une démonstration plus rigoureuse.
 

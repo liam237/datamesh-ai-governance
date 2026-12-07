@@ -6,15 +6,15 @@ Généré par `python -m evaluation.compare_anomaly_models`. Ne pas modifier à 
 
 Hasard : AUC-PR = 0.020, AUC-ROC = 0,5. Budget : 1% des ventes examinées en plus de la quarantaine de l'expert.
 
-| Méthode | Type | AUC-PR (min – max) | AUC-ROC | Rappel au budget | Rappel sur ce que l'expert rate | Précision de ces alertes |
+| Méthode | Type | AUC-PR (min à max) | AUC-ROC | Rappel au budget | Rappel sur ce que l'expert rate | Précision de ces alertes |
 |---|---|---|---|---|---|---|
-| Score z robuste | non supervisé | 0.378 (0.326 – 0.404) | 0.809 | 0.300 | 0.445 | 0.228 |
-| Mahalanobis robuste | non supervisé | 0.032 (0.030 – 0.035) | 0.663 | 0.005 | 0.009 | 0.005 |
-| Isolation Forest | non supervisé | 0.418 (0.361 – 0.436) | 0.804 | 0.317 | 0.538 | 0.277 |
-| LOF | non supervisé | 0.060 (0.048 – 0.102) | 0.589 | 0.079 | 0.109 | 0.058 |
-| One-Class SVM | non supervisé | 0.248 (0.184 – 0.292) | 0.787 | 0.207 | 0.085 | 0.044 |
-| HistGradientBoosting | supervisé (repère) | 0.654 (0.624 – 0.693) | 0.870 | 0.469 | 0.879 | 0.447 |
-| XGBoost | supervisé (repère) | 0.671 (0.646 – 0.711) | 0.877 | 0.490 | 0.881 | 0.437 |
+| Score z robuste | non supervisé | 0.378 (0.326 à 0.404) | 0.809 | 0.300 | 0.445 | 0.228 |
+| Mahalanobis robuste | non supervisé | 0.032 (0.030 à 0.035) | 0.663 | 0.005 | 0.009 | 0.005 |
+| Isolation Forest | non supervisé | 0.418 (0.361 à 0.436) | 0.804 | 0.317 | 0.538 | 0.277 |
+| LOF | non supervisé | 0.060 (0.048 à 0.102) | 0.589 | 0.079 | 0.109 | 0.058 |
+| One-Class SVM | non supervisé | 0.248 (0.184 à 0.292) | 0.787 | 0.207 | 0.085 | 0.044 |
+| HistGradientBoosting | supervisé (repère) | 0.654 (0.624 à 0.693) | 0.870 | 0.469 | 0.879 | 0.447 |
+| XGBoost | supervisé (repère) | 0.671 (0.646 à 0.711) | 0.877 | 0.490 | 0.881 | 0.437 |
 
 ## Choix (règle fixée à l'avance)
 
@@ -28,7 +28,7 @@ Hasard : AUC-PR = 0.022.
 
 | Système | AUC-PR | AUC-ROC | Alertes IA en plus | Précision | Rappel | F1 |
 |---|---|---|---|---|---|---|
-| Expert seul | — | — | 0 | 0.996 | 0.740 | 0.849 |
+| Expert seul | - | - | 0 | 0.996 | 0.740 | 0.849 |
 | Expert + Score z robuste | 0.431 | 0.832 | 318 | 0.797 | 0.871 | 0.832 |
 | Expert + Mahalanobis robuste | 0.031 | 0.636 | 365 | 0.647 | 0.741 | 0.691 |
 | Expert + Isolation Forest **(gagnant)** | 0.374 | 0.825 | 362 | 0.729 | 0.833 | 0.777 |
