@@ -2,7 +2,7 @@
 
 Déroulé (protocole du 07/12/2026, journal étape 7c) :
 
-1. `python -m evaluation.evaluate_documentation preparer --jeu conception`
+1. `python -m evaluation.evaluate_documentation preparer --jeu conception --essai 2`
    écrit results/documentation/<jeu>/consignes.jsonl (une consigne par table) et
    fiches.json (les fiches de faits) ;
 2. sur le PC de William : `python tools/appeler_mistral.py results/documentation/<jeu>/consignes.jsonl`
@@ -87,9 +87,14 @@ def catalogue(jeu: str) -> tuple[dict, set, set]:
     return sheets, known, {s for s in secrets if len(s) >= 4}
 
 
-def prepare(jeu: str) -> Path:
+def folder_of(jeu: str, essai: int | None) -> Path:
+    """Un dossier par essai sur le jeu de conception (mise au point de la consigne), un seul à l'examen."""
+    return OUT / jeu / f"essai_{essai}" if essai else OUT / jeu
+
+
+def prepare(jeu: str, essai: int | None = None) -> Path:
     sheets, _, _ = catalogue(jeu)
-    folder = OUT / jeu
+    folder = folder_of(jeu, essai)
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "fiches.json").write_text(json.dumps(sheets, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(folder / "consignes.jsonl", "w", encoding="utf-8") as f:
@@ -108,9 +113,11 @@ def read_answers(folder: Path) -> dict:
     return answers
 
 
-def evaluate(jeu: str) -> dict:
-    folder = OUT / jeu
-    sheets, known, secrets = catalogue(jeu)
+def evaluate(jeu: str, essai: int | None = None) -> dict:
+    folder = folder_of(jeu, essai)
+    _, known, secrets = catalogue(jeu)
+    # On juge le texte contre la fiche RÉELLEMENT envoyée au modèle, pas contre une fiche recalculée.
+    sheets = json.loads((folder / "fiches.json").read_text(encoding="utf-8"))
     answers = read_answers(folder)
     docs, rows = {}, []
     for name, sheet in sheets.items():
@@ -136,7 +143,7 @@ def evaluate(jeu: str) -> dict:
                                     colonnes_trop_longues=("colonnes_trop_longues", "sum"), jargon=("jargon", "sum"),
                                     fuites=("fuites", "sum"), a_valider=("a_valider", "sum"))
     by["taux_invention"] = by["faits_absents"] / by["faits"].clip(lower=1)
-    summary = {"jeu": jeu, "tables": len(sheets), "par_methode": by.round(4).reset_index().to_dict("records")}
+    summary = {"jeu": jeu, "essai": essai, "tables": len(sheets), "par_methode": by.round(4).reset_index().to_dict("records")}
     b_rows = res[res.methode == "B"]
     if "reproductible" in b_rows:
         summary["reproductibilite_B"] = float(b_rows["reproductible"].mean())
@@ -211,8 +218,9 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("action", choices=["preparer", "evaluer"])
     p.add_argument("--jeu", choices=[*DATASETS, "online_retail"], default="conception")
+    p.add_argument("--essai", type=int, default=None, help="numéro d'essai (jeu de conception seulement)")
     a = p.parse_args(argv if argv is not None else sys.argv[1:])
-    prepare(a.jeu) if a.action == "preparer" else evaluate(a.jeu)
+    prepare(a.jeu, a.essai) if a.action == "preparer" else evaluate(a.jeu, a.essai)
     return 0
 
 

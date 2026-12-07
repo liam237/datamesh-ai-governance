@@ -1,0 +1,34 @@
+table,methode,faits,faits_absents,couverture,mots_table,longueur_table_ok,colonnes_trop_longues,jargon,fuites,a_valider,exemples_absents,reproductible,secondes,jetons
+ventes.transactions,A,10,0,1.0,10,False,0,0,0,0,,,,
+ventes.transactions,B,6,2,1.0,32,True,0,0,0,0,client_id: 10 | montant: 20,True,85.29,1410.0
+ventes.transactions,C,8,0,1.0,32,True,0,0,0,2,,,,
+service_client.clients_interne,A,7,0,1.0,10,False,0,0,0,0,,,,
+service_client.clients_interne,B,3,1,1.0,27,True,0,0,0,0,telephone: 5,True,61.3,1035.0
+service_client.clients_interne,C,3,0,1.0,27,True,0,0,0,1,,,,
+service_client.tickets,A,6,0,1.0,10,False,0,0,0,0,,,,
+service_client.tickets,B,1,0,1.0,35,True,0,0,0,0,,True,42.29,788.0
+service_client.tickets,C,1,0,1.0,35,True,0,0,0,0,,,,
+ventes.transactions_validees,A,15,0,1.0,42,True,0,0,0,0,,,,
+ventes.transactions_validees,B,4,0,1.0,30,True,0,0,0,0,,True,73.17,1503.0
+ventes.transactions_validees,C,4,0,1.0,30,True,0,0,0,0,,,,
+ventes.lignes_ecartees,A,23,0,1.0,42,True,1,0,0,0,,,,
+ventes.lignes_ecartees,B,6,0,1.0,32,True,0,0,0,0,,True,108.08,1856.0
+ventes.lignes_ecartees,C,6,0,1.0,32,True,0,0,0,0,,,,
+ventes.journal_corrections,A,23,0,1.0,42,True,0,0,0,0,,,,
+ventes.journal_corrections,B,2,0,1.0,34,True,0,0,0,0,,True,64.97,1256.0
+ventes.journal_corrections,C,2,0,1.0,34,True,0,0,0,0,,,,
+service_client.clients_finance,A,16,0,1.0,29,True,0,0,0,0,,,,
+service_client.clients_finance,B,1,0,1.0,31,True,0,0,0,0,,True,32.29,752.0
+service_client.clients_finance,C,1,0,1.0,31,True,0,0,0,0,,,,
+service_client.tickets_masques,A,17,0,1.0,28,True,0,0,0,0,,,,
+service_client.tickets_masques,B,0,0,1.0,37,True,0,0,0,0,,True,46.24,943.0
+service_client.tickets_masques,C,0,0,1.0,37,True,0,0,0,0,,,,
+finance.ca_mensuel,A,13,0,1.0,21,True,0,0,0,0,,,,
+finance.ca_mensuel,B,1,0,1.0,26,True,0,0,0,0,,True,49.56,940.0
+finance.ca_mensuel,C,1,0,1.0,26,True,0,0,0,0,,,,
+finance.clients_actifs,A,13,0,1.0,21,True,0,0,0,0,,,,
+finance.clients_actifs,B,2,0,1.0,23,True,0,0,0,0,,True,30.14,672.0
+finance.clients_actifs,C,2,0,1.0,23,True,0,0,0,0,,,,
+finance.taux_remboursement,A,6,0,1.0,21,True,0,0,0,0,,,,
+finance.taux_remboursement,B,2,1,1.0,25,True,0,0,0,0,taux: 5,True,30.28,570.0
+finance.taux_remboursement,C,2,0,1.0,25,True,0,0,0,1,,,,

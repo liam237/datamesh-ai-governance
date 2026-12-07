@@ -1,0 +1,446 @@
+{
+ "ventes.transactions": {
+  "A": {
+   "table": "La table ventes.transactions compte 36364 lignes et 11 colonnes.",
+   "colonnes": {
+    "transaction_id": "Texte. Identifiant unique de la ligne.",
+    "date_transaction": "Date et heure. Du 2025-01-01 au 2025-12-31.",
+    "client_id": "Texte. 0.1 % de valeurs vides.",
+    "type_transaction": "Texte. Valeurs possibles : remboursement ou vente.",
+    "categorie": "Texte. Valeurs possibles : Alimentation, Jouets, MODE, Maison, Mode, Sport, electronique, Électronique ou Électroniques.",
+    "montant": "Nombre décimal. 0.2 % de valeurs vides. De -19948.03 à 50582.18.",
+    "quantite": "Nombre entier. De 1 à 140.",
+    "pays": "Texte. Valeurs possibles : BE, CH, DE, ES, FR, FRA, IT ou fr.",
+    "devise": "Texte. Valeurs possibles : CHF, EUR ou USD.",
+    "segment": "Texte. Valeurs possibles : Particulier, Premium ou Professionnel.",
+    "canal": "Texte. Valeurs possibles : Magasin, Marketplace, Mobile, Téléphone, Web ou web."
+   }
+  },
+  "B": {
+   "table": "Cette table enregistre les transactions de ventes et de remboursements réalisées en 2025. Elle permet d’analyser les ventes par catégorie, client, pays et canal, ainsi que les montants et quantités associés.",
+   "colonnes": {
+    "transaction_id": "Identifiant unique pour chaque transaction, permettant de la distinguer des autres.",
+    "date_transaction": "Date et heure exactes de la transaction, comprise entre le 1er janvier et le 31 décembre 2025.",
+    "client_id": "Identifiant du client associé à la transaction. 10 % des transactions n’ont pas de client identifié.",
+    "type_transaction": "Type de la transaction : soit une vente, soit un remboursement.",
+    "categorie": "Catégorie de produit vendu (ex. : Alimentation, Électronique, Mode). Certaines valeurs sont redondantes (ex. : 'Mode' et 'MODE').",
+    "montant": "Montant de la transaction en devise locale. 20 % des transactions n’ont pas de montant renseigné. Des valeurs négatives existent.",
+    "quantite": "Nombre d’unités vendues ou remboursées, compris entre 1 et 140.",
+    "pays": "Pays du client ou du lieu de transaction (ex. : FR, BE). Certaines valeurs sont normalisées différemment (ex. : 'FR' et 'FRA').",
+    "devise": "Devise utilisée pour la transaction (EUR, USD, CHF).",
+    "segment": "Segment client (Particulier, Professionnel, Premium).",
+    "canal": "Canal de vente utilisé (ex. : Web, Mobile, Magasin). Certaines valeurs sont redondantes (ex. : 'web' et 'Web')."
+   }
+  },
+  "C": {
+   "table": "Cette table enregistre les transactions de ventes et de remboursements réalisées en 2025. Elle permet d’analyser les ventes par catégorie, client, pays et canal, ainsi que les montants et quantités associés.",
+   "colonnes": {
+    "transaction_id": "Identifiant unique pour chaque transaction, permettant de la distinguer des autres.",
+    "date_transaction": "Date et heure exactes de la transaction, comprise entre le 1er janvier et le 31 décembre 2025.",
+    "client_id": "Texte. 0.1 % de valeurs vides.",
+    "type_transaction": "Type de la transaction : soit une vente, soit un remboursement.",
+    "categorie": "Catégorie de produit vendu (ex. : Alimentation, Électronique, Mode). Certaines valeurs sont redondantes (ex. : 'Mode' et 'MODE').",
+    "montant": "Nombre décimal. 0.2 % de valeurs vides. De -19948.03 à 50582.18.",
+    "quantite": "Nombre d’unités vendues ou remboursées, compris entre 1 et 140.",
+    "pays": "Pays du client ou du lieu de transaction (ex. : FR, BE). Certaines valeurs sont normalisées différemment (ex. : 'FR' et 'FRA').",
+    "devise": "Devise utilisée pour la transaction (EUR, USD, CHF).",
+    "segment": "Segment client (Particulier, Professionnel, Premium).",
+    "canal": "Canal de vente utilisé (ex. : Web, Mobile, Magasin). Certaines valeurs sont redondantes (ex. : 'web' et 'Web')."
+   },
+   "a_valider_par_le_data_steward": [
+    "client_id",
+    "montant"
+   ],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "service_client.clients_interne": {
+  "A": {
+   "table": "La table service_client.clients_interne compte 3060 lignes et 9 colonnes.",
+   "colonnes": {
+    "client_id": "Texte. Identifiant unique de la ligne.",
+    "prenom": "Texte. Donnée personnelle.",
+    "nom": "Texte. Donnée personnelle.",
+    "email": "Texte. Donnée personnelle.",
+    "telephone": "Texte. Donnée personnelle. 0.5 % de valeurs vides.",
+    "ville": "Texte.",
+    "pays": "Texte. Valeurs possibles : BE, CH, DE, ES ou FR.",
+    "segment": "Texte. Valeurs possibles : Particulier, Premium ou Professionnel.",
+    "date_creation": "Date et heure. Du 2019-01-06 au 2025-10-26."
+   }
+  },
+  "B": {
+   "table": "Cette table recense les informations des clients internes du service client. Elle permet de suivre leurs données démographiques et leur segment d'appartenance pour une gestion ciblée.",
+   "colonnes": {
+    "client_id": "Identifiant unique attribué à chaque client interne pour le distinguer des autres.",
+    "prenom": "Nom du client interne. **Donnée personnelle.**",
+    "nom": "Nom de famille du client interne. **Donnée personnelle.**",
+    "email": "Adresse email du client interne. **Donnée personnelle.**",
+    "telephone": "Numéro de téléphone du client interne. 5% des valeurs sont manquantes. **Donnée personnelle.**",
+    "ville": "Ville de résidence du client interne.",
+    "pays": "Pays de résidence du client interne. Seuls les pays suivants sont présents : Belgique, Suisse, Allemagne, Espagne, France.",
+    "segment": "Catégorie à laquelle appartient le client : Particulier, Premium ou Professionnel.",
+    "date_creation": "Date et heure de création du dossier client, comprise entre le 6 janvier 2019 et le 26 octobre 2025."
+   }
+  },
+  "C": {
+   "table": "Cette table recense les informations des clients internes du service client. Elle permet de suivre leurs données démographiques et leur segment d'appartenance pour une gestion ciblée.",
+   "colonnes": {
+    "client_id": "Identifiant unique attribué à chaque client interne pour le distinguer des autres.",
+    "prenom": "Nom du client interne. **Donnée personnelle.**",
+    "nom": "Nom de famille du client interne. **Donnée personnelle.**",
+    "email": "Adresse email du client interne. **Donnée personnelle.**",
+    "telephone": "Texte. Donnée personnelle. 0.5 % de valeurs vides.",
+    "ville": "Ville de résidence du client interne.",
+    "pays": "Pays de résidence du client interne. Seuls les pays suivants sont présents : Belgique, Suisse, Allemagne, Espagne, France.",
+    "segment": "Catégorie à laquelle appartient le client : Particulier, Premium ou Professionnel.",
+    "date_creation": "Date et heure de création du dossier client, comprise entre le 6 janvier 2019 et le 26 octobre 2025."
+   },
+   "a_valider_par_le_data_steward": [
+    "telephone"
+   ],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "service_client.tickets": {
+  "A": {
+   "table": "La table service_client.tickets compte 4095 lignes et 6 colonnes.",
+   "colonnes": {
+    "ticket_id": "Texte. Identifiant unique de la ligne.",
+    "client_id": "Texte.",
+    "transaction_id": "Texte. 23.3 % de valeurs vides.",
+    "date_ticket": "Date et heure. Identifiant unique de la ligne.",
+    "motif": "Texte. Valeurs possibles : autre, information, livraison, produit_defectueux, remboursement ou retour.",
+    "commentaire": "Texte. Donnée personnelle. 2.6 % de valeurs vides."
+   }
+  },
+  "B": {
+   "table": "Cette table recense les tickets de service client, avec leurs détails comme l'identifiant, le client concerné, la date et le motif du ticket. Elle permet de suivre les interactions et les demandes des clients.",
+   "colonnes": {
+    "ticket_id": "Identifiant unique attribué à chaque ticket pour le distinguer des autres.",
+    "client_id": "Identifiant du client associé au ticket (donnée personnelle).",
+    "transaction_id": "Référence d'une transaction liée au ticket, manquante dans 23 % des cas.",
+    "date_ticket": "Date et heure de création du ticket, unique pour chaque ligne.",
+    "motif": "Raison du ticket parmi six possibilités : information, livraison, produit défectueux, remboursement, retour ou autre.",
+    "commentaire": "Remarques ou détails supplémentaires sur le ticket (peut contenir des données personnelles)."
+   }
+  },
+  "C": {
+   "table": "Cette table recense les tickets de service client, avec leurs détails comme l'identifiant, le client concerné, la date et le motif du ticket. Elle permet de suivre les interactions et les demandes des clients.",
+   "colonnes": {
+    "ticket_id": "Identifiant unique attribué à chaque ticket pour le distinguer des autres.",
+    "client_id": "Identifiant du client associé au ticket (donnée personnelle).",
+    "transaction_id": "Référence d'une transaction liée au ticket, manquante dans 23 % des cas.",
+    "date_ticket": "Date et heure de création du ticket, unique pour chaque ligne.",
+    "motif": "Raison du ticket parmi six possibilités : information, livraison, produit défectueux, remboursement, retour ou autre.",
+    "commentaire": "Remarques ou détails supplémentaires sur le ticket (peut contenir des données personnelles)."
+   },
+   "a_valider_par_le_data_steward": [],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "ventes.transactions_validees": {
+  "A": {
+   "table": "La table ventes.transactions_validees compte 35939 lignes et 11 colonnes. Elle est produite par l'étape suivante : Règles du contrat 1.1.0 (quarantaine) puis corrections automatiques sûres du mécanisme 3 (devise d'après le pays, valeur absolue, copie de doublon supprimée).",
+   "colonnes": {
+    "transaction_id": "Texte. Identifiant unique de la ligne. Vient de ventes.transactions.transaction_id.",
+    "date_transaction": "Date et heure. Du 2025-01-01 au 2025-12-31. Vient de ventes.transactions.date_transaction.",
+    "client_id": "Texte. Vient de ventes.transactions.client_id.",
+    "type_transaction": "Texte. Valeurs possibles : remboursement ou vente. Vient de ventes.transactions.type_transaction.",
+    "categorie": "Texte. Valeurs possibles : Alimentation, Maison, Mode, Sport ou Électronique. Vient de ventes.transactions.categorie.",
+    "montant": "Nombre décimal. De -19948.03 à 50582.18. Vient de ventes.transactions.montant.",
+    "quantite": "Nombre entier. De 1 à 140. Vient de ventes.transactions.quantite.",
+    "pays": "Texte. Valeurs possibles : BE, CH, DE, ES ou FR. Vient de ventes.transactions.pays.",
+    "devise": "Texte. Valeurs possibles : CHF ou EUR. Vient de ventes.transactions.devise ou ventes.transactions.pays.",
+    "segment": "Texte. Valeurs possibles : Particulier, Premium ou Professionnel. Vient de ventes.transactions.segment.",
+    "canal": "Texte. Valeurs possibles : Magasin, Mobile ou Web. Vient de ventes.transactions.canal."
+   }
+  },
+  "B": {
+   "table": "Cette table recense les transactions de vente validées, incluant des informations comme le montant, la catégorie et le canal de vente, pour analyser les performances commerciales sur l'année 2025.",
+   "colonnes": {
+    "transaction_id": "Identifiant unique attribué à chaque transaction validée.",
+    "date_transaction": "Date et heure exactes de la transaction, couvrant toute l'année 2025.",
+    "client_id": "Identifiant du client ayant effectué la transaction (donnée personnelle).",
+    "type_transaction": "Type de transaction : soit une vente, soit un remboursement.",
+    "categorie": "Catégorie de produit ou service acheté (ex. : Alimentation, Électronique).",
+    "montant": "Montant financier de la transaction, pouvant être positif ou négatif.",
+    "quantite": "Nombre d'unités achetées ou remboursées, compris entre 1 et 140.",
+    "pays": "Pays du client ayant réalisé la transaction (ex. : France, Belgique).",
+    "devise": "Devise utilisée pour la transaction (EUR ou CHF).",
+    "segment": "Segment client (Particulier, Premium ou Professionnel).",
+    "canal": "Canal de vente utilisé (Magasin, Mobile ou Web)"
+   }
+  },
+  "C": {
+   "table": "Cette table recense les transactions de vente validées, incluant des informations comme le montant, la catégorie et le canal de vente, pour analyser les performances commerciales sur l'année 2025.",
+   "colonnes": {
+    "transaction_id": "Identifiant unique attribué à chaque transaction validée.",
+    "date_transaction": "Date et heure exactes de la transaction, couvrant toute l'année 2025.",
+    "client_id": "Identifiant du client ayant effectué la transaction (donnée personnelle).",
+    "type_transaction": "Type de transaction : soit une vente, soit un remboursement.",
+    "categorie": "Catégorie de produit ou service acheté (ex. : Alimentation, Électronique).",
+    "montant": "Montant financier de la transaction, pouvant être positif ou négatif.",
+    "quantite": "Nombre d'unités achetées ou remboursées, compris entre 1 et 140.",
+    "pays": "Pays du client ayant réalisé la transaction (ex. : France, Belgique).",
+    "devise": "Devise utilisée pour la transaction (EUR ou CHF).",
+    "segment": "Segment client (Particulier, Premium ou Professionnel).",
+    "canal": "Canal de vente utilisé (Magasin, Mobile ou Web)"
+   },
+   "a_valider_par_le_data_steward": [],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "ventes.lignes_ecartees": {
+  "A": {
+   "table": "La table ventes.lignes_ecartees compte 288 lignes et 12 colonnes. Elle est produite par l'étape suivante : Règles du contrat 1.1.0 (quarantaine) puis corrections automatiques sûres du mécanisme 3 (devise d'après le pays, valeur absolue, copie de doublon supprimée).",
+   "colonnes": {
+    "transaction_id": "Texte. Identifiant unique de la ligne. Vient de ventes.transactions.transaction_id.",
+    "date_transaction": "Date et heure. Identifiant unique de la ligne. Vient de ventes.transactions.date_transaction.",
+    "client_id": "Texte. 14.2 % de valeurs vides. Vient de ventes.transactions.client_id.",
+    "type_transaction": "Texte. Valeurs possibles : vente. Vient de ventes.transactions.type_transaction.",
+    "categorie": "Texte. Valeurs possibles : Alimentation, Jouets, MODE, Maison, Mode, Sport, electronique, Électronique ou Électroniques. Vient de ventes.transactions.categorie.",
+    "montant": "Nombre décimal. 21.5 % de valeurs vides. De 0 à 3753.69. Vient de ventes.transactions.montant.",
+    "quantite": "Nombre entier. De 1 à 104. Vient de ventes.transactions.quantite.",
+    "pays": "Texte. Valeurs possibles : BE, CH, DE, ES, FR, FRA, IT ou fr. Vient de ventes.transactions.pays.",
+    "devise": "Texte. Valeurs possibles : CHF ou EUR. Vient de ventes.transactions.devise.",
+    "segment": "Texte. Valeurs possibles : Particulier, Premium ou Professionnel. Vient de ventes.transactions.segment.",
+    "canal": "Texte. Valeurs possibles : Magasin, Marketplace, Mobile, Téléphone, Web ou web. Vient de ventes.transactions.canal.",
+    "motifs": "Texte. Valeurs possibles : q-canal-valide, q-categorie-valide, q-magasin-horaires, q-pays-valide, q-pays-valide|q-devise-coherente, q-vente-positive, requis:client_id|q-client-manquant ou requis:montant|q-montant-manquant. Vient de service_client.clients_interne.client_id, ventes.transactions.canal, ventes.transactions.categorie, ventes.transactions.client_id, ventes.transactions.date_transaction, ventes.transactions.devise, ventes.transactions.montant, ventes.transactions.pays, ventes.transactions.quantite, ventes.transactions.segment, ventes.transactions.transaction_id ou ventes.transactions.type_transaction."
+   }
+  },
+  "B": {
+   "table": "Cette table recense les lignes de transactions de vente exclues automatiquement en raison de règles de contrôle qualité. Elle permet d’identifier les anomalies et leurs causes pour améliorer les données brutes.",
+   "colonnes": {
+    "transaction_id": "Identifiant unique d’une transaction de vente, permettant de la retrouver dans les données originales.",
+    "date_transaction": "Date et heure de la transaction concernée, utilisée pour suivre quand l’anomalie s’est produite.",
+    "client_id": "Identifiant du client associé à la transaction (manquant dans 14 % des cas). *Donnée personnelle*,",
+    "type_transaction": "Type de transaction, toujours indiqué comme 'vente' dans cette table.",
+    "categorie": "Catégorie du produit vendu (ex. : Alimentation, Électronique). Certaines valeurs sont normalisées (ex. : 'Électronique' et 'Électroniques').",
+    "montant": "Montant de la transaction, parfois absent (21,5 % des cas). Valeurs comprises entre 0 et 3753,69.",
+    "quantite": "Nombre d’unités vendues, toujours présent et compris entre 1 et 104.",
+    "pays": "Code du pays du client (ex. : FR, BE). Certaines valeurs sont redondantes (ex. : 'FR' et 'FRA').",
+    "devise": "Devise utilisée pour la transaction (EUR ou CHF).",
+    "segment": "Segment client (Particulier, Premium, Professionnel).",
+    "canal": "Canal de vente (ex. : Web, Mobile). Certaines valeurs sont normalisées (ex. : 'web' et 'Web').",
+    "motifs": "Liste des règles de contrôle qualité violées pour écarter cette ligne (ex. : montant manquant, devise incohérente)."
+   }
+  },
+  "C": {
+   "table": "Cette table recense les lignes de transactions de vente exclues automatiquement en raison de règles de contrôle qualité. Elle permet d’identifier les anomalies et leurs causes pour améliorer les données brutes.",
+   "colonnes": {
+    "transaction_id": "Identifiant unique d’une transaction de vente, permettant de la retrouver dans les données originales.",
+    "date_transaction": "Date et heure de la transaction concernée, utilisée pour suivre quand l’anomalie s’est produite.",
+    "client_id": "Identifiant du client associé à la transaction (manquant dans 14 % des cas). *Donnée personnelle*,",
+    "type_transaction": "Type de transaction, toujours indiqué comme 'vente' dans cette table.",
+    "categorie": "Catégorie du produit vendu (ex. : Alimentation, Électronique). Certaines valeurs sont normalisées (ex. : 'Électronique' et 'Électroniques').",
+    "montant": "Montant de la transaction, parfois absent (21,5 % des cas). Valeurs comprises entre 0 et 3753,69.",
+    "quantite": "Nombre d’unités vendues, toujours présent et compris entre 1 et 104.",
+    "pays": "Code du pays du client (ex. : FR, BE). Certaines valeurs sont redondantes (ex. : 'FR' et 'FRA').",
+    "devise": "Devise utilisée pour la transaction (EUR ou CHF).",
+    "segment": "Segment client (Particulier, Premium, Professionnel).",
+    "canal": "Canal de vente (ex. : Web, Mobile). Certaines valeurs sont normalisées (ex. : 'web' et 'Web').",
+    "motifs": "Liste des règles de contrôle qualité violées pour écarter cette ligne (ex. : montant manquant, devise incohérente)."
+   },
+   "a_valider_par_le_data_steward": [],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "ventes.journal_corrections": {
+  "A": {
+   "table": "La table ventes.journal_corrections compte 446 lignes et 7 colonnes. Elle est produite par l'étape suivante : Règles du contrat 1.1.0 (quarantaine) puis corrections automatiques sûres du mécanisme 3 (devise d'après le pays, valeur absolue, copie de doublon supprimée).",
+   "colonnes": {
+    "transaction_id": "Texte. Identifiant unique de la ligne. Vient de ventes.transactions.transaction_id.",
+    "champ": "Texte. Valeurs possibles : client_id, devise, ligne ou montant. Vient de ventes.transactions.categorie, ventes.transactions.client_id, ventes.transactions.date_transaction, ventes.transactions.devise, ventes.transactions.montant ou ventes.transactions.pays.",
+    "valeur_origine": "Texte. 23.1 % de valeurs vides. Vient de ventes.transactions.categorie, ventes.transactions.client_id, ventes.transactions.date_transaction, ventes.transactions.devise, ventes.transactions.montant ou ventes.transactions.pays.",
+    "valeur_proposee": "Texte. 33.6 % de valeurs vides. Vient de ventes.transactions.categorie, ventes.transactions.client_id, ventes.transactions.date_transaction, ventes.transactions.devise, ventes.transactions.montant ou ventes.transactions.pays.",
+    "regle": "Texte. Valeurs possibles : aucune_proposition, devise_selon_pays, doublon_copie ou montant_valeur_absolue. Vient de ventes.transactions.categorie, ventes.transactions.client_id, ventes.transactions.date_transaction, ventes.transactions.devise, ventes.transactions.montant ou ventes.transactions.pays.",
+    "destinataires": "Texte. Valeurs possibles : Data Steward Ventes ; domaine producteur Ventes.",
+    "statut": "Texte. Valeurs possibles : a_traiter_par_un_humain ou corrige_provisoire."
+   }
+  },
+  "B": {
+   "table": "Cette table recense les corrections appliquées aux données de ventes. Elle permet de suivre les ajustements faits sur des informations comme les montants, devises ou identifiants clients, avec les règles utilisées et leur statut.",
+   "colonnes": {
+    "transaction_id": "Identifiant unique d'une transaction corrigée, issu de la table des transactions.",
+    "champ": "Type de donnée corrigée : identifiant client, devise, ligne ou montant.",
+    "valeur_origine": "Valeur initiale de la donnée avant correction. Peut être vide dans 23 % des cas.",
+    "valeur_proposee": "Nouvelle valeur suggérée pour la correction. Absente dans 34 % des cas.",
+    "regle": "Règle appliquée pour la correction : ajustement de devise selon le pays, suppression de doublons ou correction de montant.",
+    "destinataires": "Destinataire officiel des corrections : le Data Steward Ventes et le domaine producteur Ventes.",
+    "statut": "Statut de la correction : à valider manuellement ou déjà appliquée provisoirement."
+   }
+  },
+  "C": {
+   "table": "Cette table recense les corrections appliquées aux données de ventes. Elle permet de suivre les ajustements faits sur des informations comme les montants, devises ou identifiants clients, avec les règles utilisées et leur statut.",
+   "colonnes": {
+    "transaction_id": "Identifiant unique d'une transaction corrigée, issu de la table des transactions.",
+    "champ": "Type de donnée corrigée : identifiant client, devise, ligne ou montant.",
+    "valeur_origine": "Valeur initiale de la donnée avant correction. Peut être vide dans 23 % des cas.",
+    "valeur_proposee": "Nouvelle valeur suggérée pour la correction. Absente dans 34 % des cas.",
+    "regle": "Règle appliquée pour la correction : ajustement de devise selon le pays, suppression de doublons ou correction de montant.",
+    "destinataires": "Destinataire officiel des corrections : le Data Steward Ventes et le domaine producteur Ventes.",
+    "statut": "Statut de la correction : à valider manuellement ou déjà appliquée provisoirement."
+   },
+   "a_valider_par_le_data_steward": [],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "service_client.clients_finance": {
+  "A": {
+   "table": "La table service_client.clients_finance compte 3060 lignes et 4 colonnes. Elle est produite par l'étape suivante : Minimisation RGPD : seules les colonnes prévues au contrat partent vers la Finance.",
+   "colonnes": {
+    "client_id": "Texte. Identifiant unique de la ligne. Vient de service_client.clients_interne.client_id.",
+    "segment": "Texte. Valeurs possibles : Particulier, Premium ou Professionnel. Vient de service_client.clients_interne.segment.",
+    "ville": "Texte. Vient de service_client.clients_interne.ville.",
+    "date_creation": "Date et heure. Du 2019-01-06 au 2025-10-26. Vient de service_client.clients_interne.date_creation."
+   }
+  },
+  "B": {
+   "table": "Cette table recense les informations financières des clients, avec leur segment et leur ville, pour analyser les données par catégorie et localisation. Elle contient 3 060 enregistrements issus du service client.",
+   "colonnes": {
+    "client_id": "Identifiant unique de chaque client, permettant de le distinguer dans les analyses.",
+    "segment": "Catégorie du client parmi trois options : Particulier, Premium ou Professionnel.",
+    "ville": "Ville de résidence ou d’implantation du client.",
+    "date_creation": "Date à laquelle le client a été enregistré dans le système."
+   }
+  },
+  "C": {
+   "table": "Cette table recense les informations financières des clients, avec leur segment et leur ville, pour analyser les données par catégorie et localisation. Elle contient 3 060 enregistrements issus du service client.",
+   "colonnes": {
+    "client_id": "Identifiant unique de chaque client, permettant de le distinguer dans les analyses.",
+    "segment": "Catégorie du client parmi trois options : Particulier, Premium ou Professionnel.",
+    "ville": "Ville de résidence ou d’implantation du client.",
+    "date_creation": "Date à laquelle le client a été enregistré dans le système."
+   },
+   "a_valider_par_le_data_steward": [],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "service_client.tickets_masques": {
+  "A": {
+   "table": "La table service_client.tickets_masques compte 4095 lignes et 6 colonnes. Elle est produite par l'étape suivante : Masquage des données personnelles du commentaire (mécanisme 4, annuaire des clients).",
+   "colonnes": {
+    "ticket_id": "Texte. Identifiant unique de la ligne. Vient de service_client.tickets.ticket_id.",
+    "client_id": "Texte. Vient de service_client.tickets.client_id.",
+    "transaction_id": "Texte. 23.3 % de valeurs vides. Vient de service_client.tickets.transaction_id.",
+    "date_ticket": "Date et heure. Identifiant unique de la ligne. Vient de service_client.tickets.date_ticket.",
+    "motif": "Texte. Valeurs possibles : autre, information, livraison, produit_defectueux, remboursement ou retour. Vient de service_client.tickets.motif.",
+    "commentaire": "Texte. Vient de service_client.tickets.commentaire."
+   }
+  },
+  "B": {
+   "table": "Cette table recense les tickets de service client liés à des masques, avec des informations sur les clients et les motifs de contact. Elle permet d’analyser les demandes et leurs caractéristiques sans accéder aux détails sensibles.",
+   "colonnes": {
+    "ticket_id": "Identifiant unique pour chaque ticket de service client. Chaque ticket en possède un, différent pour tous.",
+    "client_id": "Identifiant unique associé à chaque client ayant ouvert un ticket. Donnée personnelle.",
+    "transaction_id": "Numéro de référence d’une transaction liée au ticket, parfois absent.",
+    "date_ticket": "Date et heure exactes de création du ticket. Chaque ticket a une date unique.",
+    "motif": "Raison principale du ticket parmi six possibilités : information, livraison, produit défectueux, remboursement, retour ou autre.",
+    "commentaire": "Contenu du commentaire lié au ticket, masqué pour protéger les données personnelles."
+   }
+  },
+  "C": {
+   "table": "Cette table recense les tickets de service client liés à des masques, avec des informations sur les clients et les motifs de contact. Elle permet d’analyser les demandes et leurs caractéristiques sans accéder aux détails sensibles.",
+   "colonnes": {
+    "ticket_id": "Identifiant unique pour chaque ticket de service client. Chaque ticket en possède un, différent pour tous.",
+    "client_id": "Identifiant unique associé à chaque client ayant ouvert un ticket. Donnée personnelle.",
+    "transaction_id": "Numéro de référence d’une transaction liée au ticket, parfois absent.",
+    "date_ticket": "Date et heure exactes de création du ticket. Chaque ticket a une date unique.",
+    "motif": "Raison principale du ticket parmi six possibilités : information, livraison, produit défectueux, remboursement, retour ou autre.",
+    "commentaire": "Contenu du commentaire lié au ticket, masqué pour protéger les données personnelles."
+   },
+   "a_valider_par_le_data_steward": [],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "finance.ca_mensuel": {
+  "A": {
+   "table": "La table finance.ca_mensuel compte 300 lignes et 5 colonnes. Elle est produite par l'étape suivante : Indicateurs du reporting Finance.",
+   "colonnes": {
+    "mois": "Date et heure. Du 2025-01-01 au 2025-12-01. Vient de ventes.transactions_validees.date_transaction.",
+    "pays": "Texte. Valeurs possibles : BE, CH, DE, ES ou FR. Vient de ventes.transactions_validees.pays.",
+    "categorie": "Texte. Valeurs possibles : Alimentation, Maison, Mode, Sport ou Électronique. Vient de ventes.transactions_validees.categorie.",
+    "ca_eur": "Nombre décimal. Identifiant unique de la ligne. Vient de ventes.transactions_validees.devise ou ventes.transactions_validees.montant.",
+    "nb_ventes": "Nombre entier. De 26 à 528."
+   }
+  },
+  "B": {
+   "table": "Cette table résume le chiffre d'affaires mensuel par catégorie et par pays. Elle permet d'analyser les performances financières par segment sur une année complète.",
+   "colonnes": {
+    "mois": "Date du mois concerné, allant de janvier à décembre 2025. Cette colonne indique la période de référence des données financières.",
+    "pays": "Pays où les transactions ont été réalisées. Les valeurs possibles sont : Belgique (BE), Suisse (CH), Allemagne (DE), Espagne (ES) et France (FR).",
+    "categorie": "Catégorie de produit associée aux ventes (ex. : Alimentation, Maison, Mode, Sport, Électronique).",
+    "ca_eur": "Chiffre d'affaires total en euros pour le mois et le pays/catégorie concernés. Cette colonne représente le montant des ventes agrégé.",
+    "nb_ventes": "Nombre total de transactions réalisées pour le mois et le segment (pays/catégorie)."
+   }
+  },
+  "C": {
+   "table": "Cette table résume le chiffre d'affaires mensuel par catégorie et par pays. Elle permet d'analyser les performances financières par segment sur une année complète.",
+   "colonnes": {
+    "mois": "Date du mois concerné, allant de janvier à décembre 2025. Cette colonne indique la période de référence des données financières.",
+    "pays": "Pays où les transactions ont été réalisées. Les valeurs possibles sont : Belgique (BE), Suisse (CH), Allemagne (DE), Espagne (ES) et France (FR).",
+    "categorie": "Catégorie de produit associée aux ventes (ex. : Alimentation, Maison, Mode, Sport, Électronique).",
+    "ca_eur": "Chiffre d'affaires total en euros pour le mois et le pays/catégorie concernés. Cette colonne représente le montant des ventes agrégé.",
+    "nb_ventes": "Nombre total de transactions réalisées pour le mois et le segment (pays/catégorie)."
+   },
+   "a_valider_par_le_data_steward": [],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "finance.clients_actifs": {
+  "A": {
+   "table": "La table finance.clients_actifs compte 36 lignes et 3 colonnes. Elle est produite par l'étape suivante : Indicateurs du reporting Finance.",
+   "colonnes": {
+    "segment": "Texte. Valeurs possibles : Particulier, Premium ou Professionnel. Vient de service_client.clients_finance.segment.",
+    "mois": "Date et heure. Du 2025-01-01 au 2025-12-01. Vient de ventes.transactions_validees.date_transaction.",
+    "clients_actifs": "Nombre entier. De 144 à 1475. Vient de ventes.transactions_validees.client_id."
+   }
+  },
+  "B": {
+   "table": "Cette table présente le nombre de clients actifs par segment et par mois, pour suivre l'évolution des clients sur l'année 2025.",
+   "colonnes": {
+    "segment": "Catégorie de client : Particulier, Premium ou Professionnel. Donnée non personnelle.",
+    "mois": "Période mensuelle de référence, allant de janvier à décembre 2025.",
+    "clients_actifs": "Nombre de clients actifs enregistrés pour chaque segment et chaque mois."
+   }
+  },
+  "C": {
+   "table": "Cette table présente le nombre de clients actifs par segment et par mois, pour suivre l'évolution des clients sur l'année 2025.",
+   "colonnes": {
+    "segment": "Catégorie de client : Particulier, Premium ou Professionnel. Donnée non personnelle.",
+    "mois": "Période mensuelle de référence, allant de janvier à décembre 2025.",
+    "clients_actifs": "Nombre de clients actifs enregistrés pour chaque segment et chaque mois."
+   },
+   "a_valider_par_le_data_steward": [],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ },
+ "finance.taux_remboursement": {
+  "A": {
+   "table": "La table finance.taux_remboursement compte 5 lignes et 2 colonnes. Elle est produite par l'étape suivante : Indicateurs du reporting Finance.",
+   "colonnes": {
+    "categorie": "Texte. Identifiant unique de la ligne. Vient de ventes.transactions_validees.categorie.",
+    "taux": "Nombre décimal. Identifiant unique de la ligne. Vient de ventes.transactions_validees.type_transaction."
+   }
+  },
+  "B": {
+   "table": "Cette table recense les taux de remboursement associés à des catégories de transactions. Elle sert à analyser les performances financières par type de transaction validée.",
+   "colonnes": {
+    "categorie": "Catégorie de transaction (exemple : abonnements, produits physiques). Cette colonne identifie de manière unique chaque type de transaction dans cette table. **Donnée personnelle possible si liée à des clients.**",
+    "taux": "Taux de remboursement associé à une catégorie de transaction, exprimé sous forme décimale (exemple : 0,05 pour 5 %). Identifie aussi chaque ligne de manière unique."
+   }
+  },
+  "C": {
+   "table": "Cette table recense les taux de remboursement associés à des catégories de transactions. Elle sert à analyser les performances financières par type de transaction validée.",
+   "colonnes": {
+    "categorie": "Catégorie de transaction (exemple : abonnements, produits physiques). Cette colonne identifie de manière unique chaque type de transaction dans cette table. **Donnée personnelle possible si liée à des clients.**",
+    "taux": "Nombre décimal. Identifiant unique de la ligne. Vient de ventes.transactions_validees.type_transaction."
+   },
+   "a_valider_par_le_data_steward": [
+    "taux"
+   ],
+   "statut": "brouillon, en attente de validation du Data Steward"
+  }
+ }
+}

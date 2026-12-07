@@ -1,0 +1,46 @@
+{
+ "jeu": "conception",
+ "essai": 1,
+ "tables": 11,
+ "par_methode": [
+  {
+   "methode": "A",
+   "faits": 149,
+   "faits_absents": 0,
+   "couverture": 1.0,
+   "longueur_ok": 0.7273,
+   "colonnes_trop_longues": 1,
+   "jargon": 0,
+   "fuites": 0,
+   "a_valider": 0,
+   "taux_invention": 0.0
+  },
+  {
+   "methode": "B",
+   "faits": 28,
+   "faits_absents": 4,
+   "couverture": 1.0,
+   "longueur_ok": 1.0,
+   "colonnes_trop_longues": 0,
+   "jargon": 0,
+   "fuites": 0,
+   "a_valider": 0,
+   "taux_invention": 0.1429
+  },
+  {
+   "methode": "C",
+   "faits": 30,
+   "faits_absents": 0,
+   "couverture": 1.0,
+   "longueur_ok": 1.0,
+   "colonnes_trop_longues": 0,
+   "jargon": 0,
+   "fuites": 0,
+   "a_valider": 4,
+   "taux_invention": 0.0
+  }
+ ],
+ "reproductibilite_B": 1.0,
+ "secondes_par_table_B": 56.69,
+ "jetons_total_B": 11725
+}

@@ -51,7 +51,9 @@ def _num(x) -> float | int:
 def column_facts(s: pd.Series, personal: bool, origin: list[str], masked: bool) -> dict:
     n = len(s)
     kind = _kind(s)
-    f = {"type": kind, "pct_vides": round(100 * s.isna().mean(), 1), "nb_valeurs_distinctes": int(s.nunique())}
+    # Essai 2 : la part de vides est écrite « 0,1 % » (essai 1 : 0.1, lu par le modèle comme 10 %).
+    f = {"type": kind, "vides": f"{round(100 * s.isna().mean(), 1)} %".replace(".", ","),
+         "nb_valeurs_distinctes": int(s.nunique())}
     if personal:
         f["donnee_personnelle"] = True
     if masked:
@@ -103,8 +105,8 @@ def template(sheet: dict) -> dict:
             parts.append("Identifiant unique de la ligne.")
         if f.get("donnee_personnelle"):
             parts.append("Donnée personnelle" + (", masquée." if f.get("masquee") else "."))
-        if f["pct_vides"]:
-            parts.append(f"{f['pct_vides']} % de valeurs vides.")
+        if _pct(f):
+            parts.append(f"{f['vides']} de valeurs vides.")
         if "valeurs" in f:
             parts.append(f"Valeurs possibles : {_join(f['valeurs'])}.")
         elif "minimum" in f:
@@ -126,7 +128,10 @@ SYSTEM = (
     "2. Pas de jargon technique (pas de noms de types informatiques comme float64, varchar, NaN, null).\n"
     "3. Description de la table : 1 à 3 phrases, 20 à 80 mots, qui disent à quoi elle sert.\n"
     "4. Une description par colonne, 30 mots au plus, qui dit ce que la colonne représente.\n"
-    "5. Si une colonne est une donnée personnelle, dis-le.\n"
+    "5. Dis qu'une colonne est une donnée personnelle seulement si la fiche l'indique.\n"
+    "6. Les parts de vides de la fiche sont déjà en pourcentage : recopie-les telles quelles (« 0,1 % » reste "
+    "0,1 %, ce n'est pas 10 %).\n"
+    "7. Ne donne aucun exemple chiffré qui n'est pas dans la fiche.\n"
     "Réponds uniquement en JSON : {\"table\": \"...\", \"colonnes\": {\"nom_colonne\": \"...\"}}."
 )
 
@@ -169,15 +174,28 @@ def _fold(s: str) -> str:
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower().strip()
 
 
-def allowed(sheet: dict, known_columns: set) -> dict:
-    """Ce que le texte a le droit de citer, tiré de la fiche."""
-    nums, dates, values = {sheet["nb_lignes"], sheet["nb_colonnes"]}, set(), set()
+def allowed(sheet: dict, known_columns: set, column: str | None = None) -> dict:
+    """Ce que le texte a le droit de citer, tiré de la fiche.
+
+    Pour la description d'une colonne (`column`), seuls les chiffres de CETTE colonne et ceux de
+    la table comptent : un « 5 % » ne doit pas être accepté parce qu'un 5 traîne ailleurs.
+    """
+    nums, pcts, dates, values = {sheet["nb_lignes"], sheet["nb_colonnes"]}, set(), set(), set()
     names = {sheet["table"], *sheet["table"].split(".")}
     cols = set(sheet["colonnes"])
     for k in ("produite_par", "lue_par"):                       # les chiffres des textes de la fiche
         nums |= {_to_float(m.group(0)) for m in NUMBER.finditer(sheet.get(k, ""))}
     for c, f in sheet["colonnes"].items():
-        nums |= {f["pct_vides"], f["nb_valeurs_distinctes"]}
+        values |= set(f.get("valeurs", []))
+        for o in f.get("origine", []):
+            t, col = o.rsplit(".", 1)
+            names |= {o, t, *t.split(".")}
+            cols.add(col)
+        if column is not None and c != column:
+            continue
+        pct = _pct(f)
+        pcts.add(pct)
+        nums |= {pct, f["nb_valeurs_distinctes"]}
         for k in ("minimum", "maximum"):
             if k in f:
                 nums.add(f[k])
@@ -185,13 +203,15 @@ def allowed(sheet: dict, known_columns: set) -> dict:
             if k in f:
                 dates.add(f[k])
                 nums.add(int(f[k][:4]))
-        values |= set(f.get("valeurs", []))
-        for o in f.get("origine", []):
-            t, col = o.rsplit(".", 1)
-            names |= {o, t, *t.split(".")}
-            cols.add(col)
-    return {"nums": nums, "dates": dates, "values": {_fold(v) for v in values} | {_fold(n) for n in names},
-            "cols": cols, "known_cols": known_columns}
+    return {"nums": nums, "pcts": pcts, "dates": dates,
+            "values": {_fold(v) for v in values} | {_fold(n) for n in names}, "cols": cols,
+            "known_cols": known_columns}
+
+
+def _pct(f: dict) -> float:
+    """Part de vides de la fiche, qu'elle soit écrite 0.1 (essai 1) ou « 0,1 % » (essai 2)."""
+    v = f.get("vides", f.get("pct_vides", 0))
+    return _to_float(str(v).replace("%", "").strip()) if isinstance(v, str) else float(v)
 
 
 def _to_float(tok: str) -> float:
@@ -211,6 +231,19 @@ def _same(v: float, n: float) -> bool:
     return False
 
 
+MONTHS = {"janvier": 1, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7, "aout": 8,
+          "septembre": 9, "octobre": 10, "novembre": 11, "decembre": 12}
+DATE_WORDS = re.compile(r"\b(?:(1er|\d{1,2})\s+)?(janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|"
+                        r"octobre|novembre|d[ée]cembre)\s+(\d{4})\b", flags=re.I)
+PERCENT = re.compile(r"\s*(%|pour\s*cent)")
+
+
+def _pct_same(v: float, n: float, tok: str) -> bool:
+    """Un pourcentage peut être arrondi à l'unité (23 % pour 23,3) ou au dixième."""
+    decimals = len(re.split(r"[.,]", tok)[1]) if re.search(r"[.,]\d", tok) else 0
+    return abs(v - n) < (0.5 if decimals == 0 else 0.05) + 1e-9
+
+
 def facts(text: str, ok: dict) -> list[tuple[str, bool]]:
     """Faits cités dans un texte et, pour chacun, s'il est présent dans la fiche."""
     out = []
@@ -220,9 +253,21 @@ def facts(text: str, ok: dict) -> list[tuple[str, bool]]:
         iso = m.group(0) if len(g[0]) == 4 else f"{g[2]}-{int(g[1]):02d}-{int(g[0]):02d}"
         out.append((m.group(0), iso in ok["dates"]))
         rest = rest.replace(m.group(0), " ")
+    for m in DATE_WORDS.finditer(rest):                         # « 31 décembre 2025 », « octobre 2025 »
+        day, month, year = m.groups()
+        mm = f"{year}-{MONTHS[_fold(month)]:02d}"
+        if day:
+            good = f"{mm}-{1 if day.lower() == '1er' else int(day):02d}" in ok["dates"]
+        else:                                                   # mois seul : dans l'intervalle de la fiche
+            good = any(d[:7] <= mm for d in ok["dates"]) and any(mm <= d[:7] for d in ok["dates"])
+        out.append((m.group(0), good))
+        rest = rest.replace(m.group(0), " ")
     for m in NUMBER.finditer(rest):
         v = _to_float(m.group(0))
-        good = any(_same(v, float(n)) for n in ok["nums"])
+        if PERCENT.match(rest, m.end()):
+            good = any(_pct_same(v, float(n), m.group(0)) for n in ok["pcts"])
+        else:
+            good = any(_same(v, float(n)) for n in ok["nums"])
         out.append((m.group(0), good))
     for m in IDENT.finditer(text):
         tok = m.group(0)
@@ -238,8 +283,8 @@ def facts(text: str, ok: dict) -> list[tuple[str, bool]]:
 
 def check(doc: dict, sheet: dict, known_columns: set) -> dict:
     """Vérifie une fiche rédigée : faits cités, faits absents, longueur, jargon, couverture."""
-    ok = allowed(sheet, known_columns)
-    per = {"__table__": facts(doc["table"], ok), **{c: facts(t, ok) for c, t in doc["colonnes"].items()}}
+    per = {"__table__": facts(doc["table"], allowed(sheet, known_columns)),
+           **{c: facts(t, allowed(sheet, known_columns, c)) for c, t in doc["colonnes"].items()}}
     words = lambda t: len(re.findall(r"\w+", t))
     texts = [doc["table"], *doc["colonnes"].values()]
     jargon = sorted({j for t in texts for j in JARGON if re.search(rf"\b{j}\b", t, flags=re.I)})
