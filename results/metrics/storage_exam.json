@@ -1,0 +1,90 @@
+{
+ "jeu": "examen",
+ "auc_B": 0.991,
+ "auc_naive": 0.924,
+ "resultats": [
+  {
+   "methode": "R",
+   "reglage": {
+    "cold_days": 90,
+    "warm_days": 30,
+    "p_zero": 0.9
+   },
+   "cout_total_eur": 2023.21,
+   "stockage_eur": 2023.21,
+   "restauration_eur": 0.0,
+   "erreurs_graves": 0,
+   "erreurs_par_profil": {},
+   "propositions_data_owner_par_mois": null,
+   "part_froid_moyenne": 0.0,
+   "economie_eur_par_mois": 0.0,
+   "economie_pct": 0.0,
+   "respecte_le_plafond": true
+  },
+  {
+   "methode": "A",
+   "reglage": {
+    "cold_days": 90,
+    "warm_days": 30,
+    "p_zero": 0.9
+   },
+   "cout_total_eur": 1639.34,
+   "stockage_eur": 1631.04,
+   "restauration_eur": 8.31,
+   "erreurs_graves": 13,
+   "erreurs_par_profil": {
+    "annuel": 8,
+    "relance": 3,
+    "biennal": 2
+   },
+   "propositions_data_owner_par_mois": null,
+   "part_froid_moyenne": 0.263,
+   "economie_eur_par_mois": 15.99,
+   "economie_pct": 19.0,
+   "respecte_le_plafond": false
+  },
+  {
+   "methode": "B",
+   "reglage": {
+    "cold_days": 90,
+    "warm_days": 30,
+    "p_zero": 0.5
+   },
+   "cout_total_eur": 1620.58,
+   "stockage_eur": 1614.01,
+   "restauration_eur": 6.56,
+   "erreurs_graves": 7,
+   "erreurs_par_profil": {
+    "annuel": 3,
+    "relance": 2,
+    "quotidien": 1,
+    "biennal": 1
+   },
+   "propositions_data_owner_par_mois": null,
+   "part_froid_moyenne": 0.247,
+   "economie_eur_par_mois": 16.78,
+   "economie_pct": 19.9,
+   "respecte_le_plafond": true
+  },
+  {
+   "methode": "C",
+   "reglage": {
+    "cold_days": 90,
+    "warm_days": 30,
+    "p_zero": 0.5
+   },
+   "cout_total_eur": 1633.77,
+   "stockage_eur": 1632.54,
+   "restauration_eur": 1.23,
+   "erreurs_graves": 1,
+   "erreurs_par_profil": {
+    "biennal": 1
+   },
+   "propositions_data_owner_par_mois": 9.9,
+   "part_froid_moyenne": 0.183,
+   "economie_eur_par_mois": 16.23,
+   "economie_pct": 19.2,
+   "respecte_le_plafond": true
+  }
+ ]
+}
