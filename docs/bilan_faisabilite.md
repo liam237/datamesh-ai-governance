@@ -30,14 +30,14 @@ utile seulement si une personne tranche ; **Limité** = le résultat ne suffit p
 |---|---|
 | Sans contrôle | 47 % |
 | Contrat seul | 37 % |
-| Chaîne complète, à la clôture | 28 % |
+| Chaîne complète, à la clôture | 28 % (40 % de cases fausses en moins) |
 | Chaîne complète, après retour des équipes | 21 % |
 
 ## Ma réponse
 
 **Oui, c'est faisable, mais pas sans humain et pas partout.**
-- **7 mécanismes sur 10 marchent bien sur mes données simulées.** Les essais sur des données réelles montrent qu'un réglage ne se transpose pas tout seul d'un domaine à l'autre (mécanismes 4 et 9). Pour 4 d'entre eux, une personne garde le dernier mot pour une charge raisonnable : environ 20 lignes par semaine, plus quelques revues ponctuelles.
-- **La chaîne complète réduit nettement les erreurs.** Il reste quand même une case fausse sur cinq dans le tableau de la Finance.
+- **9 mécanismes sur 10 atteignent un niveau exploitable sur mes données simulées, dont 6 seulement avec un humain qui valide.** Les essais sur des données réelles montrent qu'un réglage ne se transpose pas tout seul d'un domaine à l'autre (mécanismes 4 et 9). La charge humaine reste raisonnable : environ 20 lignes par semaine, plus quelques revues ponctuelles. Pour les mécanismes 4, 5 et 6, ce sont des règles explicites qui ont été retenues, pas un modèle d'IA.
+- **La chaîne complète réduit nettement les erreurs : 40 % de cases fausses en moins le jour de la clôture, plus de la moitié une fois les corrections revenues.** Il reste quand même une case fausse sur cinq dans le tableau de la Finance.
 - **Les limites que j'assume :**
   - les dérives lentes sont mal vues (mécanisme 2) ;
   - les erreurs « plausibles » passent : pics client, lots envoyés deux fois ;
