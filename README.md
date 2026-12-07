@@ -6,6 +6,8 @@ Ce dépôt contient mon projet de mémoire (William Vanel Fonkui Kamgang). J'y r
 
 ---
 
+> Pas besoin de connaître les données pour me suivre : chaque mot technique est expliqué simplement dans [`docs/lexique.md`](docs/lexique.md), et mes choix successifs sont racontés dans [`docs/choix_et_evolutions.md`](docs/choix_et_evolutions.md).
+
 ## La question de départ
 
 Les grandes organisations ont centralisé leurs données pendant trente ans, d'abord dans des Data Warehouses puis dans des Data Lakes. Résultat : des équipes data centrales débordées et des données mal documentées.
@@ -64,7 +66,7 @@ results/metrics/    Métriques produites (une source unique pour le mémoire)
 results/figures/    Graphiques produits
 models/             Modèles entraînés
 tests/              Tests automatiques
-docs/               Documentation complémentaire (dont sources.md)
+docs/               Documentation : lexique.md (les mots expliqués simplement), choix_et_evolutions.md, sources.md
 ```
 
 Chaque dossier contient un petit `README.md` qui explique son rôle.

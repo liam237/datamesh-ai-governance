@@ -83,7 +83,7 @@ class Group:
                 for c in self.children:
                     c.h = hmax
         else:
-            cw = max(c.w for c in self.children)
+            cw = max(max(c.w for c in self.children), tw if self.same_width else 0)
             if self.same_width:
                 for c in self.children:
                     c.w = cw
@@ -121,6 +121,7 @@ class Diagram:
 
     def box(self, id, lines, **kw) -> Box:
         b = Box(id, [(t, s, bold, c) for t, s, bold, *rest in lines for c in [rest[0] if rest else None]], **kw)
+        b.measure()                    # taille connue dès la création : on peut s'en servir pour placer
         return b
 
     def group(self, id, title, children, **kw) -> Group:
