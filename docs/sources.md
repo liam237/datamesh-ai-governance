@@ -50,7 +50,7 @@ Bibliographie tenue au fil du projet. Chaque source est rattachée à l'étape o
 - Indice de stabilité de population (PSI) : pratique du crédit scoring ; propriétés étudiées par Yurdakul, B. *Statistical Properties of Population Stability Index*, thèse, Western Michigan University, 2018 (référence à vérifier avant le mémoire).
 - Virtanen, P. et al. *SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python*. Nature Methods, 17, 261–272, 2020.
 - Harris, C. R. et al. *Array programming with NumPy*. Nature, 585, 357–362, 2020.
-- Chen, D. *Online Retail II*. UCI Machine Learning Repository, 2012, licence CC BY 4.0. doi:10.24432/C5CG6D. Fichier téléchargé par l'auteur du mémoire, non versionné (SHA-256 dans `data_external/online_retail_ii/README.md`).
+- Chen, D. *Online Retail II*. UCI Machine Learning Repository, 2012, licence CC BY 4.0. doi:10.24432/C5CG6D. Fichier que j'ai téléchargé moi-même, non versionné (SHA-256 dans `data_external/online_retail_ii/README.md`).
 - Ratcliff, J. W., Metzener, D. E. *Pattern Matching: The Gestalt Approach*. Dr. Dobb's Journal, 1988 : algorithme de `difflib` (bibliothèque standard Python), utilisé par le mécanisme 3 pour rapprocher une valeur d'un référentiel.
 - Règlement (UE) 2024/1689 (règlement sur l'IA), annexe III, point 4 (emploi et gestion des travailleurs) et considérant 57 : la surveillance du comportement des salariés peut relever des systèmes à haut risque (mécanisme 6).
 - Kent, A. D. *Comprehensive, Multi-Source Cyber-Security Events*. Los Alamos National Laboratory, 2015. doi:10.17021/1179829 : jeu de journaux d'accès réels, cité comme piste de validation externe du mécanisme 6, non utilisé (décision du 6c : on écarte les données réelles pour ce mécanisme).

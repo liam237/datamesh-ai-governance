@@ -1,4 +1,4 @@
-"""Mécanisme 4 : EXAMENS UNIQUES (jeu 2027, puis tickets externes écrits par William).
+"""Mécanisme 4 : EXAMENS UNIQUES (jeu 2027, puis tickets externes que j'ai écrits).
 
 Usage :
   python -m evaluation.final_exam_personal_data --jeu-2027

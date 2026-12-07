@@ -1,9 +1,9 @@
-# tools/ : scripts à lancer sur le PC de l'auteur
+# tools/ : scripts à lancer sur mon PC
 
 ## `appeler_mistral.py` (mécanisme 7)
 
 Envoie les consignes du mécanisme 7 au modèle Ministral 3 8B et écrit les réponses à côté.
-Il n'utilise que Python de base, et tourne sur le PC de l'auteur.
+Il n'utilise que Python de base, et tourne sur mon PC.
 
 ### Mode retenu : en local avec llama.cpp (07/12/2026)
 

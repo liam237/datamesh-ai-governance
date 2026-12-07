@@ -12,5 +12,5 @@ Le fichier n'est pas versionné (45 Mo). Pour le retrouver :
 3. vérifier l'empreinte SHA-256 :
    `bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980`
 
-Téléchargé par William le 6 décembre 2026 (le site de l'UCI est bloqué depuis
+Je l'ai téléchargé le 6 décembre 2026 (le site de l'UCI est bloqué depuis
 l'environnement d'exécution de Claude).

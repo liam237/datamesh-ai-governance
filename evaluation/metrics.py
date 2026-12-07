@@ -41,7 +41,7 @@ def false_alerts_by_status(status: pd.Series, is_anomaly: pd.Series, alert: pd.S
     return {k: int(v) for k, v in status[fp].value_counts().items()}
 
 
-# Critère de coût (étape 5b, choix de William). Règle « 1-10-100 » de Labovitz et
+# Critère de coût (étape 5b, mon choix). Règle « 1-10-100 » de Labovitz et
 # Chang : vérifier une donnée à l'arrivée coûte 1, la corriger plus tard coûte 10,
 # laisser l'erreur produire ses effets coûte 100. Ici : chaque ligne examinée par
 # le Data Steward coûte 1 ; chaque anomalie manquée coûte MISS_COST (10 par défaut,

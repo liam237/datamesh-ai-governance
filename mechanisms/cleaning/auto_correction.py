@@ -8,7 +8,7 @@ le mécanisme diagnostique ce qui ne va pas et produit un INCIDENT :
 - appliqué tout de suite si la règle est autorisée en automatique (statut
   « provisoire », réversible), sinon simplement proposé ; s'il n'y a rien à
   proposer, la ligne reste à traiter par un humain.
-Principe validé par William : « signaler puis corriger », jamais en silence.
+Principe que j'ai retenu : « signaler puis corriger », jamais en silence.
 
 Méthodes :
 - A : règles sûres (copie d'un doublon exact, devise d'après le pays, valeur

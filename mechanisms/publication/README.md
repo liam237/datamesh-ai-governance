@@ -6,7 +6,7 @@
 | `lineage.py` | **Mécanisme 8.** Un événement OpenLineage 2-0-2 par étape, avec le lignage colonne par colonne (déduit du SQL par sqlglot, ou déclaré par l'étape) ; graphe des colonnes pour remonter à l'origine d'un chiffre, mesurer l'impact d'un changement (valeur recalculée ou seulement lignes retenues) et prouver la minimisation. |
 | `documentation.py` | **Mécanisme 7.** Fiche de faits d'une table (le modèle ne voit jamais les lignes), méthode A (phrases toutes faites), consigne pour le modèle de langage (méthode B, Ministral 3 8B par l'API de Mistral), vérificateur des faits cités et méthode C (ce qui n'est pas dans la fiche repart au Data Steward). |
 
-Mécanisme 7 : `python -m evaluation.evaluate_documentation preparer|evaluer --jeu …` ; les appels au modèle se font depuis le PC de l'auteur (`tools/README.md`).
+Mécanisme 7 : `python -m evaluation.evaluate_documentation preparer|evaluer --jeu …` ; les appels au modèle se font depuis mon PC (`tools/README.md`).
 
 Démonstrations : `python -m evaluation.demonstrate_lineage [--jeu conception|test|examen]`, `results/metrics/lineage*.md`.
 

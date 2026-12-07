@@ -1,4 +1,4 @@
-"""Envoie chaque consigne du mécanisme 7 au modèle (à lancer sur le PC de William).
+"""Envoie chaque consigne du mécanisme 7 au modèle (à lancer sur mon PC).
 
 Deux façons, au choix :
 

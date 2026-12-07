@@ -5,7 +5,7 @@ Déroulé (protocole du 07/12/2026, journal étape 7c) :
 1. `python -m evaluation.evaluate_documentation preparer --jeu conception --essai 2`
    écrit results/documentation/<jeu>/consignes.jsonl (une consigne par table) et
    fiches.json (les fiches de faits) ;
-2. sur le PC de William : `python tools/appeler_mistral.py results/documentation/<jeu>/consignes.jsonl`
+2. sur mon PC : `python tools/appeler_mistral.py results/documentation/<jeu>/consignes.jsonl`
    écrit reponses.jsonl à côté (deux appels par consigne, pour la reproductibilité) ;
 3. `python -m evaluation.evaluate_documentation evaluer --jeu conception`
    calcule les mesures automatiques et écrit la grille de relecture à l'aveugle

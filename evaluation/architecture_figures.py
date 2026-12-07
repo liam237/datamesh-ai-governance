@@ -123,7 +123,7 @@ def deployment() -> Diagram:
                "événements OpenLineage ; classes chaud / froid", edge="#1baf7a")
     stack = d.group("compose", "Docker Compose (un PC ou un serveur)", [pipe, pg, garage],
                     fill="#f4f3f0", edge="#52514e")
-    llm = w("llama.cpp + Ministral 3 8B", "sur le PC de l'auteur pendant le POC ;",
+    llm = w("llama.cpp + Ministral 3 8B", "sur mon PC pendant le POC ;",
             "un conteneur de plus en production", "(méc. 7 : fiches de catalogue)", edge="#c98a00")
     humans = d.box("humains", [("Data Stewards, Data Owners, DPD", 9.5, True),
                                ("reçoivent les propositions, décident", 8.5, False),

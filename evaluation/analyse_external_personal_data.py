@@ -1,4 +1,4 @@
-"""Mécanisme 4 : analyse complémentaire de l'examen externe (tickets écrits par William).
+"""Mécanisme 4 : analyse complémentaire de l'examen externe (tickets que j'ai écrits).
 
 Usage : `python -m evaluation.analyse_external_personal_data`
 

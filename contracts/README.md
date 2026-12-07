@@ -36,7 +36,7 @@ Un contrat est organisé en sept blocs :
 
 ## Les quatre sortes de règles de qualité
 
-| Sorte | Principe | Exemple dans nos contrats | Qui l'exécute |
+| Sorte | Principe | Exemple dans mes contrats | Qui l'exécute |
 |---|---|---|---|
 | `metric` (bibliothèque ODCS) | Une mesure standard : valeurs nulles, valeurs invalides, doublons, nombre de lignes | `devise` doit valoir EUR ou CHF | Une règle simple (dossier `baselines/`) |
 | `type: sql` | Une requête qui compte les lignes fautives ; le résultat doit valoir 0 | Aucun remboursement avec un montant positif | Une règle simple, ou PostgreSQL |

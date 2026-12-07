@@ -1,7 +1,7 @@
 # Configuration SOPS (mécanisme 7) : quel fichier chiffrer, et pour qui.
-# La clé ci-dessous est la clé PUBLIQUE age de l'auteur (post-quantique, age1pq1...) :
+# La clé ci-dessous est ma clé PUBLIQUE age (post-quantique, age1pq1...) :
 # elle sert seulement à chiffrer et peut être publique. La clé privée (keys.txt)
-# reste sur le PC de l'auteur et n'est jamais versionnée.
+# reste sur mon PC et n'est jamais versionnée.
 creation_rules:
   - path_regex: cles\.chiffre\.env$
     age: >-
