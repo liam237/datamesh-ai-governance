@@ -1,7 +1,7 @@
 # Étape 9 : mon bilan de faisabilité
 
-Ma question : l'IA rend-elle faisable une gouvernance des données partagée entre équipes
-(Data Mesh), sur des données d'entreprise réalistes, avec un humain qui garde la décision ?
+Ce bilan répond à la problématique de mon mémoire, sans la modifier : il montre, mécanisme par
+mécanisme, ce que mon prototype prouve et ce qu'il ne prouve pas encore.
 
 Tous les chiffres viennent du jeu 2027, que j'ai gardé fermé jusqu'à la fin et lancé une seule
 fois, avec des réglages figés avant. Les détails sont dans `results/metrics/*_exam*.md`.
