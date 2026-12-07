@@ -16,12 +16,12 @@ utile seulement si une personne tranche ; **Limité** = le résultat ne suffit p
 | 1 · Repérer les ventes bizarres | règles + IA qui apprend des décisions du responsable + filet | anomalies trouvées : 79 % contre 71 % pour l'expert seul ; 1 048 lignes à regarder dans l'année (environ 20 par semaine) ; les « pics client » passent presque tous | Oui, avec un humain |
 | 2 · Voir les données changer (dérives) | tests statistiques, deux niveaux d'alerte | 8 dérives sur 64 vues en 7 jours au niveau « à surveiller » ; 4 sur 64 en alerte confirmée | Limité |
 | 3 · Corriger tout seul ce qui est sûr | règles sûres uniquement | 57 % des erreurs corrigées, 0 correction fausse | Oui |
-| 4 · Trouver les données personnelles | expressions + annuaire des clients | précision 1,00, rappel 1,00 sur les tickets | Oui |
+| 4 · Trouver les données personnelles | expressions + annuaire des clients | précision 1,00, rappel 1,00 sur les tickets simulés ; sur mes 50 messages écrits à la main, 19 valeurs sur 25 masquées (des prénoms absents de l'annuaire passent) | Oui, avec relecture |
 | 5 · Donner les bons droits d'accès | droits tirés des contrats | 47 droits en trop repérés ; 0,21 % d'accès légitimes bloqués | Oui, avec un humain |
 | 6 · Repérer les accès suspects | règles fixes | 60 % des scénarios vus en 1 jour ; 0,29 fausse alarme par semaine ; les exports massifs passent | Oui, avec un humain |
 | 7 · Écrire les notices des tables | petite IA locale + vérificateur de faits + relecture | 1 erreur sur 47 sans vérificateur, 0 avec ; relecture humaine à l'aveugle non faite (faute de temps) | Oui, avec un humain |
 | 8 · Suivre le chemin des données (lignage) | lecture automatique du SQL, format OpenLineage | chiffres recalculés à l'euro près ; analyse d'impact sur deux niveaux | Oui |
-| 9 · Fusionner les clients en double | méthode Fellegi-Sunter, sans étiquettes | précision 1,00, rappel 0,95 ; 0 homonyme fusionné | Oui |
+| 9 · Fusionner les clients en double | méthode Fellegi-Sunter, sans étiquettes | précision 1,00, rappel 0,95 ; 0 homonyme fusionné ; mais sur la vraie base de disques CDDB, précision de 5 % seulement | Oui sur des fiches propres, limité ailleurs |
 | 10 · Ranger les fichiers peu lus (FinOps) | classifieur + prudence calendrier + propriétaire | 19,2 % d'économie de stockage, 1 erreur grave en deux ans | Oui, avec un humain |
 
 ## Tous ensemble (étape 8)
@@ -36,7 +36,7 @@ utile seulement si une personne tranche ; **Limité** = le résultat ne suffit p
 ## Ma réponse
 
 **Oui, c'est faisable, mais pas sans humain et pas partout.**
-- **7 mécanismes sur 10 marchent bien.** Pour 4 d'entre eux, une personne garde le dernier mot pour une charge raisonnable : environ 20 lignes par semaine, plus quelques revues ponctuelles.
+- **7 mécanismes sur 10 marchent bien sur mes données simulées.** Les essais sur des données réelles montrent qu'un réglage ne se transpose pas tout seul d'un domaine à l'autre (mécanismes 4 et 9). Pour 4 d'entre eux, une personne garde le dernier mot pour une charge raisonnable : environ 20 lignes par semaine, plus quelques revues ponctuelles.
 - **La chaîne complète réduit nettement les erreurs.** Il reste quand même une case fausse sur cinq dans le tableau de la Finance.
 - **Les limites que j'assume :**
   - les dérives lentes sont mal vues (mécanisme 2) ;
