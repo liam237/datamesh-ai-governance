@@ -62,3 +62,13 @@ Bibliographie tenue au fil du projet. Chaque source est rattachée à l'étape o
 - Open Policy Agent (CNCF, licence Apache 2.0), cité comme outil de production pour la politique d'accès. https://www.openpolicyagent.org
 - Spécification OpenLineage 2-0-2 et facettes `columnLineage` 1-2-0, `schema` 1-2-0, `sql` 1-1-0 (Linux Foundation, licence Apache 2.0). Schémas copiés dans `docs/schemas/openlineage/` depuis https://github.com/OpenLineage/OpenLineage (commit eb23133).
 - Mao, T. et contributeurs, *sqlglot* 25.34.1 (licence MIT). https://github.com/tobymao/sqlglot
+
+## Étape 7c : mécanisme 7, documentation par modèle de langage
+
+- Mistral AI. *Introducing Mistral 3*, 2 décembre 2025 (famille Ministral 3 : 3B, 8B et 14B, licence Apache 2.0). https://mistral.ai/news/mistral-3
+- Mistral AI, documentation : fiche du modèle Ministral 3 8B (nom d'API `ministral-8b-2512`, poids ouverts sous Apache 2.0). https://docs.mistral.ai/models/ministral-3-8b-25-12
+- Mistral AI, collection Hugging Face « Ministral 3 », formats compressés GGUF publiés par Mistral (fichier utilisé : `mistralai/Ministral-3-8B-Instruct-2512-GGUF`, quantification Q4_K_M).
+- ggml-org. *llama.cpp*, licence MIT, serveur `llama-server` compatible avec l'API OpenAI. https://github.com/ggml-org/llama.cpp
+- Mistral AI, centre d'aide : plan gratuit « Experiment » et limites de l'API (option écartée après une erreur 402 « aucun budget API configuré », 07/12/2026).
+- getsops. *SOPS: Secrets OPerationS*, licence MPL 2.0 (version 3.13.3 utilisée ; les clés age post-quantiques sont prises en charge à partir de la 3.12). https://github.com/getsops/sops
+- Valsorda, F., Bowden, B. *age*, licence BSD-3 (clés hybrides post-quantiques ML-KEM-768 + X25519 depuis la version 1.3.0). https://github.com/FiloSottile/age
