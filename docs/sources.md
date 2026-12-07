@@ -72,3 +72,11 @@ Bibliographie tenue au fil du projet. Chaque source est rattachée à l'étape o
 - Mistral AI, centre d'aide : plan gratuit « Experiment » et limites de l'API (option écartée après une erreur 402 « aucun budget API configuré », 07/12/2026).
 - getsops. *SOPS: Secrets OPerationS*, licence MPL 2.0 (version 3.13.3 utilisée ; les clés age post-quantiques sont prises en charge à partir de la 3.12). https://github.com/getsops/sops
 - Valsorda, F., Bowden, B. *age*, licence BSD-3 (clés hybrides post-quantiques ML-KEM-768 + X25519 depuis la version 1.3.0). https://github.com/FiloSottile/age
+
+## Étape 7d et étape 8 : rangement des données et outils de déploiement
+
+- Scaleway. *Tarifs du stockage objet* (Standard Multi-AZ, Standard One Zone, Glacier ; restauration depuis Glacier), consulté en décembre 2026. https://www.scaleway.com/fr/tarifs/storage/
+- MinIO, Inc. Dépôt `minio/minio`, archivé par son propriétaire le 25 avril 2026 (lecture seule). https://github.com/minio/minio
+- Deuxfleurs. *Garage*, stockage objet distribué compatible S3, licence AGPL v3. https://garagehq.deuxfleurs.fr
+- Apache Software Foundation. *Apache Airflow*, licence Apache 2.0 (alternative présentée, non retenue pour le prototype). https://airflow.apache.org
+- Open Policy Agent (CNCF, licence Apache 2.0), cité comme moteur de politique d'accès pour une mise en production. https://www.openpolicyagent.org
