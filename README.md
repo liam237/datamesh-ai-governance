@@ -97,7 +97,7 @@ Sans `make` (par exemple sous Windows) : `python -m pytest` et `python -m pipeli
 | 4. Références simples | Terminé |
 | 5. Mécanismes niveau 1 | Terminé (mécanismes 1, 4 et 9, examens passés) |
 | 6. Mécanismes niveau 2 | Terminé (mécanismes 2, 3 et 6, examens passés) |
-| 7. Mécanismes niveau 3 | En cours (mécanismes 5 et 8 terminés ; 7 et 10 à faire) |
+| 7. Mécanismes niveau 3 | En cours (mécanismes 5, 8 et 10 terminés ; 7 : examen passé, relecture humaine à l'aveugle en attente) |
 | 8. Pipeline et déploiement | À faire |
 | 9. Évaluation et résultats | À faire |
 | 10 à 12. Mémoire, slides, soutenance | À faire |
