@@ -31,3 +31,6 @@ Thumbs.db
 # Online Retail II (45 Mo) : non versionné, voir data_external/online_retail_ii/README.md
 data_external/online_retail_ii/*.xlsx
 data_external/online_retail_ii/*.csv*
+
+# Mes documents de mémoire, gardés hors du dépôt
+Memoire*.zip
