@@ -10,4 +10,4 @@ La documentation complémentaire : choix techniques, explications des méthodes,
 | `sources.md` | Les sources utilisées, étape par étape |
 | `preuves/` | Captures d'écran justificatives |
 | `modeles/` | Modèle de fichier pour mes messages de test |
-| `schemas/` | Exemples d'événements OpenLineage |
+| `schemas/` | Schémas officiels OpenLineage (format des traces de lignage), avec leur licence |
